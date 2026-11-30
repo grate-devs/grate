@@ -119,13 +119,19 @@ root = Base64.strict_decode64("@ROOT_BASE64@")
 formulas = Dir["#{root}/artifacts/homebrew/formula/*.rb"]
 casks = Dir["#{root}/artifacts/homebrew/cask/*.rb"]
 raise "Missing formulae/casks" unless formulas.length == 6 && casks.length == 6
+tokens = casks.map { |path| File.basename(path, ".rb") }.sort
 formulas.each do |path|
-  formula = Formulary.from_contents(File.basename(path, ".rb"), Pathname.new(path), File.read(path))
-  raise "Missing formula conflicts" unless formula.conflicts.length == 5
+  token = File.basename(path, ".rb")
+  formula = Formulary.from_contents(token, Pathname.new(path), File.read(path))
+  raise "Incorrect formula identity for #{token}" unless formula.name == token
+  raise "Incorrect formula conflicts for #{token}" unless formula.conflicts.map(&:name).sort == tokens - [token]
 end
 casks.each do |path|
-  cask = Cask::CaskLoader.load(File.read(path))
-  raise "Missing cask conflicts" unless cask.conflicts_with[:cask].length == 5
+  token = File.basename(path, ".rb")
+  # Use the explicit source loader used by Homebrew's own tests.
+  cask = Cask::CaskLoader::FromContentLoader.new(File.read(path)).load(config: nil)
+  raise "Incorrect cask identity for #{token}" unless cask.token == token
+  raise "Incorrect cask conflicts for #{token}" unless cask.conflicts_with.fetch(:cask, []).sort == tokens - [token]
 end
 puts "PASS: native Homebrew DSL loaded all six formulae and six casks."
 '@
