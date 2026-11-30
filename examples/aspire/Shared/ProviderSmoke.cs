@@ -107,7 +107,7 @@ internal static class ProviderSmoke
             }
         }
         migration.WithContainerName(migrationContainer);
-        var api = builder.AddProject<Projects.Api>("api")
+        var api = builder.AddDotnetProject("api", "../../Api/Api.csproj")
             .WithEnvironment("DatabaseProvider", provider)
             .WithHttpEndpoint(name: "http")
             .WithReference(database)

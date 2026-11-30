@@ -1,5 +1,4 @@
 ﻿// Inspect the pinned native pipeline after its final deployment-target preparation pass.
-#pragma warning disable ASPIREPIPELINES001
 using System.Text.Json;
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
@@ -69,4 +68,3 @@ bool DependsOn(string stepName, string dependency)
         return step.DependsOnSteps.Contains(dependency) || step.DependsOnSteps.Any(Visit);
     }
 }
-#pragma warning restore ASPIREPIPELINES001

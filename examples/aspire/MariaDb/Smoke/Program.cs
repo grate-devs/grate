@@ -84,7 +84,7 @@ internal static class MariaDbSmoke
             migration.WithEnvironment("APP_CONNSTRING", ReferenceExpression.Create(
                 $"Server={server.GetEndpoint("tcp").Property(EndpointProperty.Host)};Port={server.GetEndpoint("tcp").Property(EndpointProperty.Port)};Database=appdb;User ID=root;Password=deliberately-wrong;Connection Timeout=5"));
         }
-        var api = builder.AddProject<Projects.Api>("api")
+        var api = builder.AddDotnetProject("api", "../Api/Api.csproj")
             .WithHttpEndpoint(name: "http")
             .WithReference(database)
             .WithHttpHealthCheck("/health")

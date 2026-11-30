@@ -1,6 +1,6 @@
 # SQL Server migrations in Aspire
 
-This source-only prototype uses Aspire 13.6.5, SQL Server's
+This source-only prototype uses Aspire 17.0.0, SQL Server's
 `mcr.microsoft.com/mssql/server:2022-latest` image and `gratedevs/grate:2.3.0`.
 The hosting package is unpublished.
 

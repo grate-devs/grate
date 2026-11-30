@@ -1,5 +1,4 @@
 ﻿// Inspect the pinned Aspire deployment graph and exercise its scheduler without Azure credentials.
-#pragma warning disable ASPIREPIPELINES001
 using System.Text.RegularExpressions;
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;

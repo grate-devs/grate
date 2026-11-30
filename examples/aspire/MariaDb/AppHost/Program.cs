@@ -11,7 +11,7 @@ var database = builder.AddMySql("mariadb", password: password)
 var migration = database.AddGrateMigration()
     .WithScriptsFolder("../db");
 
-builder.AddProject<Projects.Api>("api")
+builder.AddDotnetProject("api", "../Api/Api.csproj")
     .WithHttpEndpoint(name: "http")
     .WithReference(database)
     .WithHttpHealthCheck("/health")

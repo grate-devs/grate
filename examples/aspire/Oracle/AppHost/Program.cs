@@ -12,7 +12,7 @@ var database = builder.AddOracle("oracle", password)
     .AddDatabase("appdb", "FREEPDB1");
 var migration = database.AddGrateMigration().WithScriptsFolder("../db");
 
-builder.AddProject<Projects.Api>("api")
+builder.AddDotnetProject("api", "../Api/Api.csproj")
     .WithReference(database)
     .WithHttpEndpoint(name: "http")
     .WithHttpHealthCheck("/health")

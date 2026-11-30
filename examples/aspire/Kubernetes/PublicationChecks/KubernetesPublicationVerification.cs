@@ -10,6 +10,7 @@ namespace Grate.Aspire.Example.Kubernetes;
 internal static class KubernetesPublicationVerification
 {
     internal const string DummyConnection = "Host=example.invalid;Database=appdb;Username=offline;Password=\"publication;check\\quoted\nvalue\";";
+    private const string RenderedApiImage = "registry.example/grate/api:publication-check";
     private const string RenderedMigrationImage = "registry.example/grate/migration:publication-check";
 
     internal static async Task VerifyArtifacts(string output, KubernetesExampleResources resources)
@@ -31,8 +32,9 @@ internal static class KubernetesPublicationVerification
             ReferenceEquals(image.Resource, resources.Migration.Resource));
         var migrationImage = leaves.SingleOrDefault(leaf => leaf.Path == $"config.api.{imageReference.Key.Replace('-', '_')}")
             ?? throw new InvalidOperationException("The chart must expose the native built-image reference as a deferred Helm value.");
-        var apiImage = leaves.SingleOrDefault(leaf => leaf.Value.Value == resources.Api.Resource.Name + ":latest")
+        var apiImage = leaves.SingleOrDefault(leaf => leaf.Path == "parameters.api.api_image")
             ?? throw new InvalidOperationException("The chart must expose the native application image as a Helm value.");
+        apiImage.Value.Value = RenderedApiImage;
         migrationImage.Value.Value = RenderedMigrationImage;
         foreach (var leaf in leaves.Where(leaf => leaf.Path.StartsWith("secrets.", StringComparison.Ordinal)))
         {
@@ -64,6 +66,7 @@ internal static class KubernetesPublicationVerification
         var pod = Get(deployment, "spec", "template", "spec");
         var primary = Items(Get(pod, "containers")).Single(container => Text(Get(container, "name")) == "api");
         var init = Items(Get(pod, "initContainers")).Single(container => Text(Get(container, "name")) == resources.Migration.Resource.Name);
+        Require(Text(Get(primary, "image")) == RenderedApiImage, "The application container must use its Helm image value.");
         Require(Text(Get(init, "image")) == RenderedMigrationImage, "The init container must use the native built-image Helm value.");
         Require(Scalars(Get(init, "command")).SequenceEqual(["/bin/sh"]), "The init container must retain the finite shell entrypoint.");
         var arguments = Scalars(Get(init, "args")).ToArray();

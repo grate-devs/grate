@@ -6,7 +6,7 @@ var database = builder.AddSqlite("appdb", dataDirectory, "demo.db");
 var migration = database.AddGrateMigration()
     .WithScriptsFolder("../db");
 
-builder.AddProject<Projects.Api>("api")
+builder.AddDotnetProject("api", "../../Api/Api.csproj")
     .WithEnvironment("DatabaseProvider", "sqlite")
     .WithHttpEndpoint(name: "http")
     .WithReference(database)

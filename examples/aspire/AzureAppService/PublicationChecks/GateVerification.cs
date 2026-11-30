@@ -1,5 +1,4 @@
 ﻿// Replay the native deployment edges and the production gate action in Aspire's actual scheduler.
-#pragma warning disable ASPIREPIPELINES001
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
 using Aspire.Hosting.Azure;

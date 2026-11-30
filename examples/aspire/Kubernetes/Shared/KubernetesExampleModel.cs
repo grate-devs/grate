@@ -1,7 +1,8 @@
 ﻿// The sample explicitly selects the registry for the pinned native Kubernetes publisher.
-#pragma warning disable ASPIRECOMPUTE003, ASPIREPROBES001
+#pragma warning disable ASPIRECOMPUTE003
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
+using Aspire.Hosting.Dotnet;
 using Aspire.Hosting.Kubernetes.Resources;
 using Grate.Aspire.Hosting;
 using Grate.Aspire.Kubernetes;
@@ -25,7 +26,7 @@ internal static class KubernetesExampleModel
         var database = builder.AddConnectionString("appdb");
         var migration = database.AddGrateMigration(GrateDatabaseProvider.PostgreSql, waitForDatabase: false)
             .WithScriptsFolder("../db");
-        var api = builder.AddProject<Projects.Api>("api")
+        var api = builder.AddDotnetProject("api", "../../Api/Api.csproj")
             .WithEnvironment("DatabaseProvider", "postgresql")
             .WithEnvironment("EXAMPLE_SETTING", "preserved")
             .WithReference(database)
@@ -53,5 +54,5 @@ internal static class KubernetesExampleModel
 
 internal sealed record KubernetesExampleResources(
     IResourceBuilder<GrateMigrationResource> Migration,
-    IResourceBuilder<ProjectResource> Api);
-#pragma warning restore ASPIRECOMPUTE003, ASPIREPROBES001
+    IResourceBuilder<DotnetProjectResource> Api);
+#pragma warning restore ASPIRECOMPUTE003

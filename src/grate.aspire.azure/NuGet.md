@@ -5,7 +5,7 @@ Source-only Azure Container Apps integration for `grate.aspire.hosting`.
 completion wait and publishes that migration as an init container in the
 application's ACA template. The SQL scripts are packaged in the migration image.
 
-Requires Aspire 13.6.5 and a previously declared Azure Container Apps environment.
+Requires Aspire 17.0.0 and a previously declared Azure Container Apps environment.
 An application targeting multiple compute environments must select its ACA
 environment explicitly before calling the helper.
 

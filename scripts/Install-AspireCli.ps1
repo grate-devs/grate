@@ -10,7 +10,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
-$version = '13.6.5'
+$version = '17.0.0'
 $destinationPath = [IO.Path]::GetFullPath($Destination)
 if (Test-Path -LiteralPath $destinationPath) {
     throw "Use a new directory for the pinned Aspire installation: $destinationPath"
@@ -33,7 +33,7 @@ try {
     tar -xzf $archive -C $destinationPath
     $cli = Join-Path $destinationPath 'aspire'
     $actualVersion = (& $cli --version).Trim()
-    if ($actualVersion -notmatch '^13\.6\.5(\+|$)') {
+    if ($actualVersion -notmatch "^$([regex]::Escape($version))(\+|$)") {
         throw "Unexpected Aspire CLI version: $actualVersion"
     }
     # Resolve the bundle before parallel AppHost builds; implicit DNX setup

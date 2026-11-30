@@ -9,7 +9,7 @@ using Grate.Aspire.Hosting;
 var database = builder.AddConnectionString("appdb");
 var migration = database.AddGrateMigration(GrateDatabaseProvider.PostgreSql)
     .WithScriptsFolder("sql");
-var api = builder.AddProject<Projects.Api>("api").WithReference(database);
+var api = builder.AddDotnetProject("api", "../Api/Api.csproj").WithReference(database);
 
 if (builder.ExecutionContext.IsPublishMode)
 {

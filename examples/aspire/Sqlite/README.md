@@ -1,7 +1,7 @@
 # SQLite migrations in Aspire
 
-This source-only prototype uses `CommunityToolkit.Aspire.Hosting.Sqlite` 13.6.1
-with Aspire 13.6.5 and `gratedevs/grate:2.3.0`. The hosting package is unpublished.
+This source-only prototype uses `CommunityToolkit.Aspire.Hosting.Sqlite` 17.0.0
+with Aspire 17.0.0 and `gratedevs/grate:2.3.0`. The hosting package is unpublished.
 
 ```csharp
 var dataDirectory = Path.GetFullPath("../data", builder.AppHostDirectory);

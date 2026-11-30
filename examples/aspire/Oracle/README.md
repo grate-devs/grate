@@ -1,6 +1,6 @@
 # Oracle Aspire example
 
-This checkout example uses the unpublished `grate.aspire.oracle` adapter with Aspire 13.6.5 and .NET 10.
+This checkout example uses the unpublished `grate.aspire.oracle` adapter with Aspire 17.0.0 and .NET 10.
 Start Docker and configure the AppHost secret `Parameters:password` through your
 normal secret store, then run:
 
@@ -39,4 +39,4 @@ scenario. It uses the released `gratedevs/grate:2.3.0` migration image.
 
 Image initialization semantics and ARM support are documented by the
 [image maintainer](https://github.com/gvenzl/oci-oracle-free); Oracle resource
-service selection is in the [Aspire 13.6.5 source](https://github.com/microsoft/aspire/blob/v13.6.5/src/Aspire.Hosting.Oracle/OracleDatabaseBuilderExtensions.cs).
+service selection is in the [Aspire 17.0.0 source](https://github.com/microsoft/aspire/blob/v17.0.0/src/Aspire.Hosting.Oracle/OracleDatabaseBuilderExtensions.cs).

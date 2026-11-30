@@ -89,7 +89,7 @@ static async Task<string?> RunApplication(
         migration.WithEnvironment("APP_CONNSTRING", ReferenceExpression.Create(
             $"Host={postgres.GetEndpoint("tcp").Property(EndpointProperty.Host)};Port={postgres.GetEndpoint("tcp").Property(EndpointProperty.Port)};Database=appdb;Username=postgres;Password=deliberately-wrong"));
     }
-    var api = builder.AddProject<Projects.Api>("api")
+    var api = builder.AddDotnetProject("api", "../Api/Api.csproj")
         .WithHttpEndpoint(name: "http")
         .WithReference(database)
         .WithHttpHealthCheck("/health")

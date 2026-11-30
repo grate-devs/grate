@@ -1,7 +1,7 @@
 # MySQL Aspire example
 
 This checkout example uses the unpublished `grate.aspire.mysql` adapter with
-Aspire 13.6.5 and .NET 10. Start Docker and set the local AppHost password:
+Aspire 17.0.0 and .NET 10. Start Docker and set the local AppHost password:
 
 ```powershell
 dotnet user-secrets set --project examples/aspire/MySql/AppHost 'Parameters:password' '<your-local-password>'
@@ -36,6 +36,6 @@ checked for credential disclosure. The runner removes its resources after each
 scenario, including failures.
 
 Database creation and health checks follow the
-[Aspire 13.6.5 implementation](https://github.com/dotnet/aspire/blob/v13.6.5/src/Aspire.Hosting.MySql/MySqlBuilderExtensions.cs).
+[Aspire 17.0.0 implementation](https://github.com/dotnet/aspire/blob/v17.0.0/src/Aspire.Hosting.MySql/MySqlBuilderExtensions.cs).
 The selected patch is listed in the
 [MySQL 8.4 release notes](https://dev.mysql.com/doc/relnotes/mysql/8.4/en/).

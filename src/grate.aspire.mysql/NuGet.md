@@ -1,7 +1,7 @@
 # grate.aspire.mysql
 
 Adds grate migrations to native Aspire MySQL database resources. Targets .NET 10
-and Aspire 13.6.5. Add `using Grate.Aspire.Hosting;` and configure:
+and Aspire 17.0.0. Add `using Grate.Aspire.Hosting;` and configure:
 
 ```csharp
 var migration = database.AddGrateMigration().WithScriptsFolder("../db");

@@ -1,5 +1,4 @@
-﻿// These tests exercise the adapter's pinned Aspire 13.6.5 deployment graph contract.
-#pragma warning disable ASPIREPIPELINES001
+﻿// These tests exercise the adapter's Aspire 17 deployment graph contract.
 
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
@@ -448,5 +447,3 @@ public sealed class InitContainerTests : IDisposable
 
     public void Dispose() => Directory.Delete(_directory, recursive: true);
 }
-
-#pragma warning restore ASPIREPIPELINES001

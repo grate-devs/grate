@@ -7,7 +7,7 @@ using Grate.Aspire.Hosting;
 
 var database = builder.AddOracle("oracle").AddDatabase("appdb", "FREEPDB1");
 var migration = database.AddGrateMigration().WithScriptsFolder("../db");
-builder.AddProject<Projects.Api>("api").WithReference(database).WaitForCompletion(migration);
+builder.AddDotnetProject("api", "../Api/Api.csproj").WithReference(database).WaitForCompletion(migration);
 ```
 
 The `AddDatabase` service must already exist. Aspire's Oracle resource selects its

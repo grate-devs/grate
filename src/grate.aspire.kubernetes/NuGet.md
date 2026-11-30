@@ -15,7 +15,7 @@ var database = builder.AddConnectionString("appdb");
 var migration = database.AddGrateMigration(GrateDatabaseProvider.PostgreSql)
     .WithScriptsFolder("sql");
 
-builder.AddProject<Projects.Api>("api")
+builder.AddDotnetProject("api", "../Api/Api.csproj")
     .WithReference(database)
     .WithGrateMigrationInitContainer(migration, environment: "PRODUCTION");
 ```

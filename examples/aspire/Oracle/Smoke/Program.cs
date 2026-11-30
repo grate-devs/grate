@@ -80,7 +80,7 @@ internal static class OracleSmoke
             migration.WithEnvironment("APP_CONNSTRING", ReferenceExpression.Create(
                 $"User Id=system;Password=deliberately-wrong;Data Source={server.Resource.PrimaryEndpoint.Property(EndpointProperty.HostAndPort)}/FREEPDB1"));
         }
-        var api = builder.AddProject<Projects.Api>("api")
+        var api = builder.AddDotnetProject("api", "../Api/Api.csproj")
             .WithReference(database)
             .WithHttpEndpoint(name: "http")
             .WithHttpHealthCheck("/health")

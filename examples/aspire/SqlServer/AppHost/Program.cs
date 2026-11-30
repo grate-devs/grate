@@ -10,7 +10,7 @@ var database = builder.AddSqlServer("sqlserver", password: password)
 var migration = database.AddGrateMigration()
     .WithScriptsFolder("../db");
 
-builder.AddProject<Projects.Api>("api")
+builder.AddDotnetProject("api", "../../Api/Api.csproj")
     .WithEnvironment("DatabaseProvider", "sqlserver")
     .WithHttpEndpoint(name: "http")
     .WithReference(database)
