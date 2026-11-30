@@ -72,12 +72,19 @@ if ($Kind -eq 'Standalone') {
 $packages = "$OutputDirectory/packages"
 $version = '0.0.0-ci.packages.' + [Guid]::NewGuid().ToString('N')
 $libraryNames = @('grate.core', 'grate.mariadb', 'grate.oracle', 'grate.postgresql', 'grate.sqlite', 'grate.sqlserver')
-foreach ($name in $libraryNames) {
-    dotnet pack "src/$name/$name.csproj" -c Release --include-symbols -p:PackageVersion=$version -o $packages
+foreach ($name in @($libraryNames) + @('grate')) {
+    # Framework-dependent tool packaging retains the per-TFM assets (#867).
+    [string[]]$packOptions = if ($name -eq 'grate') {
+        @('-p:PackAsTool=true', '-p:SelfContained=false')
+    } else {
+        @('--include-symbols')
+    }
+
+    # The completed outer Pack returns its selected source items including the
+    # generated notice. Check the archive before the next pack can write anything.
+    $packItems = dotnet pack "src/$name/$name.csproj" -c Release @packOptions -p:PackageVersion=$version -o $packages -getItem:None
+    & "$PSScriptRoot/licenses/Assert-PackedNotices.ps1" -PackagePath "$packages/$name.$version.nupkg" -PackItemsJson ($packItems -join "`n")
 }
-# Framework-dependent packaging retains per-TFM assets usable by older SDKs.
-# SelfContained=true in SDK 11 collapses them into tools/any/any (#867).
-dotnet pack src/grate/grate.csproj -c Release -p:PackAsTool=true -p:SelfContained=false -p:PackageVersion=$version -o $packages
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 foreach ($name in @($libraryNames) + @('grate')) {
