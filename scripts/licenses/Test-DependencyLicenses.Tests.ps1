@@ -155,6 +155,23 @@ try {
     $count++
 
     $nuspec = "$root/packages/fixture.primary/1.0.0/Fixture.Primary.nuspec"
+    $originalNuspec = Get-Content -LiteralPath $nuspec -Raw
+    $originalNuspec.Replace('<version>1.0.0</version>', '<version>1.0.0+original</version>') |
+        Set-Content -LiteralPath $nuspec -Encoding utf8NoBOM
+    Expect-Failure {
+        & $exporter -AssetsFile $product -OutputDirectory "$root/normalized-version" -RepositoryRoot $repository -SourceDirectory $root
+    } 'Original license text unavailable'
+    @{
+        'Fixture.Primary/1.0.0+original' = $source
+    } | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath "$root/sources.json" -Encoding utf8NoBOM
+    & $exporter -AssetsFile $product -OutputDirectory "$root/exact-version" -RepositoryRoot $repository -SourceDirectory $root
+    $exactVersion = Get-Content -LiteralPath "$root/exact-version/dependency-licenses.json" -Raw |
+        ConvertFrom-Json | Where-Object id -EQ 'Fixture.Primary'
+    Require ($exactVersion.version -ceq '1.0.0+original') 'Inventory must retain the exact nuspec version.'
+    Require ($exactVersion.evidence -ceq 'source-cache') 'Exact nuspec version must select the source cache entry.'
+    Set-Content -LiteralPath $nuspec -Value $originalNuspec -Encoding utf8NoBOM
+    $count++
+
     (Get-Content -LiteralPath $nuspec -Raw) -replace '<license[^>]*>.*?</license>', '<licenseUrl>https://example.test/legacy-license</licenseUrl>' |
         Set-Content -LiteralPath $nuspec -Encoding utf8NoBOM
     Expect-Failure { & $exporter -AssetsFile $product -OutputDirectory "$root/legacy-failure" -RepositoryRoot $repository } 'No declared license'

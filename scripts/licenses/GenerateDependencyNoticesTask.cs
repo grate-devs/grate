@@ -301,7 +301,10 @@ public sealed class GenerateDependencyNoticesTask : Microsoft.Build.Utilities.Ta
         }
         else if (license.Type == "expression" && !texts.Keys.Any(IsLicense))
         {
-            var source = cache.GetValue(key, StringComparison.OrdinalIgnoreCase) as JObject;
+            // Restore normalizes versions and drops build metadata. The source
+            // cache uses the exact version from the nuspec instead.
+            var sourceKey = XmlValue(metadata, "id") + "/" + XmlValue(metadata, "version");
+            var source = cache.GetValue(sourceKey, StringComparison.OrdinalIgnoreCase) as JObject;
             if (source != null)
             {
                 AddCachedLicenseTexts(key, RepositoryAttribute(metadata, "commit"), source, texts, evidence);
