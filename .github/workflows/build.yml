@@ -68,11 +68,14 @@ jobs:
       if: ${{ github.event_name != 'release' && inputs.release_tag == '' }}
       uses: gittools/actions/gitversion/setup@v5.0.0
       with:
-        versionSpec: '6.x'
+        versionSpec: '7.0.x'
     - name: Determine version
       if: ${{ github.event_name != 'release' && inputs.release_tag == '' }}
       id: gitversion
       uses: gittools/actions/gitversion/execute@v5.0.0
+      env:
+        # Keep the shared GitVersion.yml compatible with local GitVersion 6 builds.
+        GITVERSION_CONFIGURATION_VERSION: v6
     - name: Resolve and validate release context
       id: release-context
       env:
