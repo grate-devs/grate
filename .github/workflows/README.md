@@ -22,7 +22,8 @@ verification phases, and the existing `PR validation` / `CI result` gates.
 | [ci-packages.yml](ci-packages.yml) | NuGet consumer/package verification |
 | [ci-standalone.yml](ci-standalone.yml) | Native profile/RID checks and MSI/Debian lifecycle tests |
 | [ci-docker.yml](ci-docker.yml) | Native Alpine profile/architecture checks |
-| [ci-report.yml](ci-report.yml) | Diagnostic report aggregation |
+| [ci-report.yml](ci-report.yml) | Ordinary CI test report |
+| [ci-compatibility-report.yml](ci-compatibility-report.yml) | Diagnostic report for the compatibility matrix |
 
 `PR validation` still checks every expected producer and applicable correctness
 step through the Actions API. Reusable jobs add caller prefixes to displayed job

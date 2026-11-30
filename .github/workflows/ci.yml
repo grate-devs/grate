@@ -94,6 +94,12 @@ jobs:
     needs: validation-policy
     uses: ./.github/workflows/integration-tests.yml
 
+  compatibility-report:
+    name: Compatibility test report
+    if: always() && github.event_name == 'pull_request' && needs.compatibility.result != 'skipped'
+    needs: compatibility
+    uses: ./.github/workflows/ci-compatibility-report.yml
+
   report:
     # Diagnostic artifact. The test producers gate CI independently.
     name: Test report

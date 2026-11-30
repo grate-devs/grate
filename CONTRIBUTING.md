@@ -154,18 +154,16 @@ docker build -f installers/docker/Dockerfile -t grate-local:tests .
 
 ## CI scheduling
 
-PR CI first runs `Build`, `PR validation policy` and the Linux/Windows
-`Basic_tests` lanes in parallel.
-The database matrix, CodeQL analysis, NuGet/tool validation, standalone packages
-and Alpine checks start only after all four first-tier jobs succeed. Each suite
-still runs all supported target frameworks; isolated tests are not repeated in
-the database tier. Superseded PR runs are cancelled by workflow concurrency.
+PR CI starts with the shared validation preflight. On success the build,
+Linux/Windows isolated tests and compatibility workflow can start. The database
+matrix, CodeQL analysis, NuGet/tool validation, standalone packages and Alpine
+checks also wait for the build and isolated tests. Superseded PR runs are
+cancelled by workflow concurrency.
 
-This saves runner time on early failures at the cost of delaying expensive checks
-on successful runs. Test artifacts and the combined report cover both test tiers.
-`CI result` succeeds only when every CI phase succeeds, including reporting and
-the `PR validation` policy/inventory checks. A failed, cancelled, missing or
-unexpectedly skipped phase fails the aggregate.
+`CI result` requires all verification phases, including the compatibility
+producers and the `PR validation` inventory check. A failed, cancelled, missing
+or unexpectedly skipped required phase fails the aggregate. Both HTML reports
+collect their own test artifacts and can finish after the gate.
 This phase summary complements the `PR validation` matrix-inventory check added
 in #913. Its main-protection ruleset remains a separate proposal; workflow changes
 do not themselves configure repository branch protection.
