@@ -5,6 +5,19 @@
     <CentralPackageVersionOverrideEnabled>false</CentralPackageVersionOverrideEnabled>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Aspire hosting integration and its consumer example share one baseline. -->
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.SqlServer" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.Azure.AppContainers" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.Azure.AppService" Version="17.0.0" />
+    <PackageVersion Include="Azure.ResourceManager.AppContainers" Version="1.5.0" />
+    <PackageVersion Include="Aspire.Hosting.Kubernetes" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.Oracle" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.MySql" Version="17.0.0" />
+    <PackageVersion Include="CommunityToolkit.Aspire.Hosting.Sqlite" Version="17.0.0" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.0" />
     <!--
       .net sdk
     -->
@@ -44,5 +57,12 @@
     <PackageVersion Include="Testcontainers.MsSql" Version="4.16.0" />
     <PackageVersion Include="Xunit.DependencyInjection.Logging" Version="12.0.0" />
     <PackageVersion Include="MartinCostello.Logging.XUnit.v3" Version="0.7.1" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseAspireDependencyVersions)' == 'true' Or $(MSBuildProjectName.StartsWith('grate.aspire.')) Or $(MSBuildProjectName.StartsWith('Aspire.'))">
+    <!-- Aspire 17's .NET 10 hosting packages require these servicing versions. -->
+    <PackageVersion Update="Microsoft.Extensions.Logging.Console" Version="10.0.15" />
+    <PackageVersion Update="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+    <PackageVersion Update="Microsoft.Extensions.Hosting" Version="10.0.15" />
+    <PackageVersion Update="System.Security.Cryptography.Pkcs" Version="10.0.15" />
   </ItemGroup>
 </Project>

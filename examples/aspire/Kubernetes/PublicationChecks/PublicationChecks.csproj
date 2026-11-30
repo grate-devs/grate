@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsAspireHost>true</IsAspireHost>
+    <AspireUseCliBundle>true</AspireUseCliBundle>
+    <UserSecretsId>grate-aspire-kubernetes-publication-checks</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
+    <PackageReference Include="YamlDotNet" />
+    <ProjectReference Include="../../../../src/grate.aspire.kubernetes/grate.aspire.kubernetes.csproj" />
+    <Compile Include="../Shared/KubernetesExampleModel.cs" Link="KubernetesExampleModel.cs" />
+  </ItemGroup>
+</Project>
