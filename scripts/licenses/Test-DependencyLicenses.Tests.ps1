@@ -175,6 +175,30 @@ try {
         ConvertFrom-Json | Where-Object id -EQ 'Fixture.Primary'
     Require ($exactVersion.version -ceq '1.0.0+original') 'Inventory must retain the exact nuspec version.'
     Require ($exactVersion.evidence -ceq 'source-cache') 'Exact nuspec version must select the source cache entry.'
+    $otherLicense = 'Original upstream license for the differently cased version.'
+    Set-Content -LiteralPath "$root/other-license.txt" -Value $otherLicense -Encoding utf8NoBOM
+    $otherSource = @{
+        repositoryCommit = $source.repositoryCommit
+        texts = @(@{
+            file = 'other-license.txt'
+            sha256 = (Get-FileHash -LiteralPath "$root/other-license.txt").Hash.ToLowerInvariant()
+            url = 'https://example.test/other-version/LICENSE'
+        })
+    }
+    $exactEntry = '"fixture.primary/1.0.0+original":' + (ConvertTo-Json -InputObject $source -Depth 10 -Compress)
+    $otherEntry = '"Fixture.Primary/1.0.0+Original":' + (ConvertTo-Json -InputObject $otherSource -Depth 10 -Compress)
+    foreach ($cache in @("{$otherEntry,$exactEntry}", "{$exactEntry,$otherEntry}")) {
+        Set-Content -LiteralPath "$root/sources.json" -Value $cache -Encoding utf8NoBOM
+        & $exporter -AssetsFile $product -OutputDirectory "$root/case-variants" -RepositoryRoot $repository -SourceDirectory $root
+        $notice = Get-Content -LiteralPath "$root/case-variants/THIRD-PARTY-NOTICES.txt" -Raw
+        Require ($notice.Contains($source.texts[0].url)) 'Exact version did not select its source.'
+        Require (!$notice.Contains($otherLicense)) 'The other version contributed its license text.'
+    }
+    $duplicate = $otherEntry.Replace('/1.0.0+Original', '/1.0.0+original')
+    Set-Content -LiteralPath "$root/sources.json" -Value "{$exactEntry,$duplicate}" -Encoding utf8NoBOM
+    Expect-Failure {
+        & $exporter -AssetsFile $product -OutputDirectory "$root/ambiguous-source" -RepositoryRoot $repository -SourceDirectory $root
+    } 'Ambiguous source cache entries'
     @{
         'Fixture.Other/1.0.0' = $source
         'Fixture.Primary/1.0.0-preview.1' = $source

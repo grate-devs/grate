@@ -83,7 +83,9 @@ public sealed class GenerateDependencyNoticesTask : Microsoft.Build.Utilities.Ta
     private JObject ReadSourceCache()
     {
         var path = Path.Combine(SourceDirectory, "sources.json");
-        return File.Exists(path) ? JObject.Parse(File.ReadAllText(path)) : new JObject();
+        return File.Exists(path)
+            ? JObject.Parse(File.ReadAllText(path), new JsonLoadSettings { DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error })
+            : new JObject();
     }
 
     private ProjectAssets ReadProjectAssets(string path)
@@ -321,8 +323,15 @@ public sealed class GenerateDependencyNoticesTask : Microsoft.Build.Utilities.Ta
             // Restore drops build metadata. Match the ID without regard to
             // case, but require the exact nuspec version for source evidence.
             var versionSuffix = "/" + XmlValue(metadata, "version");
-            var entry = cache.Property(XmlValue(metadata, "id") + versionSuffix, StringComparison.OrdinalIgnoreCase);
-            var source = entry != null && entry.Name.EndsWith(versionSuffix, StringComparison.Ordinal) ? entry.Value as JObject : null;
+            var sourceKey = XmlValue(metadata, "id") + versionSuffix;
+            var entries = cache.Properties().Where(entry =>
+                entry.Name.EndsWith(versionSuffix, StringComparison.Ordinal) &&
+                string.Equals(entry.Name, sourceKey, StringComparison.OrdinalIgnoreCase)).Take(2).ToArray();
+            if (entries.Length > 1)
+            {
+                throw new InvalidOperationException("Ambiguous source cache entries for " + sourceKey + ".");
+            }
+            var source = entries.SingleOrDefault()?.Value as JObject;
             if (source != null)
             {
                 AddCachedLicenseTexts(key, RepositoryAttribute(metadata, "commit"), source, texts, evidence);

@@ -8,11 +8,28 @@ $ErrorActionPreference = 'Stop'
 $verifiedSources = Get-Content -LiteralPath "$PSScriptRoot/verified-sources.json" -Raw | ConvertFrom-Json -AsHashtable
 $inventory = Get-Content -LiteralPath $InventoryFile -Raw | ConvertFrom-Json -AsHashtable
 $cachePath = Join-Path $PSScriptRoot 'sources.json'
-$cache = [Collections.Generic.SortedDictionary[string, object]]::new([StringComparer]::OrdinalIgnoreCase)
+$keyComparer = [Collections.Generic.Comparer[string]]::Create({
+    param ([string]$Left, [string]$Right)
+    $leftId, $leftVersion = $Left -split '/', 2
+    $rightId, $rightVersion = $Right -split '/', 2
+    if ([StringComparer]::OrdinalIgnoreCase.Equals($leftId, $rightId)) {
+        return [StringComparer]::Ordinal.Compare($leftVersion, $rightVersion)
+    }
+    return [StringComparer]::OrdinalIgnoreCase.Compare($Left, $Right)
+})
+$cache = [Collections.Generic.SortedDictionary[string, object]]::new($keyComparer)
 if (Test-Path -LiteralPath $cachePath) {
-    $old = Get-Content -LiteralPath $cachePath -Raw | ConvertFrom-Json -AsHashtable
-    foreach ($entry in $old.GetEnumerator()) {
-        $cache[$entry.Key] = $entry.Value
+    $old = [Text.Json.JsonDocument]::Parse((Get-Content -LiteralPath $cachePath -Raw))
+    try {
+        foreach ($entry in $old.RootElement.EnumerateObject()) {
+            if ($cache.ContainsKey($entry.Name)) {
+                throw "Ambiguous source cache entries for $($entry.Name)."
+            }
+            $cache.Add($entry.Name, (ConvertFrom-Json -InputObject $entry.Value.GetRawText() -AsHashtable))
+        }
+    }
+    finally {
+        $old.Dispose()
     }
 }
 $requests = [Collections.Generic.Dictionary[string, object]]::new([StringComparer]::Ordinal)
@@ -56,14 +73,8 @@ foreach ($package in $inventory) {
         continue
     }
     $key = "$($package.id)/$($package.version)"
-    if ($cache.ContainsKey($key)) {
-        $existingKey = $cache.Keys.Where({ [StringComparer]::OrdinalIgnoreCase.Equals($_, $key) }, 'First')[0]
-        if (!$existingKey.EndsWith("/$($package.version)", [StringComparison]::Ordinal)) {
-            throw "Source cache key '$existingKey' differs in version casing from exact nuspec key '$key'. Resolve the conflicting entry before updating."
-        }
-        if ($cache[$key].repositoryCommit -ceq $package.repositoryCommit) {
-            continue
-        }
+    if ($cache.ContainsKey($key) -and $cache[$key].repositoryCommit -ceq $package.repositoryCommit) {
+        continue
     }
     $repository = $package.repository -replace '\.git$', ''
     $revision = $package.repositoryCommit

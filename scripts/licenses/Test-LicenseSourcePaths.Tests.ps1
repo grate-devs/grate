@@ -55,8 +55,17 @@ try {
     Set-Content -LiteralPath "$root/verified-sources.json" -Value '{}'
     Set-Content -LiteralPath "$root/audit.json" -Value '[{"id":"Fixture","version":"1.0.0+RR","repositoryCommit":"exact-commit","evidence":"missing-source"}]'
     $cachePath = Join-Path $root 'sources.json'
-    $cache = '{"fixture/1.0.0+rr":{"repositoryCommit":"exact-commit"}}'
-    Set-Content -LiteralPath $cachePath -Value $cache
+    $otherVersion = '"Fixture/1.0.0+rr":{"repositoryCommit":"other-commit"}'
+    $exactVersion = '"fixture/1.0.0+RR":{"repositoryCommit":"exact-commit"}'
+    foreach ($cache in @("{$otherVersion,$exactVersion}", "{$exactVersion,$otherVersion}")) {
+        Set-Content -LiteralPath $cachePath -Value $cache
+        $before = (Get-FileHash -LiteralPath $cachePath).Hash
+        & "$root/Update-LicenseSources.ps1" -InventoryFile "$root/audit.json"
+        Require ((Get-FileHash -LiteralPath $cachePath).Hash -ceq $before) 'Updater changed valid version variants or ID casing.'
+    }
+
+    $duplicate = '"Fixture/1.0.0+RR":{"repositoryCommit":"other-commit"}'
+    Set-Content -LiteralPath $cachePath -Value "{$exactVersion,$duplicate}"
     $before = (Get-FileHash -LiteralPath $cachePath).Hash
     $failure = $null
     try {
@@ -65,16 +74,28 @@ try {
     catch {
         $failure = $_.Exception.Message
     }
-    Require ($failure -clike "*'fixture/1.0.0+rr'*'Fixture/1.0.0+RR'*") 'Updater must identify both keys when exact version casing conflicts.'
-    Require ((Get-FileHash -LiteralPath $cachePath).Hash -ceq $before) 'Updater rewrote a conflicting entry.'
+    Require ($failure -clike '*Ambiguous source cache entries for Fixture/1.0.0+RR*') 'Updater must reject duplicate IDs for the exact same version.'
+    Require ((Get-FileHash -LiteralPath $cachePath).Hash -ceq $before) 'Updater rewrote an ambiguous cache.'
 
-    Set-Content -LiteralPath $cachePath -Value $cache.Replace('+rr', '+RR')
-    $before = (Get-FileHash -LiteralPath $cachePath).Hash
+    function Invoke-WebRequest {
+        param ([uri]$Uri, [switch]$SkipHttpErrorCheck)
+        Require ($Uri.AbsoluteUri.StartsWith('https://raw.githubusercontent.com/Acme/Fixture/new-commit/')) 'Unexpected fixture provenance.'
+        if ($Uri.AbsolutePath.EndsWith('/LICENSE.TXT')) {
+            return @{ StatusCode = 200; Content = 'Original license from the requested revision.' }
+        }
+        return @{ StatusCode = 404 }
+    }
+
+    Set-Content -LiteralPath "$root/audit.json" -Value '[{"id":"Fixture","version":"1.0.0+RR","repository":"https://github.com/Acme/Fixture","repositoryCommit":"new-commit","evidence":"missing-source"}]'
+    Set-Content -LiteralPath $cachePath -Value "{$otherVersion}"
     & "$root/Update-LicenseSources.ps1" -InventoryFile "$root/audit.json"
-    Require ((Get-FileHash -LiteralPath $cachePath).Hash -ceq $before) 'Updater rewrote a valid cache entry with different ID casing.'
+    $updatedCache = Get-Content -LiteralPath $cachePath -Raw | ConvertFrom-Json -AsHashtable
+    Require ($updatedCache.Count -eq 2) 'Adding the exact version must retain the differently cased version.'
+    Require ($updatedCache['Fixture/1.0.0+RR'].repositoryCommit -ceq 'new-commit') 'Exact version was not populated from the audited source.'
+    Require ($updatedCache['Fixture/1.0.0+rr'].repositoryCommit -ceq 'other-commit') 'Updater overwrote the other version.'
 }
 finally {
     Remove-Item -LiteralPath $root -Recurse -Force
 }
 Write-Host 'PASS: 4 readable source-path, byte-retention and collision scenarios.'
-Write-Host 'PASS: 2 exact-version source cache update scenarios.'
+Write-Host 'PASS: 4 exact-version source cache update scenarios.'
