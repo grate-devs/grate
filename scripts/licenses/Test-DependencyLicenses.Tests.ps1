@@ -162,13 +162,33 @@ try {
         & $exporter -AssetsFile $product -OutputDirectory "$root/normalized-version" -RepositoryRoot $repository -SourceDirectory $root
     } 'Original license text unavailable'
     @{
-        'Fixture.Primary/1.0.0+original' = $source
+        'Fixture.Primary/1.0.0+Original' = $source
+    } | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath "$root/sources.json" -Encoding utf8NoBOM
+    Expect-Failure {
+        & $exporter -AssetsFile $product -OutputDirectory "$root/wrong-metadata-case" -RepositoryRoot $repository -SourceDirectory $root
+    } 'Original license text unavailable'
+    @{
+        'fixture.primary/1.0.0+original' = $source
     } | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath "$root/sources.json" -Encoding utf8NoBOM
     & $exporter -AssetsFile $product -OutputDirectory "$root/exact-version" -RepositoryRoot $repository -SourceDirectory $root
     $exactVersion = Get-Content -LiteralPath "$root/exact-version/dependency-licenses.json" -Raw |
         ConvertFrom-Json | Where-Object id -EQ 'Fixture.Primary'
     Require ($exactVersion.version -ceq '1.0.0+original') 'Inventory must retain the exact nuspec version.'
     Require ($exactVersion.evidence -ceq 'source-cache') 'Exact nuspec version must select the source cache entry.'
+    @{
+        'Fixture.Other/1.0.0' = $source
+        'Fixture.Primary/1.0.0-preview.1' = $source
+    } | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath "$root/sources.json" -Encoding utf8NoBOM
+    $originalNuspec.Replace('<id>Fixture.Primary</id>', '<id>Fixture.Other</id>') |
+        Set-Content -LiteralPath $nuspec -Encoding utf8NoBOM
+    Expect-Failure {
+        & $exporter -AssetsFile $product -OutputDirectory "$root/wrong-id" -RepositoryRoot $repository -SourceDirectory $root
+    } 'Nuspec identity differs from NuGet restore'
+    $originalNuspec.Replace('<version>1.0.0</version>', '<version>1.0.0-preview.1</version>') |
+        Set-Content -LiteralPath $nuspec -Encoding utf8NoBOM
+    Expect-Failure {
+        & $exporter -AssetsFile $product -OutputDirectory "$root/wrong-prerelease" -RepositoryRoot $repository -SourceDirectory $root
+    } 'Nuspec identity differs from NuGet restore'
     Set-Content -LiteralPath $nuspec -Value $originalNuspec -Encoding utf8NoBOM
     $count++
 
