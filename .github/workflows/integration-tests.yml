@@ -321,6 +321,10 @@ jobs:
             type: SqlServerCaseSensitive
             distribution: SQLServer
             image: "mcr.microsoft.com/mssql/server:2022-latest"
+          - name: "PostgreSQL 19"
+            type: PostgreSQL
+            distribution: PostgreSQL
+            image: "postgres:19"
           - name: "PostgreSQL 18" 
             type: PostgreSQL
             distribution: PostgreSQL
