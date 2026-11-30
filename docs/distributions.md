@@ -97,14 +97,14 @@ evidence, checks provider selection, verifies every archived file by hash, and
 executes the unpacked CLI. All/SQLite also migrate and rerun a SQLite database.
 The release workflow runs the existing database command-line suites against the
 actual Linux x64 release ZIPs for All and each matching provider. Twelve checks
-cover provider defaults, including case-sensitive SQL Server. Another 42 checks
+cover provider defaults, including case-sensitive SQL Server. Another 44 checks
 cover All and the matching slim CLI against every database/image entry in the
 ordinary [version compatibility matrix](https://github.com/grate-devs/grate/blob/main/.github/workflows/integration-tests.yml).
 A policy test rejects differences in image tags, database types or profiles
 between these matrices. Both groups gate release publication.
 
-These are 54 archive execution checks plus 12 default-database and 42
-database-version suite executions, or 108 NativeAOT verification configurations.
+These are 54 archive execution checks plus 12 default-database and 44
+database-version suite executions, or 110 NativeAOT verification configurations.
 The 18 All/SQLite migration smoke checks are part of the archive checks, not
 additional configurations. The version suites run one NativeAOT executable form
 on net11.0/Linux x64; they are not multiplied by the four library TFMs.

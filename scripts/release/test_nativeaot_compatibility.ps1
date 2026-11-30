@@ -20,7 +20,7 @@ function Assert-NativeAotCompatibility {
     $matrix = $job.strategy.matrix
     Assert-Policy ($matrix.Count -eq 2 -and ($matrix.variant -join ',') -ceq 'All,Slim') 'Run both All and matching slim profiles without matrix exclusions.'
     $canonical = @($Integration.jobs['cli-database-integration-tests'].strategy.matrix.database)
-    Assert-Policy ($canonical.Count -eq 21 -and @($matrix.database).Count -eq 21) 'Preserve all 21 existing database/image cases, yielding 42 compatibility jobs.'
+    Assert-Policy ($canonical.Count -eq 22 -and @($matrix.database).Count -eq 22) 'Preserve all 22 existing database/image cases, yielding 44 compatibility jobs.'
     foreach ($reference in $canonical) {
         $matches = @($matrix.database | Where-Object name -CEQ $reference.name)
         Assert-Policy ($matches.Count -eq 1) "Missing or duplicate compatibility case: $($reference.name)."
@@ -81,7 +81,7 @@ $integration = Read-Workflow -Name 'integration-tests.yml' -Raw
 Assert-NativeAotCompatibility -Build $build -Compatibility $compatibility -Integration $integration
 
 $mutations = @(
-    @{ Change = { param($b, $c) $c.jobs.main.strategy.matrix.database = @($c.jobs.main.strategy.matrix.database | Where-Object name -CNE 'PostgreSQL 12') }; Error = '*all 21*' },
+    @{ Change = { param($b, $c) $c.jobs.main.strategy.matrix.database = @($c.jobs.main.strategy.matrix.database | Where-Object name -CNE 'PostgreSQL 12') }; Error = '*all 22*' },
     @{ Change = { param($b, $c) $c.jobs.main.strategy.matrix.database[0].image = 'mcr.microsoft.com/mssql/server:2022-latest' }; Error = '*image differs*' },
     @{ Change = { param($b, $c) $c.jobs.main.strategy.matrix.variant = @('All') }; Error = '*both All*' },
     @{ Change = { param($b, $c) (Get-ActionStep -Job $c.jobs.main -Action 'actions/download-artifact').with.name = 'grate-linux-x64-self-contained' }; Error = '*versioned NativeAOT archive*' },
@@ -103,4 +103,4 @@ foreach ($mutation in $mutations) {
     }
     Assert-Policy ($null -ne $caught -and $caught.Exception.Message -like $mutation.Error) "Mutation escaped its intended compatibility assertion: $($mutation.Error)"
 }
-Write-Host "PASS: all 42 NativeAOT compatibility identities match the existing 21 database/images; same-run archive/image routing and release gates reject $($mutations.Count) broken configurations."
+Write-Host "PASS: all 44 NativeAOT compatibility identities match the existing 22 database/images; same-run archive/image routing and release gates reject $($mutations.Count) broken configurations."

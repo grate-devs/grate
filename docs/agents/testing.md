@@ -125,7 +125,7 @@ same requirement when running downloaded test DLLs with `dotnet test --test-modu
 - **Native AOT:** [release-native-aot.yml](../../.github/workflows/release-native-aot.yml)
   publishes and executes all six profiles on nine native RIDs, with SQLite
   migration/rerun smoke checks for All/SQLite. The release workflow also runs
-  twelve provider-default CLI suites and 42 database-version compatibility
+  twelve provider-default CLI suites and 44 database-version compatibility
   suites against its actual Linux x64 NativeAOT ZIPs. The latter matrix must
   match the ordinary CLI compatibility entries exactly; both database groups
   gate release publication. The test runners stay normal JIT builds, and these
