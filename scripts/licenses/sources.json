@@ -1,4 +1,191 @@
 {
+  "Aspire.Hosting.Azure.AppContainers/17.0.0": {
+    "repositoryCommit": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "sourceRevision": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/aspire/2d325b13709752ba6d9a943635c5e2940a2530c0/LICENSE.TXT",
+        "file": "text/dotnet/dotnet/license.txt",
+        "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Aspire.Hosting.Azure.ApplicationInsights/17.0.0": {
+    "repositoryCommit": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "sourceRevision": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/aspire/2d325b13709752ba6d9a943635c5e2940a2530c0/LICENSE.TXT",
+        "file": "text/dotnet/dotnet/license.txt",
+        "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Aspire.Hosting.Azure.AppService/17.0.0": {
+    "repositoryCommit": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "sourceRevision": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/aspire/2d325b13709752ba6d9a943635c5e2940a2530c0/LICENSE.TXT",
+        "file": "text/dotnet/dotnet/license.txt",
+        "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Aspire.Hosting.Azure.ContainerRegistry/17.0.0": {
+    "repositoryCommit": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "sourceRevision": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/aspire/2d325b13709752ba6d9a943635c5e2940a2530c0/LICENSE.TXT",
+        "file": "text/dotnet/dotnet/license.txt",
+        "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Aspire.Hosting.Azure.OperationalInsights/17.0.0": {
+    "repositoryCommit": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "sourceRevision": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/aspire/2d325b13709752ba6d9a943635c5e2940a2530c0/LICENSE.TXT",
+        "file": "text/dotnet/dotnet/license.txt",
+        "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Aspire.Hosting.Azure/17.0.0": {
+    "repositoryCommit": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "sourceRevision": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/aspire/2d325b13709752ba6d9a943635c5e2940a2530c0/LICENSE.TXT",
+        "file": "text/dotnet/dotnet/license.txt",
+        "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Aspire.Hosting.Kubernetes/17.0.0": {
+    "repositoryCommit": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "sourceRevision": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/aspire/2d325b13709752ba6d9a943635c5e2940a2530c0/LICENSE.TXT",
+        "file": "text/dotnet/dotnet/license.txt",
+        "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Aspire.Hosting.MySql/17.0.0": {
+    "repositoryCommit": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "sourceRevision": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/aspire/2d325b13709752ba6d9a943635c5e2940a2530c0/LICENSE.TXT",
+        "file": "text/dotnet/dotnet/license.txt",
+        "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Aspire.Hosting.Oracle/17.0.0": {
+    "repositoryCommit": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "sourceRevision": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/aspire/2d325b13709752ba6d9a943635c5e2940a2530c0/LICENSE.TXT",
+        "file": "text/dotnet/dotnet/license.txt",
+        "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Aspire.Hosting.PostgreSQL/17.0.0": {
+    "repositoryCommit": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "sourceRevision": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/aspire/2d325b13709752ba6d9a943635c5e2940a2530c0/LICENSE.TXT",
+        "file": "text/dotnet/dotnet/license.txt",
+        "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Aspire.Hosting.SqlServer/17.0.0": {
+    "repositoryCommit": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "sourceRevision": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/aspire/2d325b13709752ba6d9a943635c5e2940a2530c0/LICENSE.TXT",
+        "file": "text/dotnet/dotnet/license.txt",
+        "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Aspire.Hosting/17.0.0": {
+    "repositoryCommit": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "sourceRevision": "2d325b13709752ba6d9a943635c5e2940a2530c0",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/aspire/2d325b13709752ba6d9a943635c5e2940a2530c0/LICENSE.TXT",
+        "file": "text/dotnet/dotnet/license.txt",
+        "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "AspNetCore.HealthChecks.MySql/9.0.0": {
+    "repositoryCommit": "2b47b154cb48f1cdf7a7708b3708e8187dc09502",
+    "sourceRevision": "2b47b154cb48f1cdf7a7708b3708e8187dc09502",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Xabaril/AspNetCore.Diagnostics.HealthChecks/2b47b154cb48f1cdf7a7708b3708e8187dc09502/LICENSE",
+        "file": "text/xabaril/aspnetcore.diagnostics.healthchecks/license.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    ]
+  },
+  "AspNetCore.HealthChecks.NpgSql/9.0.0": {
+    "repositoryCommit": "2b47b154cb48f1cdf7a7708b3708e8187dc09502",
+    "sourceRevision": "2b47b154cb48f1cdf7a7708b3708e8187dc09502",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Xabaril/AspNetCore.Diagnostics.HealthChecks/2b47b154cb48f1cdf7a7708b3708e8187dc09502/LICENSE",
+        "file": "text/xabaril/aspnetcore.diagnostics.healthchecks/license.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    ]
+  },
+  "AspNetCore.HealthChecks.Oracle/9.0.0": {
+    "repositoryCommit": "2b47b154cb48f1cdf7a7708b3708e8187dc09502",
+    "sourceRevision": "2b47b154cb48f1cdf7a7708b3708e8187dc09502",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Xabaril/AspNetCore.Diagnostics.HealthChecks/2b47b154cb48f1cdf7a7708b3708e8187dc09502/LICENSE",
+        "file": "text/xabaril/aspnetcore.diagnostics.healthchecks/license.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    ]
+  },
+  "AspNetCore.HealthChecks.SqlServer/9.0.0": {
+    "repositoryCommit": "2b47b154cb48f1cdf7a7708b3708e8187dc09502",
+    "sourceRevision": "2b47b154cb48f1cdf7a7708b3708e8187dc09502",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Xabaril/AspNetCore.Diagnostics.HealthChecks/2b47b154cb48f1cdf7a7708b3708e8187dc09502/LICENSE",
+        "file": "text/xabaril/aspnetcore.diagnostics.healthchecks/license.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    ]
+  },
+  "AspNetCore.HealthChecks.Uris/9.0.0": {
+    "repositoryCommit": "2b47b154cb48f1cdf7a7708b3708e8187dc09502",
+    "sourceRevision": "2b47b154cb48f1cdf7a7708b3708e8187dc09502",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Xabaril/AspNetCore.Diagnostics.HealthChecks/2b47b154cb48f1cdf7a7708b3708e8187dc09502/LICENSE",
+        "file": "text/xabaril/aspnetcore.diagnostics.healthchecks/license.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    ]
+  },
   "AwesomeAssertions/9.6.0": {
     "repositoryCommit": "e3679af2c80726b2d046faba91cbebee0b6175aa",
     "sourceRevision": "e3679af2c80726b2d046faba91cbebee0b6175aa",
@@ -79,6 +266,22 @@
       }
     ]
   },
+  "Azure.Core/1.63.0": {
+    "repositoryCommit": "117f784c4102d93b65978d3b3d72de36c8824105",
+    "sourceRevision": "117f784c4102d93b65978d3b3d72de36c8824105",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/117f784c4102d93b65978d3b3d72de36c8824105/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/117f784c4102d93b65978d3b3d72de36c8824105/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
   "Azure.Identity/1.10.3": {
     "repositoryCommit": "a4954de627877bdebdb938b431c918bed192cea5",
     "sourceRevision": "a4954de627877bdebdb938b431c918bed192cea5",
@@ -140,6 +343,257 @@
         "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/05d48fdf0c35f249c2b2453b1579644099bd85c4/NOTICE.txt",
         "file": "text/azure/azure-sdk-for-net/notice-azure.identity-1.18.0.txt",
         "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "Azure.Identity/1.21.0": {
+    "repositoryCommit": "f7400e4471111bf7f2154834022786119acbdd77",
+    "sourceRevision": "f7400e4471111bf7f2154834022786119acbdd77",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/f7400e4471111bf7f2154834022786119acbdd77/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/f7400e4471111bf7f2154834022786119acbdd77/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "Azure.Provisioning.AppContainers/1.2.0": {
+    "repositoryCommit": "3a23a97b2d1bcfdd1a703e40fe97047d66e19ac7",
+    "sourceRevision": "3a23a97b2d1bcfdd1a703e40fe97047d66e19ac7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/3a23a97b2d1bcfdd1a703e40fe97047d66e19ac7/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/3a23a97b2d1bcfdd1a703e40fe97047d66e19ac7/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "Azure.Provisioning.ApplicationInsights/1.1.0": {
+    "repositoryCommit": "ab408d66d7e4e331fad2a9ac1493959c4e5d745d",
+    "sourceRevision": "ab408d66d7e4e331fad2a9ac1493959c4e5d745d",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/ab408d66d7e4e331fad2a9ac1493959c4e5d745d/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/ab408d66d7e4e331fad2a9ac1493959c4e5d745d/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "Azure.Provisioning.AppService/1.3.1": {
+    "repositoryCommit": "ec3b52ca325bb808778d7646923bad3dbd86dfbe",
+    "sourceRevision": "ec3b52ca325bb808778d7646923bad3dbd86dfbe",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/ec3b52ca325bb808778d7646923bad3dbd86dfbe/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/ec3b52ca325bb808778d7646923bad3dbd86dfbe/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "Azure.Provisioning.ContainerRegistry/1.1.0": {
+    "repositoryCommit": "ab408d66d7e4e331fad2a9ac1493959c4e5d745d",
+    "sourceRevision": "ab408d66d7e4e331fad2a9ac1493959c4e5d745d",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/ab408d66d7e4e331fad2a9ac1493959c4e5d745d/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/ab408d66d7e4e331fad2a9ac1493959c4e5d745d/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "Azure.Provisioning.KeyVault/1.1.0": {
+    "repositoryCommit": "ab408d66d7e4e331fad2a9ac1493959c4e5d745d",
+    "sourceRevision": "ab408d66d7e4e331fad2a9ac1493959c4e5d745d",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/ab408d66d7e4e331fad2a9ac1493959c4e5d745d/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/ab408d66d7e4e331fad2a9ac1493959c4e5d745d/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "Azure.Provisioning.OperationalInsights/1.1.0": {
+    "repositoryCommit": "b232e927d71be11ec35a3921472d65c4e8887680",
+    "sourceRevision": "b232e927d71be11ec35a3921472d65c4e8887680",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/b232e927d71be11ec35a3921472d65c4e8887680/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/b232e927d71be11ec35a3921472d65c4e8887680/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "Azure.Provisioning.Storage/1.2.0": {
+    "repositoryCommit": "c9030443c59bfdd1417f01108fa6930592a41524",
+    "sourceRevision": "c9030443c59bfdd1417f01108fa6930592a41524",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/c9030443c59bfdd1417f01108fa6930592a41524/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/c9030443c59bfdd1417f01108fa6930592a41524/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "Azure.Provisioning/1.6.0": {
+    "repositoryCommit": "4d32854480515e716c762be7925660bce6da251a",
+    "sourceRevision": "4d32854480515e716c762be7925660bce6da251a",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/4d32854480515e716c762be7925660bce6da251a/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/4d32854480515e716c762be7925660bce6da251a/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "Azure.ResourceManager.AppContainers/1.5.0": {
+    "repositoryCommit": "5fe6c991f185a2949a178556eb1bfac59c686d0d",
+    "sourceRevision": "5fe6c991f185a2949a178556eb1bfac59c686d0d",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/5fe6c991f185a2949a178556eb1bfac59c686d0d/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/5fe6c991f185a2949a178556eb1bfac59c686d0d/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "Azure.ResourceManager.Authorization/1.1.7": {
+    "repositoryCommit": "f1ce8e8a389e35c76d1c108ec29b06e58ad7960c",
+    "sourceRevision": "f1ce8e8a389e35c76d1c108ec29b06e58ad7960c",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/f1ce8e8a389e35c76d1c108ec29b06e58ad7960c/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/f1ce8e8a389e35c76d1c108ec29b06e58ad7960c/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "Azure.ResourceManager.KeyVault/1.4.0": {
+    "repositoryCommit": "75a7ef8ab6eae983be2334991e4584a4f5f91d71",
+    "sourceRevision": "75a7ef8ab6eae983be2334991e4584a4f5f91d71",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/75a7ef8ab6eae983be2334991e4584a4f5f91d71/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/75a7ef8ab6eae983be2334991e4584a4f5f91d71/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "Azure.ResourceManager.Resources.Deployments/1.0.0": {
+    "repositoryCommit": "e9d5beb9ce06dba6fe977b4cba63e06053078ef3",
+    "sourceRevision": "e9d5beb9ce06dba6fe977b4cba63e06053078ef3",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/e9d5beb9ce06dba6fe977b4cba63e06053078ef3/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/e9d5beb9ce06dba6fe977b4cba63e06053078ef3/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "Azure.ResourceManager/1.14.0": {
+    "repositoryCommit": "20650984a4054fe812c415898c0593415c97da06",
+    "sourceRevision": "20650984a4054fe812c415898c0593415c97da06",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/20650984a4054fe812c415898c0593415c97da06/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/20650984a4054fe812c415898c0593415c97da06/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "Azure.Security.KeyVault.Secrets/4.11.1": {
+    "repositoryCommit": "d5b131e81eaa1c7d7101f686d4c92286d004cb2a",
+    "sourceRevision": "d5b131e81eaa1c7d7101f686d4c92286d004cb2a",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/d5b131e81eaa1c7d7101f686d4c92286d004cb2a/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/d5b131e81eaa1c7d7101f686d4c92286d004cb2a/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "CommunityToolkit.Aspire.Hosting.Sqlite/17.0.0": {
+    "repositoryCommit": "2f40b6ddfb664ca38623b830964efa6a4abaaa45",
+    "sourceRevision": "2f40b6ddfb664ca38623b830964efa6a4abaaa45",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/CommunityToolkit/Aspire/2f40b6ddfb664ca38623b830964efa6a4abaaa45/LICENSE",
+        "file": "text/communitytoolkit/aspire/license.txt",
+        "sha256": "9b6052c88978ec161a2694f01f522c2a1f75fea4882e2a153ca2aaf37bc2a25b"
       }
     ]
   },
@@ -207,6 +661,17 @@
       }
     ]
   },
+  "Google.Protobuf/3.36.1": {
+    "repositoryCommit": "f377bfefc5e2cfab68b816903c25b23e091c439d",
+    "sourceRevision": "f377bfefc5e2cfab68b816903c25b23e091c439d",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/protocolbuffers/protobuf/f377bfefc5e2cfab68b816903c25b23e091c439d/LICENSE",
+        "file": "text/protocolbuffers/protobuf/license.txt",
+        "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+      }
+    ]
+  },
   "grate.sqlserver/2.0.0": {
     "repositoryCommit": "4b1749ca2d0dea4c7f805e8c3142b4c9ac74630e",
     "sourceRevision": "4b1749ca2d0dea4c7f805e8c3142b4c9ac74630e",
@@ -229,6 +694,126 @@
       }
     ]
   },
+  "Grpc.AspNetCore.Server.ClientFactory/2.83.0": {
+    "repositoryCommit": "4301104498e53898a452e8fb2fea6c0b1492b755",
+    "sourceRevision": "4301104498e53898a452e8fb2fea6c0b1492b755",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/grpc/grpc-dotnet/4301104498e53898a452e8fb2fea6c0b1492b755/LICENSE",
+        "file": "text/apache/license-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    ]
+  },
+  "Grpc.AspNetCore.Server/2.83.0": {
+    "repositoryCommit": "4301104498e53898a452e8fb2fea6c0b1492b755",
+    "sourceRevision": "4301104498e53898a452e8fb2fea6c0b1492b755",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/grpc/grpc-dotnet/4301104498e53898a452e8fb2fea6c0b1492b755/LICENSE",
+        "file": "text/apache/license-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    ]
+  },
+  "Grpc.AspNetCore/2.83.0": {
+    "repositoryCommit": "4301104498e53898a452e8fb2fea6c0b1492b755",
+    "sourceRevision": "4301104498e53898a452e8fb2fea6c0b1492b755",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/grpc/grpc-dotnet/4301104498e53898a452e8fb2fea6c0b1492b755/LICENSE",
+        "file": "text/apache/license-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    ]
+  },
+  "Grpc.Core.Api/2.83.0": {
+    "repositoryCommit": "4301104498e53898a452e8fb2fea6c0b1492b755",
+    "sourceRevision": "4301104498e53898a452e8fb2fea6c0b1492b755",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/grpc/grpc-dotnet/4301104498e53898a452e8fb2fea6c0b1492b755/LICENSE",
+        "file": "text/apache/license-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    ]
+  },
+  "Grpc.Net.Client/2.83.0": {
+    "repositoryCommit": "4301104498e53898a452e8fb2fea6c0b1492b755",
+    "sourceRevision": "4301104498e53898a452e8fb2fea6c0b1492b755",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/grpc/grpc-dotnet/4301104498e53898a452e8fb2fea6c0b1492b755/LICENSE",
+        "file": "text/apache/license-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    ]
+  },
+  "Grpc.Net.ClientFactory/2.83.0": {
+    "repositoryCommit": "4301104498e53898a452e8fb2fea6c0b1492b755",
+    "sourceRevision": "4301104498e53898a452e8fb2fea6c0b1492b755",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/grpc/grpc-dotnet/4301104498e53898a452e8fb2fea6c0b1492b755/LICENSE",
+        "file": "text/apache/license-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    ]
+  },
+  "Grpc.Net.Common/2.83.0": {
+    "repositoryCommit": "4301104498e53898a452e8fb2fea6c0b1492b755",
+    "sourceRevision": "4301104498e53898a452e8fb2fea6c0b1492b755",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/grpc/grpc-dotnet/4301104498e53898a452e8fb2fea6c0b1492b755/LICENSE",
+        "file": "text/apache/license-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    ]
+  },
+  "Grpc.Tools/2.83.0": {
+    "repositoryCommit": "c876f4da50f7da2f331888b88b2a7243514139fe",
+    "sourceRevision": "c876f4da50f7da2f331888b88b2a7243514139fe",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/grpc/grpc/c876f4da50f7da2f331888b88b2a7243514139fe/LICENSE",
+        "file": "text/grpc/grpc/license.txt",
+        "sha256": "58c86a3f2b5cca0ebdf9ed3e7f4e6dc38e3b38796d8c3dc92064c62a4e39d0dd"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/grpc/grpc/c876f4da50f7da2f331888b88b2a7243514139fe/NOTICE.txt",
+        "file": "text/grpc/grpc/notice.txt",
+        "sha256": "693ff28ec216d5112ac1bbfe64ef539005867d1c7bd427b57d579683293b947f"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/protocolbuffers/protobuf/35cd01f9fe9afbeea38cc7b979a3b6bfcde82c03/LICENSE",
+        "file": "text/protocolbuffers/protobuf/license.txt",
+        "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+      }
+    ]
+  },
+  "Hex1b/0.173.0": {
+    "repositoryCommit": "98d87666917be307caaff5cd9946916b42ee3a54",
+    "sourceRevision": "98d87666917be307caaff5cd9946916b42ee3a54",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/mitchdenny/hex1b/98d87666917be307caaff5cd9946916b42ee3a54/LICENSE",
+        "file": "text/mitchdenny/hex1b/license.txt",
+        "sha256": "95eb746c89093bc79ffaae6c410c2abaaa4332e0335d87602ee76fa040b69144"
+      }
+    ]
+  },
+  "KubernetesClient/19.0.2": {
+    "repositoryCommit": "f93cab47eb098242347d6f33752b304fd3bb9302",
+    "sourceRevision": "f93cab47eb098242347d6f33752b304fd3bb9302",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/kubernetes-client/csharp/f93cab47eb098242347d6f33752b304fd3bb9302/LICENSE",
+        "file": "text/kubernetes-client/csharp/license.txt",
+        "sha256": "04e85fa5facc79ab9c0056b6ba88aeffd6d901ece5723cf07fc1ca87ab6b5247"
+      }
+    ]
+  },
   "MartinCostello.Logging.XUnit.v3/0.7.1": {
     "repositoryCommit": "cf061e79fb1d0bfdb0b5bb2349879c10c3e15144",
     "sourceRevision": "cf061e79fb1d0bfdb0b5bb2349879c10c3e15144",
@@ -242,6 +827,28 @@
         "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
         "file": "text/apache/license-2.0.txt",
         "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    ]
+  },
+  "MessagePack.Annotations/2.5.307": {
+    "repositoryCommit": "6afd51b6cfe2f97806d2cf467dc264f398fb4330",
+    "sourceRevision": "6afd51b6cfe2f97806d2cf467dc264f398fb4330",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/MessagePack-CSharp/MessagePack-CSharp/6afd51b6cfe2f97806d2cf467dc264f398fb4330/LICENSE",
+        "file": "text/messagepack-csharp/messagepack-csharp/license.txt",
+        "sha256": "3c267c978e61b4abdf822dcdb7b70a0d34404f602a56d7cfc619acbb72da1dbc"
+      }
+    ]
+  },
+  "MessagePack/2.5.307": {
+    "repositoryCommit": "6afd51b6cfe2f97806d2cf467dc264f398fb4330",
+    "sourceRevision": "6afd51b6cfe2f97806d2cf467dc264f398fb4330",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/MessagePack-CSharp/MessagePack-CSharp/6afd51b6cfe2f97806d2cf467dc264f398fb4330/LICENSE",
+        "file": "text/messagepack-csharp/messagepack-csharp/license.txt",
+        "sha256": "3c267c978e61b4abdf822dcdb7b70a0d34404f602a56d7cfc619acbb72da1dbc"
       }
     ]
   },
@@ -344,6 +951,17 @@
       }
     ]
   },
+  "Microsoft.Bcl.AsyncInterfaces/10.0.10": {
+    "repositoryCommit": "f7d90799ce4ef09a0bb257852a57248d2a8fb8dd",
+    "sourceRevision": "f7d90799ce4ef09a0bb257852a57248d2a8fb8dd",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/f7d90799ce4ef09a0bb257852a57248d2a8fb8dd/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Bcl.AsyncInterfaces/10.0.2": {
     "repositoryCommit": "44525024595742ebe09023abe709df51de65009b",
     "sourceRevision": "44525024595742ebe09023abe709df51de65009b",
@@ -363,6 +981,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Microsoft.Bcl.Cryptography/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -587,6 +1216,39 @@
       }
     ]
   },
+  "Microsoft.Extensions.AI.Abstractions/10.5.2": {
+    "repositoryCommit": "2a86d759c251eee39274c191bd9f8e14c58f875a",
+    "sourceRevision": "2a86d759c251eee39274c191bd9f8e14c58f875a",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/extensions/2a86d759c251eee39274c191bd9f8e14c58f875a/LICENSE",
+        "file": "text/dotnet/extensions/license.txt",
+        "sha256": "47f0ad8ba753eae5de6178291cd8f38bbb42d2368b177f8e11714ad17c701275"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Caching.Abstractions/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Caching.Memory/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Extensions.Configuration.Abstractions/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -595,6 +1257,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Configuration.Abstractions/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -609,6 +1282,17 @@
       }
     ]
   },
+  "Microsoft.Extensions.Configuration.Binder/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Extensions.Configuration.CommandLine/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -617,6 +1301,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Configuration.CommandLine/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -631,6 +1326,17 @@
       }
     ]
   },
+  "Microsoft.Extensions.Configuration.EnvironmentVariables/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Extensions.Configuration.FileExtensions/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -639,6 +1345,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Configuration.FileExtensions/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -653,6 +1370,17 @@
       }
     ]
   },
+  "Microsoft.Extensions.Configuration.Json/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Extensions.Configuration.UserSecrets/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -664,6 +1392,17 @@
       }
     ]
   },
+  "Microsoft.Extensions.Configuration.UserSecrets/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Extensions.Configuration/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -672,6 +1411,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Configuration/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -697,6 +1447,17 @@
       }
     ]
   },
+  "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Extensions.DependencyInjection/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -705,6 +1466,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Microsoft.Extensions.DependencyInjection/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -730,6 +1502,39 @@
       }
     ]
   },
+  "Microsoft.Extensions.Diagnostics.Abstractions/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/aspnetcore/LICENSE.txt",
+        "file": "text/dotnet/aspnetcore/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Diagnostics.HealthChecks/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/aspnetcore/LICENSE.txt",
+        "file": "text/dotnet/aspnetcore/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Extensions.Diagnostics/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -738,6 +1543,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Diagnostics/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -752,6 +1568,17 @@
       }
     ]
   },
+  "Microsoft.Extensions.FileProviders.Abstractions/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Extensions.FileProviders.Physical/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -760,6 +1587,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Microsoft.Extensions.FileProviders.Physical/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -774,6 +1612,17 @@
       }
     ]
   },
+  "Microsoft.Extensions.FileSystemGlobbing/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Extensions.Hosting.Abstractions/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -785,6 +1634,17 @@
       }
     ]
   },
+  "Microsoft.Extensions.Hosting.Abstractions/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Extensions.Hosting/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -793,6 +1653,28 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Hosting/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Http/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -818,6 +1700,17 @@
       }
     ]
   },
+  "Microsoft.Extensions.Logging.Abstractions/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Extensions.Logging.Configuration/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -826,6 +1719,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Logging.Configuration/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -840,6 +1744,17 @@
       }
     ]
   },
+  "Microsoft.Extensions.Logging.Console/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Extensions.Logging.Debug/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -848,6 +1763,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Logging.Debug/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -862,6 +1788,17 @@
       }
     ]
   },
+  "Microsoft.Extensions.Logging.EventLog/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Extensions.Logging.EventSource/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -870,6 +1807,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Logging.EventSource/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -884,6 +1832,17 @@
       }
     ]
   },
+  "Microsoft.Extensions.Logging/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Extensions.Options.ConfigurationExtensions/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -892,6 +1851,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Options.ConfigurationExtensions/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -906,6 +1876,17 @@
       }
     ]
   },
+  "Microsoft.Extensions.Options/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Extensions.Primitives/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -914,6 +1895,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Microsoft.Extensions.Primitives/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -972,6 +1964,22 @@
       }
     ]
   },
+  "Microsoft.Identity.Client.Extensions.Msal/4.90.0": {
+    "repositoryCommit": "09b427524fdae98e4bcb1fcf72e2fe50813d48f1",
+    "sourceRevision": "09b427524fdae98e4bcb1fcf72e2fe50813d48f1",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/AzureAD/microsoft-authentication-library-for-dotnet/09b427524fdae98e4bcb1fcf72e2fe50813d48f1/LICENSE",
+        "file": "text/azuread/microsoft-authentication-library-for-dotnet/license.txt",
+        "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/AzureAD/microsoft-authentication-library-for-dotnet/09b427524fdae98e4bcb1fcf72e2fe50813d48f1/ThirdPartyNotice.txt",
+        "file": "text/azuread/microsoft-authentication-library-for-dotnet/thirdpartynotice.txt",
+        "sha256": "6ceaa32c30e007e6f7f7a4ba5e07926da77c82866c459f29b020e66c78d8adcf"
+      }
+    ]
+  },
   "Microsoft.Identity.Client/4.56.0": {
     "repositoryCommit": "29cbbb0ebe4361c98bcfaf9f00092c1517939ea3",
     "sourceRevision": "29cbbb0ebe4361c98bcfaf9f00092c1517939ea3",
@@ -1013,6 +2021,22 @@
         "url": "https://raw.githubusercontent.com/AzureAD/microsoft-authentication-library-for-dotnet/bad7cae331c1d9e699ca2150a5fecb108ea54916/LICENSE",
         "file": "text/azuread/microsoft-authentication-library-for-dotnet/license.txt",
         "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+      }
+    ]
+  },
+  "Microsoft.Identity.Client/4.90.0": {
+    "repositoryCommit": "09b427524fdae98e4bcb1fcf72e2fe50813d48f1",
+    "sourceRevision": "09b427524fdae98e4bcb1fcf72e2fe50813d48f1",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/AzureAD/microsoft-authentication-library-for-dotnet/09b427524fdae98e4bcb1fcf72e2fe50813d48f1/LICENSE",
+        "file": "text/azuread/microsoft-authentication-library-for-dotnet/license.txt",
+        "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/AzureAD/microsoft-authentication-library-for-dotnet/09b427524fdae98e4bcb1fcf72e2fe50813d48f1/ThirdPartyNotice.txt",
+        "file": "text/azuread/microsoft-authentication-library-for-dotnet/thirdpartynotice.txt",
+        "sha256": "6ceaa32c30e007e6f7f7a4ba5e07926da77c82866c459f29b020e66c78d8adcf"
       }
     ]
   },
@@ -1178,6 +2202,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/5254d8bcf59917edc1e1abc33bdf2442b77b1c70/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Microsoft.NET.StringTools/18.4.0": {
+    "repositoryCommit": "6e61e96acff3f3bd97740401540053cc2d49b189",
+    "sourceRevision": "6e61e96acff3f3bd97740401540053cc2d49b189",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/msbuild/6e61e96acff3f3bd97740401540053cc2d49b189/LICENSE",
+        "file": "text/dotnet/msbuild/license.txt",
+        "sha256": "9aebac42398b50e652a84a7b92d70e85cd1a9c8746558a743dc6cec11b8d7d3e"
       }
     ]
   },
@@ -1371,6 +2406,60 @@
       }
     ]
   },
+  "Microsoft.VisualStudio.Threading.Only/17.14.15": {
+    "repositoryCommit": "a6094b6fea9846b21867b5c18f1c2c798caa0e24",
+    "sourceRevision": "a6094b6fea9846b21867b5c18f1c2c798caa0e24",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/vs-threading/a6094b6fea9846b21867b5c18f1c2c798caa0e24/LICENSE",
+        "file": "text/microsoft/vs-threading/license.txt",
+        "sha256": "492ad816c18066132e6153dbecb698d97ee54f916b24908f3346b6118bd8c4eb"
+      }
+    ]
+  },
+  "Microsoft.VisualStudio.Validation/17.13.22": {
+    "repositoryCommit": "fd7027e236db97b472614237b1453022e24ef146",
+    "sourceRevision": "fd7027e236db97b472614237b1453022e24ef146",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/vs-validation/fd7027e236db97b472614237b1453022e24ef146/LICENSE",
+        "file": "text/microsoft/vs-validation/license.txt",
+        "sha256": "141df76637e66c7778cbeba736fa0d05baba044431e26bc46764ff2e5caea193"
+      }
+    ]
+  },
+  "ModelContextProtocol.Core/1.4.1": {
+    "repositoryCommit": "2b7fd35fbe58dfb9f00eae8b3393e1a7361b5e01",
+    "sourceRevision": "2b7fd35fbe58dfb9f00eae8b3393e1a7361b5e01",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/csharp-sdk/2b7fd35fbe58dfb9f00eae8b3393e1a7361b5e01/LICENSE",
+        "file": "text/modelcontextprotocol/csharp-sdk/license.txt",
+        "sha256": "7c6a686d2b34b86ad8c726e0ac4d76903b525f251d73e617f8db3879fa8f11fc"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/csharp-sdk/2b7fd35fbe58dfb9f00eae8b3393e1a7361b5e01/THIRD-PARTY-NOTICES.txt",
+        "file": "text/modelcontextprotocol/csharp-sdk/third-party-notices.txt",
+        "sha256": "b9c35f6ab075077d5c2b644fdc58eb5696b8b70f539947f9e1e57331599fc5ce"
+      }
+    ]
+  },
+  "ModelContextProtocol/1.4.1": {
+    "repositoryCommit": "2b7fd35fbe58dfb9f00eae8b3393e1a7361b5e01",
+    "sourceRevision": "2b7fd35fbe58dfb9f00eae8b3393e1a7361b5e01",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/csharp-sdk/2b7fd35fbe58dfb9f00eae8b3393e1a7361b5e01/LICENSE",
+        "file": "text/modelcontextprotocol/csharp-sdk/license.txt",
+        "sha256": "7c6a686d2b34b86ad8c726e0ac4d76903b525f251d73e617f8db3879fa8f11fc"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/csharp-sdk/2b7fd35fbe58dfb9f00eae8b3393e1a7361b5e01/THIRD-PARTY-NOTICES.txt",
+        "file": "text/modelcontextprotocol/csharp-sdk/third-party-notices.txt",
+        "sha256": "b9c35f6ab075077d5c2b644fdc58eb5696b8b70f539947f9e1e57331599fc5ce"
+      }
+    ]
+  },
   "Mono.Cecil/0.11.6": {
     "repositoryCommit": "",
     "sourceRevision": "0.11.6",
@@ -1390,6 +2479,28 @@
         "url": "https://raw.githubusercontent.com/mysql-net/MySqlConnector/775689bb3e1ab55d16171e0795264fa746e364c4/LICENSE",
         "file": "text/mysql-net/mysqlconnector/license.txt",
         "sha256": "8b976f3fbc2575d2b3456ae02c8c438e12e39ba31056d26538b1820dffcbce33"
+      }
+    ]
+  },
+  "Nerdbank.MessagePack/1.2.4": {
+    "repositoryCommit": "5a6876da3e77b84a15e3a46d632abdce3c2b0529",
+    "sourceRevision": "5a6876da3e77b84a15e3a46d632abdce3c2b0529",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/AArnott/Nerdbank.MessagePack/5a6876da3e77b84a15e3a46d632abdce3c2b0529/LICENSE",
+        "file": "text/aarnott/nerdbank.messagepack/license.txt",
+        "sha256": "54262c4217c49229662acb1d1b33839739a3c7a845ff7a2a2b2d7501e4eac1eb"
+      }
+    ]
+  },
+  "Nerdbank.Streams/2.13.16": {
+    "repositoryCommit": "c51a94a1ef129c965728b76be202edafe3f3893f",
+    "sourceRevision": "c51a94a1ef129c965728b76be202edafe3f3893f",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/AArnott/Nerdbank.Streams/c51a94a1ef129c965728b76be202edafe3f3893f/LICENSE",
+        "file": "text/aarnott/nerdbank.streams/license.txt",
+        "sha256": "99f8056e31a2b2f39706be53611bd486b9de3f962c8f73847482a72887403cdd"
       }
     ]
   },
@@ -1415,6 +2526,17 @@
       }
     ]
   },
+  "PolyType/1.3.1": {
+    "repositoryCommit": "a887f0b4e39438bbde1713ca18acb11d81b03512",
+    "sourceRevision": "a887f0b4e39438bbde1713ca18acb11d81b03512",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/eiriktsarpalis/PolyType/a887f0b4e39438bbde1713ca18acb11d81b03512/LICENSE",
+        "file": "text/eiriktsarpalis/polytype/license.txt",
+        "sha256": "98f5182f6132dad17842ffc04991d43255af4befa1eb0aea291518cab36c0e70"
+      }
+    ]
+  },
   "runtime.osx-arm64.Microsoft.DotNet.ILCompiler/11.0.0": {
     "repositoryCommit": "297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f",
     "sourceRevision": "297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f",
@@ -1423,6 +2545,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "Semver/3.0.0": {
+    "repositoryCommit": "801ae3651f0d12580a5e828cfb371b6be9d49069",
+    "sourceRevision": "801ae3651f0d12580a5e828cfb371b6be9d49069",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/WalkerCodeRanger/semver/801ae3651f0d12580a5e828cfb371b6be9d49069/License.txt",
+        "file": "text/walkercoderanger/semver/license.txt",
+        "sha256": "0ff0e5a7fc4019445349de62cf4a7e62d72963eb1758efaf17372d9e7df137a3"
       }
     ]
   },
@@ -1532,6 +2665,17 @@
       }
     ]
   },
+  "StreamJsonRpc/2.25.29+RR": {
+    "repositoryCommit": "332cc170a82fa424e0b4f902ab9f9a876e827f38",
+    "sourceRevision": "332cc170a82fa424e0b4f902ab9f9a876e827f38",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/vs-streamjsonrpc/332cc170a82fa424e0b4f902ab9f9a876e827f38/LICENSE",
+        "file": "text/microsoft/vs-streamjsonrpc/license.txt",
+        "sha256": "119c6789d801c4745fa85fa3ffcc1028574bc49a73d5ca04e2be4da21805977d"
+      }
+    ]
+  },
   "System.ClientModel/1.0.0": {
     "repositoryCommit": "8ffa7d7f26bb2c5e3dadf74b2aa9c9ba9c9d9208",
     "sourceRevision": "8ffa7d7f26bb2c5e3dadf74b2aa9c9ba9c9d9208",
@@ -1544,6 +2688,22 @@
       {
         "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/8ffa7d7f26bb2c5e3dadf74b2aa9c9ba9c9d9208/NOTICE.txt",
         "file": "text/azure/azure-sdk-for-net/notice-system.clientmodel-1.0.0.txt",
+        "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
+      }
+    ]
+  },
+  "System.ClientModel/1.16.0": {
+    "repositoryCommit": "dcd5b3aadd7fe3ebc73a22408cb514bd18ec3e6f",
+    "sourceRevision": "dcd5b3aadd7fe3ebc73a22408cb514bd18ec3e6f",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/dcd5b3aadd7fe3ebc73a22408cb514bd18ec3e6f/LICENSE.txt",
+        "file": "text/azure/azure-sdk-for-net/license.txt",
+        "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/dcd5b3aadd7fe3ebc73a22408cb514bd18ec3e6f/NOTICE.txt",
+        "file": "text/azure/azure-sdk-for-net/notice-azure.core-1.38.0.txt",
         "sha256": "edca5c0353ab7281300dec18793a4eb06d26857e5bf9cb905e4b77543e467210"
       }
     ]
@@ -1608,6 +2768,17 @@
       }
     ]
   },
+  "System.Diagnostics.EventLog/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "System.Formats.Asn1/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -1638,6 +2809,17 @@
         "url": "https://raw.githubusercontent.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/f8172402e711c043a59bef81bba2609cf1fb9f46/LICENSE.txt",
         "file": "text/azuread/azure-activedirectory-identitymodel-extensions-for-dotnet/license.txt",
         "sha256": "cba03f5387b05405e56b688376421acae396136af4b5116738dc6e5160f87ddd"
+      }
+    ]
+  },
+  "System.IO.Hashing/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -1679,6 +2861,17 @@
       }
     ]
   },
+  "System.Memory.Data/10.0.10": {
+    "repositoryCommit": "f7d90799ce4ef09a0bb257852a57248d2a8fb8dd",
+    "sourceRevision": "f7d90799ce4ef09a0bb257852a57248d2a8fb8dd",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/f7d90799ce4ef09a0bb257852a57248d2a8fb8dd/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "System.Security.Cryptography.Pkcs/10.0.14": {
     "repositoryCommit": "0427b9abbead3fa64c6655eb4290c537397131fa",
     "sourceRevision": "0427b9abbead3fa64c6655eb4290c537397131fa",
@@ -1687,6 +2880,17 @@
         "url": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
         "file": "text/dotnet/dotnet/license.txt",
         "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      }
+    ]
+  },
+  "System.Security.Cryptography.Pkcs/10.0.15": {
+    "repositoryCommit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "sourceRevision": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/dotnet/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7/src/runtime/LICENSE.TXT",
+        "file": "text/dotnet/runtime/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
       }
     ]
   },
@@ -2211,6 +3415,22 @@
         "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
         "file": "text/apache/license-2.0.txt",
         "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    ]
+  },
+  "YamlDotNet/18.1.0": {
+    "repositoryCommit": "748334a8fa7c227740018b284b71ad95cc6b7fc7",
+    "sourceRevision": "748334a8fa7c227740018b284b71ad95cc6b7fc7",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/aaubry/YamlDotNet/748334a8fa7c227740018b284b71ad95cc6b7fc7/LICENSE-libyaml",
+        "file": "text/aaubry/yamldotnet/license-libyaml.txt",
+        "sha256": "cb65f46df0d9125ba60862117200ec6631fef3a8169cd0b4513ffcad4ef5cb9b"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/aaubry/YamlDotNet/748334a8fa7c227740018b284b71ad95cc6b7fc7/LICENSE.txt",
+        "file": "text/aaubry/yamldotnet/license.txt",
+        "sha256": "daea8b7f1b2bab48ea12ad50b0ce91634669d99d7dd0cb64aed8dffeeef69ed3"
       }
     ]
   }

@@ -9,6 +9,7 @@ using System.Xml.Linq;
 using Microsoft.Build.Framework;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using NuGet.Versioning;
 
 // Publishing uses the SDK's MSBuild runtime, without an extra PowerShell install.
 // The PowerShell audit entry point invokes this same engine.
@@ -82,7 +83,9 @@ public sealed class GenerateDependencyNoticesTask : Microsoft.Build.Utilities.Ta
     private JObject ReadSourceCache()
     {
         var path = Path.Combine(SourceDirectory, "sources.json");
-        return File.Exists(path) ? JObject.Parse(File.ReadAllText(path)) : new JObject();
+        return File.Exists(path)
+            ? JObject.Parse(File.ReadAllText(path), new JsonLoadSettings { DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error })
+            : new JObject();
     }
 
     private ProjectAssets ReadProjectAssets(string path)
@@ -221,6 +224,7 @@ public sealed class GenerateDependencyNoticesTask : Microsoft.Build.Utilities.Ta
     {
         var directory = FindRestoredPackageDirectory(key, entry, roots);
         var metadata = ReadNuspecMetadata(key, directory);
+        VerifyNuspecIdentity(key, metadata);
         var license = ReadLicenseDeclaration(key, metadata);
         var package = new Package { Texts = ReadPackageLegalTexts(directory, entry, license) };
         var evidence = ResolveLicenseEvidence(key, metadata, license, package.Texts, cache);
@@ -248,6 +252,21 @@ public sealed class GenerateDependencyNoticesTask : Microsoft.Build.Utilities.Ta
             throw new InvalidOperationException("Expected one nuspec for " + key);
         }
         return XDocument.Load(specifications[0]).Descendants().First(element => element.Name.LocalName == "metadata");
+    }
+
+    private static void VerifyNuspecIdentity(string key, XElement metadata)
+    {
+        var identity = key.Split('/');
+        var id = XmlValue(metadata, "id");
+        var version = XmlValue(metadata, "version");
+        if (identity.Length != 2 ||
+            !string.Equals(identity[0], id, StringComparison.OrdinalIgnoreCase) ||
+            !NuGetVersion.TryParse(identity[1], out var restoredVersion) ||
+            !NuGetVersion.TryParse(version, out var nuspecVersion) ||
+            !VersionComparer.VersionRelease.Equals(restoredVersion, nuspecVersion))
+        {
+            throw new InvalidOperationException("Nuspec identity differs from NuGet restore: expected " + key + ", found " + id + "/" + version + ".");
+        }
     }
 
     private LicenseDeclaration ReadLicenseDeclaration(string key, XElement metadata)
@@ -301,7 +320,18 @@ public sealed class GenerateDependencyNoticesTask : Microsoft.Build.Utilities.Ta
         }
         else if (license.Type == "expression" && !texts.Keys.Any(IsLicense))
         {
-            var source = cache.GetValue(key, StringComparison.OrdinalIgnoreCase) as JObject;
+            // Restore drops build metadata. Match the ID without regard to
+            // case, but require the exact nuspec version for source evidence.
+            var versionSuffix = "/" + XmlValue(metadata, "version");
+            var sourceKey = XmlValue(metadata, "id") + versionSuffix;
+            var entries = cache.Properties().Where(entry =>
+                entry.Name.EndsWith(versionSuffix, StringComparison.Ordinal) &&
+                string.Equals(entry.Name, sourceKey, StringComparison.OrdinalIgnoreCase)).Take(2).ToArray();
+            if (entries.Length > 1)
+            {
+                throw new InvalidOperationException("Ambiguous source cache entries for " + sourceKey + ".");
+            }
+            var source = entries.SingleOrDefault()?.Value as JObject;
             if (source != null)
             {
                 AddCachedLicenseTexts(key, RepositoryAttribute(metadata, "commit"), source, texts, evidence);

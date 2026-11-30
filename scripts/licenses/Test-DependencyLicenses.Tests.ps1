@@ -155,6 +155,67 @@ try {
     $count++
 
     $nuspec = "$root/packages/fixture.primary/1.0.0/Fixture.Primary.nuspec"
+    $originalNuspec = Get-Content -LiteralPath $nuspec -Raw
+    $originalNuspec.Replace('<version>1.0.0</version>', '<version>1.0.0+original</version>') |
+        Set-Content -LiteralPath $nuspec -Encoding utf8NoBOM
+    Expect-Failure {
+        & $exporter -AssetsFile $product -OutputDirectory "$root/normalized-version" -RepositoryRoot $repository -SourceDirectory $root
+    } 'Original license text unavailable'
+    @{
+        'Fixture.Primary/1.0.0+Original' = $source
+    } | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath "$root/sources.json" -Encoding utf8NoBOM
+    Expect-Failure {
+        & $exporter -AssetsFile $product -OutputDirectory "$root/wrong-metadata-case" -RepositoryRoot $repository -SourceDirectory $root
+    } 'Original license text unavailable'
+    @{
+        'fixture.primary/1.0.0+original' = $source
+    } | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath "$root/sources.json" -Encoding utf8NoBOM
+    & $exporter -AssetsFile $product -OutputDirectory "$root/exact-version" -RepositoryRoot $repository -SourceDirectory $root
+    $exactVersion = Get-Content -LiteralPath "$root/exact-version/dependency-licenses.json" -Raw |
+        ConvertFrom-Json | Where-Object id -EQ 'Fixture.Primary'
+    Require ($exactVersion.version -ceq '1.0.0+original') 'Inventory must retain the exact nuspec version.'
+    Require ($exactVersion.evidence -ceq 'source-cache') 'Exact nuspec version must select the source cache entry.'
+    $otherLicense = 'Original upstream license for the differently cased version.'
+    Set-Content -LiteralPath "$root/other-license.txt" -Value $otherLicense -Encoding utf8NoBOM
+    $otherSource = @{
+        repositoryCommit = $source.repositoryCommit
+        texts = @(@{
+            file = 'other-license.txt'
+            sha256 = (Get-FileHash -LiteralPath "$root/other-license.txt").Hash.ToLowerInvariant()
+            url = 'https://example.test/other-version/LICENSE'
+        })
+    }
+    $exactEntry = '"fixture.primary/1.0.0+original":' + (ConvertTo-Json -InputObject $source -Depth 10 -Compress)
+    $otherEntry = '"Fixture.Primary/1.0.0+Original":' + (ConvertTo-Json -InputObject $otherSource -Depth 10 -Compress)
+    foreach ($cache in @("{$otherEntry,$exactEntry}", "{$exactEntry,$otherEntry}")) {
+        Set-Content -LiteralPath "$root/sources.json" -Value $cache -Encoding utf8NoBOM
+        & $exporter -AssetsFile $product -OutputDirectory "$root/case-variants" -RepositoryRoot $repository -SourceDirectory $root
+        $notice = Get-Content -LiteralPath "$root/case-variants/THIRD-PARTY-NOTICES.txt" -Raw
+        Require ($notice.Contains($source.texts[0].url)) 'Exact version did not select its source.'
+        Require (!$notice.Contains($otherLicense)) 'The other version contributed its license text.'
+    }
+    $duplicate = $otherEntry.Replace('/1.0.0+Original', '/1.0.0+original')
+    Set-Content -LiteralPath "$root/sources.json" -Value "{$exactEntry,$duplicate}" -Encoding utf8NoBOM
+    Expect-Failure {
+        & $exporter -AssetsFile $product -OutputDirectory "$root/ambiguous-source" -RepositoryRoot $repository -SourceDirectory $root
+    } 'Ambiguous source cache entries'
+    @{
+        'Fixture.Other/1.0.0' = $source
+        'Fixture.Primary/1.0.0-preview.1' = $source
+    } | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath "$root/sources.json" -Encoding utf8NoBOM
+    $originalNuspec.Replace('<id>Fixture.Primary</id>', '<id>Fixture.Other</id>') |
+        Set-Content -LiteralPath $nuspec -Encoding utf8NoBOM
+    Expect-Failure {
+        & $exporter -AssetsFile $product -OutputDirectory "$root/wrong-id" -RepositoryRoot $repository -SourceDirectory $root
+    } 'Nuspec identity differs from NuGet restore'
+    $originalNuspec.Replace('<version>1.0.0</version>', '<version>1.0.0-preview.1</version>') |
+        Set-Content -LiteralPath $nuspec -Encoding utf8NoBOM
+    Expect-Failure {
+        & $exporter -AssetsFile $product -OutputDirectory "$root/wrong-prerelease" -RepositoryRoot $repository -SourceDirectory $root
+    } 'Nuspec identity differs from NuGet restore'
+    Set-Content -LiteralPath $nuspec -Value $originalNuspec -Encoding utf8NoBOM
+    $count++
+
     (Get-Content -LiteralPath $nuspec -Raw) -replace '<license[^>]*>.*?</license>', '<licenseUrl>https://example.test/legacy-license</licenseUrl>' |
         Set-Content -LiteralPath $nuspec -Encoding utf8NoBOM
     Expect-Failure { & $exporter -AssetsFile $product -OutputDirectory "$root/legacy-failure" -RepositoryRoot $repository } 'No declared license'

@@ -8,15 +8,33 @@ $ErrorActionPreference = 'Stop'
 $verifiedSources = Get-Content -LiteralPath "$PSScriptRoot/verified-sources.json" -Raw | ConvertFrom-Json -AsHashtable
 $inventory = Get-Content -LiteralPath $InventoryFile -Raw | ConvertFrom-Json -AsHashtable
 $cachePath = Join-Path $PSScriptRoot 'sources.json'
-$cache = [Collections.Generic.SortedDictionary[string, object]]::new([StringComparer]::OrdinalIgnoreCase)
+$keyComparer = [Collections.Generic.Comparer[string]]::Create({
+    param ([string]$Left, [string]$Right)
+    $leftId, $leftVersion = $Left -split '/', 2
+    $rightId, $rightVersion = $Right -split '/', 2
+    if ([StringComparer]::OrdinalIgnoreCase.Equals($leftId, $rightId)) {
+        return [StringComparer]::Ordinal.Compare($leftVersion, $rightVersion)
+    }
+    return [StringComparer]::OrdinalIgnoreCase.Compare($Left, $Right)
+})
+$cache = [Collections.Generic.SortedDictionary[string, object]]::new($keyComparer)
 if (Test-Path -LiteralPath $cachePath) {
-    $old = Get-Content -LiteralPath $cachePath -Raw | ConvertFrom-Json -AsHashtable
-    foreach ($entry in $old.GetEnumerator()) {
-        $cache[$entry.Key] = $entry.Value
+    $old = [Text.Json.JsonDocument]::Parse((Get-Content -LiteralPath $cachePath -Raw))
+    try {
+        foreach ($entry in $old.RootElement.EnumerateObject()) {
+            if ($cache.ContainsKey($entry.Name)) {
+                throw "Ambiguous source cache entries for $($entry.Name)."
+            }
+            $cache.Add($entry.Name, (ConvertFrom-Json -InputObject $entry.Value.GetRawText() -AsHashtable))
+        }
+    }
+    finally {
+        $old.Dispose()
     }
 }
 $requests = [Collections.Generic.Dictionary[string, object]]::new([StringComparer]::Ordinal)
 $failures = @()
+$updated = $false
 $directory = Join-Path $PSScriptRoot 'text'
 New-Item -ItemType Directory -Path $directory -Force | Out-Null
 
@@ -103,9 +121,12 @@ foreach ($package in $inventory) {
         sourceRevision = $revision
         texts = $texts
     }
+    $updated = $true
     Write-Host "Cached original license/notice sources for $key."
 }
-[IO.File]::WriteAllText($cachePath, (ConvertTo-Json -InputObject $cache -Depth 10) + "`n", [Text.UTF8Encoding]::new($false))
+if ($updated -or !(Test-Path -LiteralPath $cachePath)) {
+    [IO.File]::WriteAllText($cachePath, (ConvertTo-Json -InputObject $cache -Depth 10) + "`n", [Text.UTF8Encoding]::new($false))
+}
 if ($failures.Count) {
     throw "Original license evidence still missing for: $($failures -join ', ')"
 }
