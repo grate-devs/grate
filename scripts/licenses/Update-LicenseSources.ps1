@@ -17,6 +17,7 @@ if (Test-Path -LiteralPath $cachePath) {
 }
 $requests = [Collections.Generic.Dictionary[string, object]]::new([StringComparer]::Ordinal)
 $failures = @()
+$updated = $false
 $directory = Join-Path $PSScriptRoot 'text'
 New-Item -ItemType Directory -Path $directory -Force | Out-Null
 
@@ -55,8 +56,14 @@ foreach ($package in $inventory) {
         continue
     }
     $key = "$($package.id)/$($package.version)"
-    if ($cache.ContainsKey($key) -and $cache[$key].repositoryCommit -ceq $package.repositoryCommit) {
-        continue
+    if ($cache.ContainsKey($key)) {
+        $existingKey = $cache.Keys.Where({ [StringComparer]::OrdinalIgnoreCase.Equals($_, $key) }, 'First')[0]
+        if (!$existingKey.EndsWith("/$($package.version)", [StringComparison]::Ordinal)) {
+            throw "Source cache key '$existingKey' differs in version casing from exact nuspec key '$key'. Resolve the conflicting entry before updating."
+        }
+        if ($cache[$key].repositoryCommit -ceq $package.repositoryCommit) {
+            continue
+        }
     }
     $repository = $package.repository -replace '\.git$', ''
     $revision = $package.repositoryCommit
@@ -103,9 +110,12 @@ foreach ($package in $inventory) {
         sourceRevision = $revision
         texts = $texts
     }
+    $updated = $true
     Write-Host "Cached original license/notice sources for $key."
 }
-[IO.File]::WriteAllText($cachePath, (ConvertTo-Json -InputObject $cache -Depth 10) + "`n", [Text.UTF8Encoding]::new($false))
+if ($updated -or !(Test-Path -LiteralPath $cachePath)) {
+    [IO.File]::WriteAllText($cachePath, (ConvertTo-Json -InputObject $cache -Depth 10) + "`n", [Text.UTF8Encoding]::new($false))
+}
 if ($failures.Count) {
     throw "Original license evidence still missing for: $($failures -join ', ')"
 }
