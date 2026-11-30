@@ -1,10 +1,11 @@
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0.100-rc.3-alpine3.24@sha256:f2542b156e7c9eda7783e4a5745efa6c133a162a1940fd4175849aa80fccfd23 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0.100-alpine3.24@sha256:52556c0fb9d0f609ae9aeab9efeeba96f4acc2f7038f7696f2235ccbdbb8e290 AS build
 
 ARG TARGETARCH
 ARG TARGETFRAMEWORK=net11.0
-ARG RUNTIME_VERSION=11.0.0-rc.3.26522.148
+ARG RUNTIME_VERSION=11.0.0
 ARG RUNTIME
 ARG VERSION=1.0.0
+ARG GRATE_DISTRIBUTION=All
 WORKDIR /app
 COPY global.json NuGet.Config *.props ./
 COPY *.targets LICENSE ./
@@ -21,10 +22,11 @@ RUN if [ -z "$RUNTIME" ]; then \
     fi; \
     dotnet publish --framework "$TARGETFRAMEWORK" --runtime "$RUNTIME" ./src/grate/grate.csproj \
     -c release --self-contained -p:SelfContained=true -p:TargetFrameworks="$TARGETFRAMEWORK" \
-    -p:RuntimeFrameworkVersion="$RUNTIME_VERSION" /p:Version="$VERSION" /p:RuntimeIdentifiers="" \
+    -p:RuntimeFrameworkVersion="$RUNTIME_VERSION" -p:GrateDistribution="$GRATE_DISTRIBUTION" \
+    /p:Version="$VERSION" /p:RuntimeIdentifiers="" \
     -o /publish
 
-FROM mcr.microsoft.com/dotnet/runtime-deps:11.0.0-rc.3-alpine3.24@sha256:f4d3801cac2204e2f961a931dd67a99975a436a8b5ad055898bc7029b712d44d AS runtime
+FROM mcr.microsoft.com/dotnet/runtime-deps:11.0.0-alpine3.24@sha256:5597d4a0c9ea3fb84fc210333013d761fc350d5925fc9042f62992675e15b58b AS runtime
 RUN apk add --no-cache icu-libs
 WORKDIR /app
 
