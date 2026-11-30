@@ -97,6 +97,11 @@ function Assert-CiPhaseCoverage {
             throw 'Retain both test tiers under their existing artifact names on failure.'
         }
     }
+    $reportDownload = Get-ActionStep $Phases.report 'actions/download-artifact'
+    $reportUpload = Get-ActionStep $Phases.report 'actions/upload-artifact'
+    if ($reportDownload.with.pattern -cne '* XML test results' -or $reportUpload.with.name -cne 'HTML test report') {
+        throw 'The ordinary HTML report must use its own XML and HTML artifact names.'
+    }
     $distributionReports = $Phases['cli-distributions'].steps | Where-Object { $_['name'] -ceq 'Upload distribution test results' }
     if ($distributionReports.if -cne 'always()' -or $distributionReports.with.'retention-days' -ne 3 -or
         $distributionReports.with.name -cne '${{ matrix.distribution }} ${{ matrix.database }} CLI XML test results') {
@@ -249,6 +254,7 @@ Assert-Rejected -Action {
 
 $failedReport = $successfulResults.Clone()
 $failedReport['report'] = @{ result = 'failure' }
+$failedReport['compatibility-report'] = @{ result = 'failure' }
 & $aggregate -NeedsJson ($failedReport | ConvertTo-Json -Depth 3 -Compress) -EventName pull_request
 
 $greenReportRedTests = $successfulResults.Clone()
@@ -257,6 +263,13 @@ $greenReportRedTests['test'] = @{ result = 'failure' }
 Assert-Rejected -Action {
     & $aggregate -NeedsJson ($greenReportRedTests | ConvertTo-Json -Depth 3 -Compress) -EventName pull_request
 } -ExpectedMessage 'test: failure'
+
+$greenReportRedCompatibility = $successfulResults.Clone()
+$greenReportRedCompatibility['compatibility-report'] = @{ result = 'success' }
+$greenReportRedCompatibility['compatibility'] = @{ result = 'failure' }
+Assert-Rejected -Action {
+    & $aggregate -NeedsJson ($greenReportRedCompatibility | ConvertTo-Json -Depth 3 -Compress) -EventName pull_request
+} -ExpectedMessage 'compatibility: failure'
 
 $rejectionCount = 0
 foreach ($job in $requiredJobs) {
@@ -297,8 +310,10 @@ Assert-Rejected -Action { Assert-WorkflowPolicy -Workflow $skippedAggregate } -E
 $aggregateNeeds = 'needs: [' + ($requiredJobs -join ', ') + ']'
 $missingProducer = $workflow.Replace($aggregateNeeds, $aggregateNeeds.Replace(', compatibility]', ']'))
 Assert-Rejected -Action { Assert-WorkflowPolicy -Workflow $missingProducer } -ExpectedMessage 'must always evaluate'
-$blockingReport = $workflow.Replace($aggregateNeeds, $aggregateNeeds.Replace('compatibility]', 'compatibility, report]'))
-Assert-Rejected -Action { Assert-WorkflowPolicy -Workflow $blockingReport } -ExpectedMessage 'must always evaluate'
+foreach ($reportJob in @('report', 'compatibility-report')) {
+    $blockingReport = $workflow.Replace($aggregateNeeds, $aggregateNeeds.Replace('compatibility]', "compatibility, $reportJob]"))
+    Assert-Rejected -Action { Assert-WorkflowPolicy -Workflow $blockingReport } -ExpectedMessage 'must always evaluate'
+}
 $missingMonitorTests = $preflightScript.Replace('-Path .github/scripts -Filter monitor-test-containers.Tests.ps1', '-Path scripts -Filter skipped.ps1')
 Assert-Rejected -Action { Assert-WorkflowPolicy -Workflow $workflow -Preflight $missingMonitorTests } -ExpectedMessage 'Container monitor regressions must run'
 $ungatedBuilds = $workflow.Replace('    needs: validation-policy', '')
@@ -325,6 +340,10 @@ Assert-Rejected -Action { Assert-WorkflowPolicy -Workflow $workflow -Phases $mis
 $lostDiagnostics = $phases | ConvertTo-Json -Depth 100 | ConvertFrom-Json -AsHashtable
 (Get-ActionStep $lostDiagnostics.test 'actions/upload-artifact').if = 'success()'
 Assert-Rejected -Action { Assert-WorkflowPolicy -Workflow $workflow -Phases $lostDiagnostics } -ExpectedMessage 'artifact names on failure'
+
+$mixedReports = $phases | ConvertTo-Json -Depth 100 | ConvertFrom-Json -AsHashtable
+(Get-ActionStep $mixedReports.report 'actions/download-artifact').with.pattern = '* results'
+Assert-Rejected -Action { Assert-WorkflowPolicy -Workflow $workflow -Phases $mixedReports } -ExpectedMessage 'own XML and HTML'
 
 foreach ($deadline in @($null, 30)) {
     $unboundedInstaller = $phases | ConvertTo-Json -Depth 100 | ConvertFrom-Json -AsHashtable

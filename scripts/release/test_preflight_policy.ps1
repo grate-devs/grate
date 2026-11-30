@@ -115,9 +115,18 @@ function Assert-CompatibilityPreflight {
         ($database.needs -join ',') -ceq 'set-version-number,build-standalone,build-tests' -and
         !$database.if -and !$database.'continue-on-error') 'Keep all 44 compatibility lanes behind the preflight and prepared payloads.'
 
+    $prReport = $Ci.jobs.'compatibility-report'
+    $standaloneReport = $Integration.jobs.report
+    $reportPath = './.github/workflows/ci-compatibility-report.yml'
+    Assert-Policy ($prReport.uses -ceq $reportPath -and $prReport.needs -ceq 'compatibility' -and
+        $prReport.if -ceq "always() && github.event_name == 'pull_request' && needs.compatibility.result != 'skipped'") 'PR compatibility reporting must follow the producers on success or failure.'
+    Assert-Policy ($standaloneReport.uses -ceq $reportPath -and $standaloneReport.needs -ceq 'cli-database-integration-tests' -and
+        $standaloneReport.if -ceq "always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')") 'Nested compatibility reporting must run only on standalone push or dispatch.'
+
     $upload = Get-ActionStep $database 'actions/upload-artifact'
-    $download = Get-ActionStep $Integration.jobs.report 'actions/download-artifact'
-    $report = Get-ActionStep $Integration.jobs.report 'actions/upload-artifact'
+    $reportJob = (Read-Workflow 'ci-compatibility-report.yml' -Raw).jobs.report
+    $download = Get-ActionStep $reportJob 'actions/download-artifact'
+    $report = Get-ActionStep $reportJob 'actions/upload-artifact'
     Assert-Policy ($upload.with.name -ceq 'Compatibility ${{ matrix.variant }} CLI ${{ matrix.database.name }} results' -and
         $download.with.pattern -ceq 'Compatibility * CLI * results' -and
         $report.with.name -ceq 'Compatibility HTML test report') 'Keep compatibility reports distinct within the shared run.'
@@ -156,6 +165,19 @@ try {
 }
 catch {
     if ($_.Exception.Message -cne 'Skip the local preflight step only for the shared PR entry.') {
+        throw
+    }
+}
+
+# Reinstating always() here makes a delayed or failed HTML report block the PR gate.
+$brokenIntegration = $integration | ConvertTo-Json -Depth 100 | ConvertFrom-Json -AsHashtable
+$brokenIntegration.jobs.report.if = 'always()'
+try {
+    Assert-CompatibilityPreflight -Ci $ci -Integration $brokenIntegration
+    throw 'The diagnostic report was accepted inside the PR compatibility gate.'
+}
+catch {
+    if ($_.Exception.Message -cne 'Nested compatibility reporting must run only on standalone push or dispatch.') {
         throw
     }
 }
