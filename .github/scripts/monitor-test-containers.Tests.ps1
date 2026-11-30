@@ -148,6 +148,10 @@ switch ($arguments[0]) {
     }
     'hang' {
         $info = [Diagnostics.ProcessStartInfo]::new((Get-Process -Id $PID).Path)
+        # A surviving child must not hold the monitor command's output pipes open.
+        $info.UseShellExecute = $false
+        $info.RedirectStandardOutput = $true
+        $info.RedirectStandardError = $true
         $info.ArgumentList.Add('-NoProfile')
         $info.ArgumentList.Add('-Command')
         $info.ArgumentList.Add('Start-Sleep -Seconds 60')
