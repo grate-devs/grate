@@ -128,8 +128,11 @@ try {
     $target = @'
 <Project>
   <Target Name="RecordGrateNativeAotEvidence" AfterTargets="Publish" Condition="'$(MSBuildProjectName)' == 'grate'">
+    <GetFileHash Files="$(GrateLicenseDirectory)/THIRD-PARTY-NOTICES.txt" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="_GrateNativeNoticeHash" />
+    </GetFileHash>
     <WriteLinesToFile File="$(NativeAotEvidenceFile)" Overwrite="true"
-      Lines="RuntimePackagePath=$(RuntimePackagePath);IlcHostPackagePath=$(IlcHostPackagePath);NativeBinary=$(NativeBinary);NativeIntermediateOutputPath=$(NativeIntermediateOutputPath)" />
+      Lines="RuntimePackagePath=$(RuntimePackagePath);IlcHostPackagePath=$(IlcHostPackagePath);NativeBinary=$(NativeBinary);NativeIntermediateOutputPath=$(NativeIntermediateOutputPath);NoticeSHA256=$(_GrateNativeNoticeHash)" />
   </Target>
 </Project>
 '@
@@ -231,6 +234,9 @@ try {
     # and does not mask a lost bit by unconditionally chmod'ing the extracted CLI.
     $archive = [IO.Compression.ZipFile]::OpenRead($archivePath)
     try {
+        if (@($archive.Entries | Where-Object FullName -CEQ 'THIRD-PARTY-NOTICES.txt').Count -ne 1) {
+            throw 'NativeAOT ZIP must contain exactly one root THIRD-PARTY-NOTICES.txt.'
+        }
         if ($archive.Entries.Count -ne $inventory.Count) {
             throw 'NativeAOT ZIP payload count differs from the publish output.'
         }
@@ -255,6 +261,9 @@ try {
         }
     } finally {
         $archive.Dispose()
+    }
+    if ((Get-FileHash -LiteralPath "$extracted/THIRD-PARTY-NOTICES.txt" -Algorithm SHA256).Hash -ine $evidence.NoticeSHA256) {
+        throw 'NativeAOT ZIP notices differ from the notices generated for this restore.'
     }
     $extractedExecutable = "$extracted/$executableName"
     if (!$IsWindows -and (([int][IO.File]::GetUnixFileMode($extractedExecutable) -band 0x49) -eq 0)) {

@@ -80,11 +80,20 @@ function dotnet {
     New-Item -ItemType Directory -Path $paths -Force | Out-Null
     Set-Content -LiteralPath "$compilerPack/tools/$compilerName" -Value 'compiler fixture'
     Set-Content -LiteralPath "$runtimePack/runtimes/$rid/native/System.Private.CoreLib.dll" -Value 'runtime fixture'
+    $noticeSource = "$intermediate/THIRD-PARTY-NOTICES.txt"
+    Set-Content -LiteralPath $noticeSource -Value "Notices for $($fixture.Profile)"
+    if ($fixture.Failure -ne 'missing-notice') {
+        Copy-Item -LiteralPath $noticeSource -Destination "$output/THIRD-PARTY-NOTICES.txt"
+        if ($fixture.Failure -eq 'stale-notice') {
+            Set-Content -LiteralPath "$output/THIRD-PARTY-NOTICES.txt" -Value 'Notices from an older restore'
+        }
+    }
     $evidence = @(
         "RuntimePackagePath=$runtimePack/"
         "IlcHostPackagePath=$compilerPack/"
         "NativeBinary=$native/$executableName"
         "NativeIntermediateOutputPath=$intermediate/"
+        "NoticeSHA256=$((Get-FileHash -LiteralPath $noticeSource -Algorithm SHA256).Hash)"
     )
     $evidence | Set-Content -LiteralPath "$root/native-build.txt"
     Set-Content -LiteralPath "$intermediate/grate.ilc.rsp" -Value "-r:$runtimePack/runtimes/$rid/native/System.Private.CoreLib.dll"
@@ -170,6 +179,7 @@ try {
             $zip = [IO.Compression.ZipFile]::OpenRead("$output/$id-$rid-nativeaot-1.2.3-rc.1.zip")
             try {
                 Assert-True ($null -ne $zip.GetEntry('mandatory-native-library.dll'))
+                Assert-Equal 1 @($zip.Entries | Where-Object FullName -CEQ 'THIRD-PARTY-NOTICES.txt').Count
                 Assert-Equal 0 @($zip.Entries | Where-Object { $_.FullName -match '(\.pdb$|\.dbg$|\.dSYM/)' }).Count
                 if (!$IsWindows) {
                     Assert-Equal 493 (($zip.GetEntry('grate').ExternalAttributes -shr 16) -band 0x1ff)
@@ -199,6 +209,8 @@ try {
         dependencies = '*dependency mismatch*'
         'dependency-rid' = '*dependency graph does not match*'
         sqlite = '*SQLite payload is missing*'
+        'missing-notice' = '*exactly one root THIRD-PARTY-NOTICES.txt*'
+        'stale-notice' = '*notices differ from the notices generated for this restore*'
         smoke = '*code 43*'
     }
     foreach ($failure in $failures.Keys) {
