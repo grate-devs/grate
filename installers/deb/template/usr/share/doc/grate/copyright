@@ -4,7 +4,7 @@ Source: https://github.com/grate-devs/grate/
 
 The MIT license below applies to grate's own source. Bundled third-party
 components retain their original licenses, copyright and notices, reproduced
-in the accompanying THIRD-PARTY-NOTICES.txt file.
+after the grate license below and in the accompanying THIRD-PARTY-NOTICES.txt.
 
 Copyright: (C) 2021 Erik A. Brandstadmoen <erik@brandstadmoen.net>
 License: MIT
@@ -27,3 +27,5 @@ License: MIT
  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  THE SOFTWARE.
+
+Bundled third-party notices
