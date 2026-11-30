@@ -48,8 +48,9 @@ public record SqlServerTestContainerDatabase(
             .Build();
     }
 
-    private static bool IsAzureSql(IImage image) =>
-        image is { Registry: "mcr.microsoft.com", Repository: "mssql/azure-sql-db-server" };
+    internal static bool IsAzureSql(IImage image) =>
+        string.Equals(image.Registry, "mcr.microsoft.com", StringComparison.OrdinalIgnoreCase)
+        && image.Repository == "mssql/azure-sql-db-server";
 
     // The local preview presents a self-signed certificate.
     private string EncryptionOptions => IsAzureSql(TestContainer.Image)
