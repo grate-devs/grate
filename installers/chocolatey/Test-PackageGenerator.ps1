@@ -101,9 +101,11 @@ try {
     foreach ($id in $expected) {
         $payload = Join-Path $root "$id.exe"
         New-PeFixture -Path $payload -ProductName $products[$id] -ProductVersion "$version+fixture"
+        "Fixture notices for $id." | Set-Content -LiteralPath "$root/$id-notices.txt"
         $archive = [IO.Compression.ZipFile]::Open("$root/archives/$id-win-x64-self-contained-$version.zip", [IO.Compression.ZipArchiveMode]::Create)
         try {
             [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $payload, 'grate.exe') | Out-Null
+            [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, "$root/$id-notices.txt", 'THIRD-PARTY-NOTICES.txt') | Out-Null
         } finally {
             $archive.Dispose()
         }
@@ -118,6 +120,7 @@ try {
         Assert-Equal $version $metadata.package.metadata.version
         $hash = (Get-FileHash -LiteralPath "$root/$id.exe").Hash
         Assert-Equal $hash (Get-FileHash -LiteralPath "$inspection/tools/grate.exe").Hash
+        Assert-Equal (Get-FileHash -LiteralPath "$root/$id-notices.txt").Hash (Get-FileHash -LiteralPath "$inspection/tools/THIRD-PARTY-NOTICES.txt").Hash
         $verification = Get-Content -LiteralPath "$inspection/tools/VERIFICATION.txt" -Raw
         if (!$verification.Contains($hash) -or !$verification.Contains("$id-win-x64-self-contained-$version.zip") -or
             !(Test-Path -LiteralPath "$inspection/tools/LICENSE.txt")) {
@@ -142,12 +145,18 @@ try {
             Remove-Item -LiteralPath "$env:ChocolateyInstall/lib/$installed" -Recurse -Force
         }
     }
+    Assert-Rejected {
+        & "$PSScriptRoot/Create-Package.ps1" -grateExe "$root/grate.exe" -version $version -OutputDirectory "$root/missing-notices"
+    }
+    Copy-Item -LiteralPath "$root/grate-notices.txt" -Destination "$root/THIRD-PARTY-NOTICES.txt"
     & "$PSScriptRoot/Create-Package.ps1" -grateExe "$root/grate.exe" -version $version -OutputDirectory "$root/default"
     if (!(Test-Path -LiteralPath "$root/default/grate.$version.nupkg")) {
         throw 'Default package identity changed.'
     }
+    Copy-Item -LiteralPath "$root/grate-oracle-notices.txt" -Destination "$root/THIRD-PARTY-NOTICES.txt" -Force
     & "$PSScriptRoot/Create-Package.ps1" -grateExe "$root/grate-oracle.exe" -version $version -Distribution Oracle -ReleaseTag "v$version" -OutputDirectory "$root/prefixed"
     [IO.Compression.ZipFile]::ExtractToDirectory("$root/prefixed/grate-oracle.$version.nupkg", "$root/prefixed-inspect")
+    Assert-Equal (Get-FileHash -LiteralPath "$root/grate-oracle-notices.txt").Hash (Get-FileHash -LiteralPath "$root/prefixed-inspect/tools/THIRD-PARTY-NOTICES.txt").Hash
     if (!(Get-Content -LiteralPath "$root/prefixed-inspect/tools/VERIFICATION.txt" -Raw).Contains("/download/v$version/")) {
         throw 'The verification URL did not retain the actual v-prefixed release tag.'
     }
