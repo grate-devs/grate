@@ -109,11 +109,11 @@ function Assert-CompatibilityPreflight {
     }
 
     $database = $Integration.jobs.'cli-database-integration-tests'
-    Assert-Policy ($database.strategy.matrix.database.Count -eq 21 -and
-        @($database.strategy.matrix.database.name | Sort-Object -Unique).Count -eq 21 -and
+    Assert-Policy ($database.strategy.matrix.database.Count -eq 22 -and
+        @($database.strategy.matrix.database.name | Sort-Object -Unique).Count -eq 22 -and
         ($database.strategy.matrix.variant -join ',') -ceq 'All,Slim' -and
         ($database.needs -join ',') -ceq 'set-version-number,build-standalone,build-tests' -and
-        !$database.if -and !$database.'continue-on-error') 'Keep all 42 compatibility lanes behind the preflight and prepared payloads.'
+        !$database.if -and !$database.'continue-on-error') 'Keep all 44 compatibility lanes behind the preflight and prepared payloads.'
 
     $upload = Get-ActionStep $database 'actions/upload-artifact'
     $download = Get-ActionStep $Integration.jobs.report 'actions/download-artifact'
