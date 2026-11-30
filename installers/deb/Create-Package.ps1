@@ -60,7 +60,15 @@ try {
     if ($packageName -ne 'grate') {
         Move-Item -LiteralPath "$docRoot/grate" -Destination "$docRoot/$packageName"
     }
-    Copy-Item -LiteralPath $noticeFile -Destination "$docRoot/$packageName/THIRD-PARTY-NOTICES.txt"
+    $packageDocDir = Join-Path $docRoot $packageName
+    Copy-Item -LiteralPath $noticeFile -Destination "$packageDocDir/THIRD-PARTY-NOTICES.txt"
+    # Minimal Ubuntu images preserve copyright while excluding other documentation.
+    $copyright = [IO.File]::Open("$packageDocDir/copyright", [IO.FileMode]::Append)
+    try {
+        $copyright.Write([IO.File]::ReadAllBytes($noticeFile))
+    } finally {
+        $copyright.Dispose()
+    }
     $manFile = Join-Path $debianDir 'usr/share/man/man1/grate.1'
     $changelog = Join-Path $docRoot "$packageName/changelog"
     & gzip -n --best $manFile
