@@ -1,4 +1,4 @@
-using DotNet.Testcontainers.Images;
+﻿using DotNet.Testcontainers.Images;
 using SqlServer.TestInfrastructure;
 
 namespace SqlServer.Fixture;
