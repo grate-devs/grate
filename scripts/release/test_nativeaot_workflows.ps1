@@ -51,6 +51,11 @@ function Assert-NativeAotWorkflow {
     }
 }
 
+$sdkVersion = (Get-Content -LiteralPath "$repositoryRoot/global.json" -Raw | ConvertFrom-Json).sdk.version
+$toolchain = Get-Content -LiteralPath "$PSScriptRoot/NativeAot.Alpine.Dockerfile"
+$expectedImage = '^FROM mcr\.microsoft\.com/dotnet/sdk:' + [regex]::Escape($sdkVersion) + '-alpine[\d.]+@sha256:[a-f0-9]{64}$'
+Assert-Policy (@($toolchain -cmatch $expectedImage).Count -eq 1) "The Alpine NativeAOT toolchain must pin an SDK image for $sdkVersion."
+
 $build = Read-Workflow -Name 'build.yml' -Raw
 $native = Read-Workflow -Name 'release-native-aot.yml' -Raw
 $database = Read-Workflow -Name 'release-native-aot-tests.yml' -Raw
