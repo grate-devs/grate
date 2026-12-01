@@ -308,6 +308,14 @@ try {
     Write-Host "PASS: native $Distribution $Architecture MSI install, refused cross-profile switch, major upgrade, bundled skill and uninstall; $migrationEvidence."
 } catch {
     $failure = $_
+    try {
+        # Cleanup records its own phases, so keep the checkpoint at failure separately.
+        $phasePath = Join-Path $OutputDirectory 'worker-phase.json'
+        $failurePhasePath = Join-Path $OutputDirectory 'worker-failure-phase.json'
+        Copy-Item -LiteralPath $phasePath -Destination $failurePhasePath -ErrorAction Stop
+    } catch {
+        # Checkpoint retention is best-effort. Keep the original failure and run cleanup.
+    }
 } finally {
     try {
         if (!$uninstalled) {

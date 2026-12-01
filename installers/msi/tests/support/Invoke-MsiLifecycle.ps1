@@ -97,7 +97,8 @@ try {
         throw "MSI lifecycle worker exceeded $TimeoutSeconds seconds; partial installer and inventory evidence is retained."
     }
     if ($result.ExitCode -ne 0) {
-        throw "MSI lifecycle worker failed with exit code $($result.ExitCode); inspect native and supervisor evidence."
+        $workerPhase = Get-InstallerLifecycleFailurePhase -OutputDirectory $Parameters.OutputDirectory
+        throw "MSI lifecycle worker failed with exit code $($result.ExitCode); last recorded worker phase: $workerPhase. Inspect native and supervisor evidence."
     }
 } catch {
     $primaryFailure = $_.Exception

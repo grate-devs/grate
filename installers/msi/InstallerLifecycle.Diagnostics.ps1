@@ -47,6 +47,34 @@ function Assert-InstallerLifecycleDiagnostics {
     }
 }
 
+function Get-InstallerLifecycleFailurePhase {
+    param(
+        [Parameter(Mandatory)][string]$OutputDirectory
+    )
+
+    # Only fixed phase labels may leave the worker's private diagnostic files.
+    $process = 'install|upgrade|uninstall|conflicting-profile|publish-(?:conflicting-profile|upgrade)|installed-skill|(?:installed|upgraded)-(?:help|unsupported|default|migration-[12])'
+    $com = 'OpenDatabase|OpenView|StringData|SummaryInformation|Property|ProductState|ProductInfo|View(?:Execute|Fetch)\.(?:ProductCode|UpgradeCode|ProductVersion|ProductName)'
+    $allowed = "\A(?:Before|After)(?:InstallerComCreation|Process\.(?:$process)|Com\.(?:$com)|ComRelease\.(?:Installer|Database|View|Record|Summary))\z"
+    foreach ($name in @('worker-failure-phase.json', 'worker-phase.json')) {
+        try {
+            $checkpointFile = Get-Item -LiteralPath (Join-Path $OutputDirectory $name) -ErrorAction Stop
+            if ($checkpointFile -isnot [IO.FileInfo] -or $checkpointFile.Length -gt 1024) {
+                continue
+            }
+            $checkpoint = Get-Content -LiteralPath $checkpointFile.FullName -Raw -ErrorAction Stop |
+                ConvertFrom-Json -AsHashtable -ErrorAction Stop
+            if ($checkpoint -is [Collections.IDictionary] -and $checkpoint['Phase'] -is [string] -and
+                $checkpoint['Phase'] -cmatch $allowed) {
+                return $checkpoint['Phase']
+            }
+        } catch {
+            # A missing or unreadable checkpoint must not hide the worker failure.
+        }
+    }
+    return 'unavailable'
+}
+
 function Assert-InstallerLifecyclePhaseOrder {
     param(
         [Parameter(Mandatory)][string]$Path,

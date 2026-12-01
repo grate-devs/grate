@@ -54,6 +54,8 @@ if ($Mode -in @('WorkerHang', 'DescendantTimeout')) {
     [Threading.Thread]::Sleep(60000)
 }
 if ($Mode -eq 'NativeFailure') {
+    Set-Content -LiteralPath (Join-Path $OutputDirectory 'worker-failure-phase.json') -Value '{"Phase":"AfterProcess.install"}'
+    Set-Content -LiteralPath (Join-Path $OutputDirectory 'worker-phase.json') -Value '{"Phase":"AfterComRelease.Installer"}'
     exit 37
 }
 if ($Mode -eq 'ScriptFailure') {
@@ -202,8 +204,13 @@ try {
                 }
             }
         }
-        if ($Mode -eq 'NativeFailure' -and $observation.ExitCode -ne 37) {
-            throw 'Native failure exit code was not retained.'
+        if ($Mode -eq 'NativeFailure') {
+            $failureMessage = Get-Content -LiteralPath "$output.failure.txt" -Raw
+            if ($observation.ExitCode -ne 37 -or
+                !$failureMessage.Contains('exit code 37; last recorded worker phase: AfterProcess.install.') -or
+                $failureMessage.Contains('Retained native stderr marker')) {
+                throw 'Supervisor must expose the worker exit code and safe failure phase in its error.'
+            }
         }
         if ($Mode -like 'ScriptFailure*' -and $observation.ExitCode -ne 1) {
             throw 'PowerShell failure was confused with a missing or stale native exit code.'
