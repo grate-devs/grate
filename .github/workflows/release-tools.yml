@@ -30,7 +30,7 @@ jobs:
         global-json-file: global.json
         dotnet-version: 10.0.x
     - name: Restore dependencies
-      run: dotnet restore
+      run: dotnet restore grate.slnx
     - name: Test dependency license export
       if: matrix.distribution == 'All'
       shell: pwsh
