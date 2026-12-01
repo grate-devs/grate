@@ -30,6 +30,25 @@ $pwsh = (Get-Process -Id $PID).Path
 $descendant = $null
 $primaryFailure = $null
 try {
+    $lastPhase = Join-Path $root 'worker-phase.json'
+    $failurePhase = Join-Path $root 'worker-failure-phase.json'
+    Set-Content -LiteralPath $lastPhase -Value '{"Phase":"AfterComRelease.Installer"}'
+    Set-Content -LiteralPath $failurePhase -Value '{"Phase":"AfterProcess.publish-upgrade"}'
+    if ((Get-InstallerLifecycleFailurePhase -OutputDirectory $root) -cne 'AfterProcess.publish-upgrade') {
+        throw 'Cleanup phases must not replace the recorded failure phase.'
+    }
+    foreach ($invalidCheckpoint in @('{', '{"Phase":["AfterProcess.install"]}', (' ' * 1024 + '{"Phase":"AfterProcess.install"}'))) {
+        Set-Content -LiteralPath $failurePhase -Value $invalidCheckpoint
+        if ((Get-InstallerLifecycleFailurePhase -OutputDirectory $root) -cne 'AfterComRelease.Installer') {
+            throw 'Invalid failure checkpoint must fall back to the last safe worker phase.'
+        }
+    }
+    Remove-Item -LiteralPath $lastPhase
+    Set-Content -LiteralPath $failurePhase -Value '{"Phase":"AfterProcess.private-connection-string"}'
+    if ((Get-InstallerLifecycleFailurePhase -OutputDirectory $root) -cne 'unavailable') {
+        throw 'Missing or unrecognized worker phases must not expose diagnostic contents.'
+    }
+
     $worker = Join-Path $root 'worker.ps1'
     @'
 param([string]$RecordPath)
