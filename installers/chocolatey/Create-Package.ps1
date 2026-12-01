@@ -63,6 +63,11 @@ try {
                 if (!$entry) {
                     throw "Missing grate.exe in $($candidate.InputPath)."
                 }
+                $notices = @($archive.Entries | Where-Object FullName -CEQ 'THIRD-PARTY-NOTICES.txt')
+                if ($notices.Count -ne 1) {
+                    throw "Expected one root THIRD-PARTY-NOTICES.txt in $($candidate.InputPath)."
+                }
+                [IO.Compression.ZipFileExtensions]::ExtractToFile($notices[0], "$tools/THIRD-PARTY-NOTICES.txt")
                 $source = $entry.Open()
                 $destination = [IO.File]::Create($payload)
                 try {
@@ -75,6 +80,8 @@ try {
                 $archive.Dispose()
             }
         } else {
+            $notice = Join-Path (Split-Path -Parent $candidate.InputPath) 'THIRD-PARTY-NOTICES.txt'
+            Copy-Item -LiteralPath $notice -Destination $tools
             Copy-Item -LiteralPath $candidate.InputPath -Destination $payload
         }
         $payloadMetadata = [Diagnostics.FileVersionInfo]::GetVersionInfo($payload)

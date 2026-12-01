@@ -7,40 +7,24 @@ on:
       - main
     paths-ignore:
       - docs/
-  pull_request:
-    branches:
-      - main
-    paths-ignore:
-      - docs/
   workflow_dispatch:
+  workflow_call:
 
 # This workflow only builds and tests; superseded revisions need not retain
 # their large database matrix while the newest revision waits for runners.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  # A reusable workflow sees the caller's github.workflow. Keep these groups
+  # separate so entering compatibility does not cancel the calling CI run.
+  group: integration-tests-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
-  id-token: write # This is required for requesting the JWT
   contents: read  # This is required for actions/checkout
 
   
 jobs:
-  preflight:
-    name: Build-independent checks
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/preflight
-
   set-version-number:
     name: Set version number
-    needs: preflight
     runs-on: ubuntu-latest
     outputs:
       nuGetVersion: ${{ steps.gitversion.outputs.majorMinorPatch }}
@@ -50,9 +34,22 @@ jobs:
     
     steps:
     - name: Checkout
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: 0
+        persist-credentials: false
+
+    - name: Build-independent checks
+      # A skipped preflight job propagates through dependent jobs. Skip only
+      # this step when the PR caller has already completed its own preflight.
+      if: >-
+        ${{
+          !(github.event_name == 'pull_request'
+            && github.ref == format('refs/pull/{0}/merge', github.event.pull_request.number)
+            && github.workflow_ref == format('{0}/.github/workflows/ci.yml@{1}', github.repository, github.ref))
+        }}
+      timeout-minutes: 10
+      uses: ./.github/actions/preflight
 
     - name: Setup .NET 11 and .NET 10
       uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1; public-feed redirect sanitization (#830)
@@ -60,12 +57,15 @@ jobs:
         global-json-file: global.json
         dotnet-version: 10.0.x
     - name: Install GitVersion
-      uses: gittools/actions/gitversion/setup@v4.7.0
+      uses: gittools/actions/gitversion/setup@v5.0.0
       with:
-        versionSpec: '6.x'
+        versionSpec: '7.0.x'
     - name: Determine Version
       id: gitversion
-      uses: gittools/actions/gitversion/execute@v4.7.0
+      uses: gittools/actions/gitversion/execute@v5.0.0
+      env:
+        # Keep the shared GitVersion.yml compatible with local GitVersion 6 builds.
+        GITVERSION_CONFIGURATION_VERSION: v6
       
   build-standalone:
     name: Build ${{ matrix.distribution }} cli
@@ -324,6 +324,10 @@ jobs:
             type: SqlServerCaseSensitive
             distribution: SQLServer
             image: "mcr.microsoft.com/mssql/server:2022-latest"
+          - name: "PostgreSQL 19"
+            type: PostgreSQL
+            distribution: PostgreSQL
+            image: "postgres:19"
           - name: "PostgreSQL 18" 
             type: PostgreSQL
             distribution: PostgreSQL
@@ -470,7 +474,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v7
       with:
-        name: "${{ matrix.variant }} CLI ${{ matrix.database.name }} XML test results"
+        name: "Compatibility ${{ matrix.variant }} CLI ${{ matrix.database.name }} results"
         path: |
           /tmp/test-results/cli/
         retention-days: 1
@@ -612,91 +616,11 @@ jobs:
     #     CANCELLED: ${{ contains(steps.*.result, 'cancelled') }}
 
   report:
-    runs-on: ubuntu-latest
-    name: Create test report
-    #needs: integration-test
+    # On PRs, ci.yml schedules this diagnostic independently of CI result.
+    if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: cli-database-integration-tests
-    if: always()
+    uses: ./.github/workflows/ci-compatibility-report.yml
 
-    steps:
-      - name: Download XML test reports
-        uses: actions/download-artifact@v8
-        with:
-          path: test-results
-
-      - name: Setup .NET # Required to execute ReportGenerator
-        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1; public-feed redirect sanitization (#830)
-        with:
-          dotnet-version: 10.0.x
-
-      - name: Create HTML test report
-        uses: danielpalme/ReportGenerator-GitHub-Action@v5
-        with:
-          reports: 'test-results/**/*.xml'
-          targetdir: 'test-outputs' # REQUIRED # The directory where the generated report should be saved.
-          reporttypes: 'HtmlInline;Cobertura' # The output formats and scope (separated by semicolon) Values: Badges, Clover, Cobertura, OpenCover, CsvSummary, Html, Html_Dark, Html_Light, Html_BlueRed, HtmlChart, HtmlInline, HtmlInline_AzurePipelines, HtmlInline_AzurePipelines_Dark, HtmlInline_AzurePipelines_Light, HtmlSummary, Html_BlueRed_Summary, JsonSummary, Latex, LatexSummary, lcov, MarkdownSummary, MarkdownSummaryGithub, MarkdownDeltaSummary, MHtml, SvgChart, SonarQube, TeamCitySummary, TextSummary, TextDeltaSummary, Xml, XmlSummary
-          sourcedirs: '' # Optional directories which contain the corresponding source code (separated by semicolon). The source directories are used if coverage report contains classes without path information.
-          historydir: '' # Optional directory for storing persistent coverage information. Can be used in future reports to show coverage evolution.
-          workingdir: '' # Optional working directory. If available, the targetdir, sourcedirs and historydir are interpreted relative to the working directory (only if not specified as absolute paths).'
-          plugins: '' # Optional plugin files for custom reports or custom history storage (separated by semicolon).
-          assemblyfilters: '+*' # Optional list of assemblies that should be included or excluded in the report. Exclusion filters take precedence over inclusion filters. Wildcards are allowed.
-          classfilters: '+*' # Optional list of classes that should be included or excluded in the report. Exclusion filters take precedence over inclusion filters. Wildcards are allowed.
-          filefilters: '+*' # Optional list of files that should be included or excluded in the report. Exclusion filters take precedence over inclusion filters. Wildcards are allowed.
-          verbosity: 'Info' # The verbosity level of the log messages. Values: Verbose, Info, Warning, Error, Off
-          title: 'grate integration tests' # Optional title.
-          tag: '${{ github.run_number }}_${{ github.run_id }}' # Optional tag or build version.
-          license: '' # Optional license for PRO version. Get your license here: https://reportgenerator.io/pro
-          customSettings: '' # Optional custom settings (separated by semicolon). See: https://github.com/danielpalme/ReportGenerator/wiki/Settings.
-          toolpath: 'reportgeneratortool' # Default directory for installing the dotnet tool.
-
-      # - name: Install smink
-      #   run: |
-      #     BASEURL="https://github.com/erikbra/smink/releases/download/"
-      #     VERSION="0.4.0"
-
-      #     INSTALL_DIR="/tmp/smink"
-      #     SMINK="${INSTALL_DIR}/smink"
-
-      #     FILENAME="smink-linux-x64-${VERSION}.zip"
-      #     FULL_URL="${BASEURL}${VERSION}/${FILENAME}"
-      #     DOWNLOAD_DIR="/tmp/smink-download"
-
-      #     DOWNLOAD_FILE="${DOWNLOAD_DIR}/${FILENAME}"
-
-      #     test -f "${SMINK}" && \
-      #     echo "smink already installed - not installing" || \
-      #     echo "Installing smink v ${VERSION}" && \
-      #     (test -d "${DOWNLOAD_DIR}" || mkdir -p "${DOWNLOAD_DIR}") && \
-      #     (test -d "${INSTALL_DIR}" || mkdir -p "${INSTALL_DIR}") && \
-      #     (test -f "${DOWNLOAD_FILE}" || curl -o "${DOWNLOAD_FILE}" -sL "${FULL_URL}") && \
-      #     unzip -o "${DOWNLOAD_FILE}" -d "${INSTALL_DIR}" 
-
-      #     chmod u+x "${SMINK}"
-
-      # - name: Create HTML test report
-      #   run: |
-
-      #     XML_DIR='/tmp/xml'
-      #     REPORT_DIR='/tmp/test-results'
-
-      #     test -d $XML_DIR  || mkdir $XML_DIR
-      #     find "test-results" -name '*.xml' -exec cp "{}" $XML_DIR \;
-      #     echo "Found the following test results files:"
-      #     ls -1 $XML_DIR
-
-      #     test -d $REPORT_DIR || mkdir $REPORT_DIR
-      #     echo "Running smink"
-      #     /tmp/smink/smink "${XML_DIR}/*.xml" "${REPORT_DIR}/grate integration tests $(date +'%Y-%m-%d %H.%M.%S %z').html" --title "grate integration tests"
-
-
-      - name: Upload HTML test report
-        uses: actions/upload-artifact@v7
-        with:
-          name: HTML test report
-          path: |
-            test-outputs/*.html
-          retention-days: 10
-      
   teardown-test-environment:
     name: Tear down test enviroment
     environment: integration-tests

@@ -27,6 +27,21 @@ function Assert-Monitor {
     }
 }
 
+function Wait-MonitorProcessGone {
+    param(
+        [int]$ProcessId
+    )
+
+    $elapsed = [Diagnostics.Stopwatch]::StartNew()
+    while ($null -ne (Get-Process -Id $ProcessId -ErrorAction SilentlyContinue)) {
+        if ($elapsed.Elapsed.TotalSeconds -ge 2) {
+            return $false
+        }
+        Start-Sleep -Milliseconds 20
+    }
+    return $true
+}
+
 function Invoke-MonitorUntilObserved {
     param(
         [string]$ResultsDirectory,
@@ -133,6 +148,10 @@ switch ($arguments[0]) {
     }
     'hang' {
         $info = [Diagnostics.ProcessStartInfo]::new((Get-Process -Id $PID).Path)
+        # A surviving child must not hold the monitor command's output pipes open.
+        $info.UseShellExecute = $false
+        $info.RedirectStandardOutput = $true
+        $info.RedirectStandardError = $true
         $info.ArgumentList.Add('-NoProfile')
         $info.ArgumentList.Add('-Command')
         $info.ArgumentList.Add('Start-Sleep -Seconds 60')
@@ -254,7 +273,8 @@ switch ($arguments[0]) {
     Assert-Monitor ($result.TimedOut -and $result.ExitCode -ne 0) 'Native timeout must stop a hanging command.'
     Assert-Monitor ($null -eq (Get-Process -Id $result.ProcessId -ErrorAction SilentlyContinue)) 'Timed-out native process survived.'
     $childPid = [int][IO.File]::ReadAllText((Join-Path $directory 'child.pid'))
-    Assert-Monitor ($null -eq (Get-Process -Id $childPid -ErrorAction SilentlyContinue)) 'Timed-out native descendant survived.'
+    # Waiting for the parent and draining its output do not wait for the child's PID to disappear.
+    Assert-Monitor (Wait-MonitorProcessGone $childPid) 'Timed-out native descendant survived.'
     Write-Host 'PASS: bounded native command and descendant-process cleanup.'
 
     $env:GRATE_MONITOR_TEST_RESOURCE_STALL = '1'

@@ -32,6 +32,11 @@ image digests, and verify the embedded runtime and native SQLite versions before
 The Docker final stage supplies Alpine and ICU; the .NET runtime is embedded by `dotnet publish` in the build stage.
 MSI and Debian recipes consume those published standalone binaries; framework-dependent tools and libraries use the consumer's runtime.
 
+Publishing and packing collect original dependency licenses and notices through
+the SDK's MSBuild runtime. Keep `THIRD-PARTY-NOTICES.txt` with redistributed binaries;
+see [dependency licensing](docs/DependencyLicenses.md) for the inventory,
+source-text update workflow and unresolved restricted-component obligations.
+
 ### Working with the stable .NET 10 SDK
 
 To work only on the `net10.0` target without installing the .NET 11 SDK,
@@ -152,20 +157,44 @@ When automatic image building is disabled, prepare it explicitly:
 docker build -f installers/docker/Dockerfile -t grate-local:tests .
 ```
 
+### Azure SQL Database preview on Apple Silicon
+
+From the repository root, use Docker Desktop with Linux containers on an Apple
+Silicon Mac running macOS 14 or later. Microsoft specifies at least 2 CPU cores,
+4 GB of memory for the runtime VM and 10 GB of free disk space.
+[Microsoft's container prerequisites](https://microsoft.github.io/azure-sql-dev-hub/container/get-started.html#prerequisites)
+
+Run this single provider test with the ARM64 manifest pinned by digest. The shell
+variables apply only to this command. Leave `GrateTestConfig__AdminConnectionString`
+unset so the fixture creates a disposable container.
+
+```sh
+DOCKER_HOST="$(docker context inspect desktop-linux --format '{{.Endpoints.docker.Host}}')" \
+GrateTestConfig__DockerImage=mcr.microsoft.com/mssql/azure-sql-db-server@sha256:d4796c7740b15d39426c792d746b276d987faeb35b344365acadc2bb077cd9da \
+dotnet test --project unittests/SqlServer --framework net11.0 \
+  --filter-class SqlServer.Fixture.AzureSqlDatabase --explicit only --minimum-expected-tests 1
+```
+
+The fixture waits for a SQL query against `master`. The test checks the host
+and container architectures, creates a fresh database through grate and verifies
+Azure SQL Database engine edition 5. It checks the migrated table, row and script
+history after each of two runs. The normal SQL Server suite keeps its SQL Server
+2022 image and server collation tests. Azure SQL Database requires a separate
+connection to change databases, and this preview omits backup and restore.
+[Microsoft's preview FAQ](https://microsoft.github.io/azure-sql-dev-hub/container/faq.html)
+
 ## CI scheduling
 
-PR CI first runs `Build`, `PR validation policy` and the Linux/Windows
-`Basic_tests` lanes in parallel.
-The database matrix, CodeQL analysis, NuGet/tool validation, standalone packages
-and Alpine checks start only after all four first-tier jobs succeed. Each suite
-still runs all supported target frameworks; isolated tests are not repeated in
-the database tier. Superseded PR runs are cancelled by workflow concurrency.
+PR CI starts with the shared validation preflight. On success the build,
+Linux/Windows isolated tests and compatibility workflow can start. The database
+matrix, CodeQL analysis, NuGet/tool validation, standalone packages and Alpine
+checks also wait for the build and isolated tests. Superseded PR runs are
+cancelled by workflow concurrency.
 
-This saves runner time on early failures at the cost of delaying expensive checks
-on successful runs. Test artifacts and the combined report cover both test tiers.
-`CI result` succeeds only when every CI phase succeeds, including reporting and
-the `PR validation` policy/inventory checks. A failed, cancelled, missing or
-unexpectedly skipped phase fails the aggregate.
+`CI result` requires all verification phases, including the compatibility
+producers and the `PR validation` inventory check. A failed, cancelled, missing
+or unexpectedly skipped required phase fails the aggregate. Both HTML reports
+collect their own test artifacts and can finish after the gate.
 This phase summary complements the `PR validation` matrix-inventory check added
 in #913. Its main-protection ruleset remains a separate proposal; workflow changes
 do not themselves configure repository branch protection.

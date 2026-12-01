@@ -1,0 +1,7 @@
+<Project>
+  <!-- Keep the integration's Aspire and test-consumer versions in one place. -->
+  <PropertyGroup>
+    <UseAspireDependencyVersions>true</UseAspireDependencyVersions>
+  </PropertyGroup>
+  <Import Project="../../Directory.Packages.props" />
+</Project>

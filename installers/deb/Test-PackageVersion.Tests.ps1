@@ -21,6 +21,8 @@ function Initialize-PackageFixture {
     New-Item -ItemType Directory -Path "$Directory/payload" -Force | Out-Null
     Copy-Item -LiteralPath "$PSScriptRoot/Create-Package.ps1", "$PSScriptRoot/template" -Destination $Directory -Recurse
     "#!/bin/sh`nexit 0" | Set-Content -LiteralPath "$Directory/payload/grate"
+    # Mixed line endings and no final newline expose accidental text conversion.
+    [IO.File]::WriteAllText("$Directory/payload/THIRD-PARTY-NOTICES.txt", "Copyright © fixture`r`nSecond line`nEnd")
 }
 
 function New-FixturePackage {
@@ -132,6 +134,16 @@ function Assert-DistributionPayload {
         if (!(Test-Path -LiteralPath "$extracted/$file")) {
             throw "Missing $file in $PackageId."
         }
+    }
+    $installedNotice = Join-Path $extracted "usr/share/doc/$PackageId/THIRD-PARTY-NOTICES.txt"
+    if ((Get-FileHash -LiteralPath $installedNotice).Hash -cne (Get-FileHash -LiteralPath "$Directory/payload/THIRD-PARTY-NOTICES.txt").Hash) {
+        throw "$PackageId must retain the published third-party notices."
+    }
+    $licenseTemplate = [IO.File]::ReadAllBytes("$Directory/template/usr/share/doc/grate/copyright")
+    $sourceNotice = [IO.File]::ReadAllBytes("$Directory/payload/THIRD-PARTY-NOTICES.txt")
+    $copyright = [IO.File]::ReadAllBytes("$extracted/usr/share/doc/$PackageId/copyright")
+    if (![Linq.Enumerable]::SequenceEqual[byte]([byte[]]($licenseTemplate + $sourceNotice), $copyright)) {
+        throw "$PackageId copyright must retain the grate license followed by the exact published notices."
     }
     foreach ($script in @('postinst', 'prerm')) {
         $scriptPath = "$extracted/DEBIAN/$script"

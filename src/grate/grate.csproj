@@ -138,6 +138,13 @@
 
   </PropertyGroup>
 
+  <!-- The tool redistributes dependencies under their original terms. The
+       aggregate license file includes grate's MIT license and those terms. -->
+  <PropertyGroup Condition="'$(PackAsTool)' == 'true'">
+    <PackageLicenseExpression></PackageLicenseExpression>
+    <PackageLicenseFile>THIRD-PARTY-NOTICES.txt</PackageLicenseFile>
+  </PropertyGroup>
+
   <ItemGroup>
     <None Include="NuGet.md" Pack="true" PackagePath="\" Condition="'$(GrateDistribution)' == 'All'" />
     <None Include="NuGet.Sqlite.md" Pack="true" PackagePath="\" Condition="'$(GrateDistribution)' == 'SQLite'" />
@@ -175,7 +182,7 @@
     <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
     <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
     <ILLinkTreatWarningsAsErrors>false</ILLinkTreatWarningsAsErrors>
-    <NoWarn>IL2105,NU5118</NoWarn>
+    <NoWarn Condition="'$(PublishAot)' != 'true'">IL2105,NU5118</NoWarn>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>
 

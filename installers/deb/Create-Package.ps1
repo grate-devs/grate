@@ -11,6 +11,10 @@ param (
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $grateExe = (Resolve-Path -LiteralPath $grateExe).Path
+$noticeFile = Join-Path (Split-Path -Parent $grateExe) 'THIRD-PARTY-NOTICES.txt'
+if (!(Test-Path -LiteralPath $noticeFile -PathType Leaf)) {
+    throw "The published payload must include THIRD-PARTY-NOTICES.txt: $noticeFile"
+}
 $OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)
 New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
 
@@ -55,6 +59,15 @@ try {
     $docRoot = Join-Path $debianDir 'usr/share/doc'
     if ($packageName -ne 'grate') {
         Move-Item -LiteralPath "$docRoot/grate" -Destination "$docRoot/$packageName"
+    }
+    $packageDocDir = Join-Path $docRoot $packageName
+    Copy-Item -LiteralPath $noticeFile -Destination "$packageDocDir/THIRD-PARTY-NOTICES.txt"
+    # Minimal Ubuntu images preserve copyright while excluding other documentation.
+    $copyright = [IO.File]::Open("$packageDocDir/copyright", [IO.FileMode]::Append)
+    try {
+        $copyright.Write([IO.File]::ReadAllBytes($noticeFile))
+    } finally {
+        $copyright.Dispose()
     }
     $manFile = Join-Path $debianDir 'usr/share/man/man1/grate.1'
     $changelog = Join-Path $docRoot "$packageName/changelog"
