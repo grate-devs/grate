@@ -11,13 +11,13 @@ This page is the reference for SDK/runtime choices, output formats and manual
 package generation. Publication identities are covered in
 [Release configuration](ReleaseConfiguration.md).
 
-The SDK is pinned in `global.json` to `11.0.100-rc.3.26522.148`. Library and
+The stable SDK is pinned in `global.json` to `11.0.100`. Library and
 .NET tool packages retain `net8.0`, `net9.0` and `net10.0` assets and add `net11.0`.
-Self-contained binaries and the Docker image bundle runtime
-`11.0.0-rc.3.26522.148`. RC3 has [go-live production support](https://dotnet.microsoft.com/platform/support/policy/dotnet-core)
-until November 10, 2026, so a grate release need not wait for .NET 11 GA.
-We will update the SDK and bundled runtime to stable .NET 11 as soon as it is
-released, following the [GA update procedure](#moving-to-net-11-ga) below.
+Self-contained binaries and Docker images built from this checkout bundle stable
+runtime `11.0.0`, including standalone Linux/musl outputs. Rebuild all
+self-contained distributions when updating the SDK,
+bundled runtime or Docker base images; existing release artifacts retain the
+runtime they were built with.
 
 The pinned SDK is used for normal repository builds. Developers who only need
 to work on `net10.0` can use the stable .NET 10 SDK with the
@@ -36,7 +36,7 @@ The Build and Publish workflow produces the existing distribution formats:
 | MSI | Windows x64 and Arm64, built from the corresponding self-contained binaries |
 | Debian | Linux amd64 and Arm64, built from the corresponding self-contained binaries |
 | Docker | Linux amd64 and Arm64 on Alpine 3.24, including ICU |
-| Chocolatey candidates | Six Windows x64 packages, retained without feed submission |
+| Chocolatey candidates | Six Windows x64 packages, retained for the post-release Windows validation/submission pipeline |
 | WinGet candidates | Six identities wrapping each profile's final stable MSI/ZIP assets |
 | Homebrew candidates | Six Intel/Arm64 casks and six source-built formulas |
 
@@ -119,7 +119,11 @@ Homebrew's shared .NET runtime; its preparation is described below.
 Generate their references and checksums from the **final published release
 artifacts**. Do not edit the historical manifests in `installers/winget/grate` or
 invent checksums for an unreleased version. The commands below generate local
-files/packages; submission to the external repositories/feeds is separate.
+files/packages. The separate `publish-windows-channels.yml` pipeline reuses the
+release build's candidates after the stable public GitHub assets are available,
+validates installation on Windows and submits to WinGet and Chocolatey. See the
+[release runbook](ReleaseProcess.md#winget-homebrew-and-chocolatey) and
+[credential configuration](ReleaseConfiguration.md#publication-identities-and-configuration).
 
 - **Homebrew cask (existing personal tap):** download both final macOS ZIPs and run
   `./installers/homebrew/Create-Cask.ps1 -version <version> -artifactDirectory <download-directory>`.
@@ -136,7 +140,9 @@ files/packages; submission to the external repositories/feeds is separate.
   Use `-Distribution SQLite` for a selected executable, or
   `-AllDistributions -ArtifactDirectory <final-windows-x64-zips>` instead of
   `-grateExe` to prepare all six packages. The workflow retains these same
-  candidates; it does not submit them to Chocolatey.
+  candidates; the post-release pipeline validates and submits those retained
+  packages without rebuilding them. Upload acceptance and community moderation
+  are separate results.
 - **WinGet:** for a stable release with corrected MSI identity, run
   `./installers/winget/Create-Installer.ps1 -version <version> -PrepareMigration`.
   The release workflow prepares the same new-ID candidate after uploading the
@@ -150,7 +156,8 @@ files/packages; submission to the external repositories/feeds is separate.
   for the different MSI and portable transition commands and pending public acceptance.
   Add `-Distribution SQLite` (or another profile) for its separate
   `grate-devs.grate.SQLite` identity. The stable workflow retains all six
-  candidates; new IDs need upstream acceptance before public installation.
+  candidates for the post-release submission pipeline; new IDs need upstream
+  acceptance before public installation.
 
 Use `-releaseTag <tag>` with the Homebrew/winget generators if the release tag
 differs from the numeric grate version. External channel publication and native
@@ -168,7 +175,7 @@ block publishing grate 2.2.0.
 both a build and runtime dependency and publishes with `--no-self-contained`.
 The apphost locates Homebrew's .NET installation, and Homebrew installs that dependency
 for users. The formula selects the target framework matching Homebrew's SDK rather
-than the .NET 11 RC3 runtime bundled in the self-contained release archives.
+than the .NET 11 runtime bundled in the self-contained release archives.
 
 After the final stable tag exists, download its source archive and generate the
 formula. For 2.2.0, run from the repository root:
@@ -222,7 +229,9 @@ then make `brew install grate` the normal Homebrew instruction.
 
 ## Moving to .NET 11 GA
 
-Update the SDK in `global.json`, the bundled runtime version used by publishing,
+The source now selects stable .NET 11, including both Alpine Docker architectures.
+For subsequent servicing, update the SDK
+in `global.json`, the bundled runtime version used by publishing,
 and both Docker base-image tags/digests together. Rebuild every self-contained
 binary, installer and Docker image, then regenerate package-manager references
 and checksums. Updating the host's .NET installation does not service an embedded
