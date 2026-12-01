@@ -55,6 +55,8 @@ $sdkVersion = (Get-Content -LiteralPath "$repositoryRoot/global.json" -Raw | Con
 $toolchain = Get-Content -LiteralPath "$PSScriptRoot/NativeAot.Alpine.Dockerfile"
 $expectedImage = '^FROM mcr\.microsoft\.com/dotnet/sdk:' + [regex]::Escape($sdkVersion) + '-alpine[\d.]+@sha256:[a-f0-9]{64}$'
 Assert-Policy (@($toolchain -cmatch $expectedImage).Count -eq 1) "The Alpine NativeAOT toolchain must pin an SDK image for $sdkVersion."
+$apkArguments = ($toolchain -cmatch '^RUN apk add\s+') -csplit '\s+'
+Assert-Policy ($apkArguments -ccontains 'clang' -and $apkArguments -ccontains 'build-base') 'The Alpine NativeAOT toolchain requires clang and build-base, including binutils for symbol stripping.'
 
 $build = Read-Workflow -Name 'build.yml' -Raw
 $native = Read-Workflow -Name 'release-native-aot.yml' -Raw
