@@ -10,6 +10,25 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
+
+function Save-AspireReleaseAsset {
+    param(
+        [Parameter(Mandatory)][string]$Uri,
+        [Parameter(Mandatory)][string]$OutFile
+    )
+
+    try {
+        Invoke-WebRequest -Uri $Uri -OutFile $OutFile
+    } catch [Microsoft.PowerShell.Commands.HttpResponseException] {
+        if ([int]$_.Exception.Response.StatusCode -ne 618 -or $_.ErrorDetails.Message -notmatch '\bjwt:expired\b') {
+            throw
+        }
+        # Ask the pinned release URL for a fresh signed redirect once.
+        $retryUri = "${Uri}?downloadAttempt=$([Guid]::NewGuid().ToString('N'))"
+        Invoke-WebRequest -Uri $retryUri -OutFile $OutFile
+    }
+}
+
 $version = '17.0.0'
 $destinationPath = [IO.Path]::GetFullPath($Destination)
 if (Test-Path -LiteralPath $destinationPath) {
@@ -22,8 +41,8 @@ try {
     $url = "https://github.com/microsoft/aspire/releases/download/v$version/$name"
     $archive = Join-Path $download $name
     $checksum = "$archive.sha512"
-    Invoke-WebRequest -Uri "$url.sha512" -OutFile $checksum
-    Invoke-WebRequest -Uri $url -OutFile $archive
+    Save-AspireReleaseAsset -Uri "$url.sha512" -OutFile $checksum
+    Save-AspireReleaseAsset -Uri $url -OutFile $archive
     $expected = ((Get-Content -LiteralPath $checksum -Raw).Trim() -split '\s+')[0]
     if ($expected -notmatch '^[0-9a-fA-F]{128}$' -or
         (Get-FileHash -LiteralPath $archive -Algorithm SHA512).Hash -ine $expected) {
