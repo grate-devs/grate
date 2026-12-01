@@ -344,6 +344,28 @@
       }
     ]
   },
+  "Microsoft.AspNetCore.App.Runtime.osx-arm64/8.0.34": {
+    "repositoryCommit": "e74b08d77b0c6e9f5d3a99cc2a3807a495f48db3",
+    "sourceRevision": "e74b08d77b0c6e9f5d3a99cc2a3807a495f48db3",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/aspnetcore/e74b08d77b0c6e9f5d3a99cc2a3807a495f48db3/LICENSE.txt",
+        "file": "text/dotnet/aspnetcore/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
+  "Microsoft.AspNetCore.App.Runtime.osx-arm64/9.0.23": {
+    "repositoryCommit": "3abdd8f554e6e0cba7dd08704f923969762d98c0",
+    "sourceRevision": "3abdd8f554e6e0cba7dd08704f923969762d98c0",
+    "texts": [
+      {
+        "url": "https://raw.githubusercontent.com/dotnet/aspnetcore/3abdd8f554e6e0cba7dd08704f923969762d98c0/LICENSE.txt",
+        "file": "text/dotnet/aspnetcore/license.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+      }
+    ]
+  },
   "Microsoft.Bcl.AsyncInterfaces/10.0.2": {
     "repositoryCommit": "44525024595742ebe09023abe709df51de65009b",
     "sourceRevision": "44525024595742ebe09023abe709df51de65009b",
