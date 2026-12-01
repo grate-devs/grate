@@ -83,13 +83,15 @@ function Msi([string]$Operation,[string]$Release,[string]$Name,[int]$ExpectedExi
 try {
     $probe=Join-Path $OutputDirectory 'probe'
     New-Item -ItemType Directory $probe | Out-Null
-    '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><AssemblyName>grate-policy-probe</AssemblyName><UseAppHost>true</UseAppHost></PropertyGroup></Project>' | Set-Content "$probe/Probe.csproj"
+    '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><AssemblyName>grate-policy-probe</AssemblyName><UseAppHost>true</UseAppHost><Product>grate database migration</Product></PropertyGroup></Project>' | Set-Content "$probe/Probe.csproj"
     'System.Console.WriteLine("Disposable MSI policy probe; not a grate release.");' | Set-Content "$probe/Program.cs"
     foreach ($release in @('2.1.9','2.2.0-rc.1','2.2.0-rc.2','2.2.0','2.2.1')) {
         $core=$release.Split('-')[0]
         $payload=Join-Path $OutputDirectory "payload-$release"
         $exit=Run 'dotnet' @('publish',"$probe/Probe.csproj",'-c','Release','-r',"win-$Architecture",'--self-contained','false',"-p:Version=$release",'-o',$payload) "publish-$release"
         if ($exit -ne 0) { throw 'Probe apphost build failed.' }
+        "Disposable MSI prerelease policy probe fixture for $release." |
+            Set-Content -LiteralPath "$payload/THIRD-PARTY-NOTICES.txt"
         $exe=Join-Path $payload 'grate-policy-probe.exe'
         $identity=& "$authoring/helpers/Get-InstallerIdentity.ps1" -Version $core -ReleaseVersion $release -Architecture $Architecture
         $fixtures[$release]=@{Core=$core; Identity=$identity; PayloadHash=(Get-FileHash $exe).Hash; Msi="$OutputDirectory/grate-$release.msi"}
