@@ -44,7 +44,7 @@ jobs:
           10.0.x
 
     - name: Restore dependencies
-      run: dotnet restore
+      run: dotnet restore grate.slnx
 
     - name: Pack Nuget package ${{ matrix.package }}
       run: dotnet pack ./src/${{ matrix.package }} -c Release --include-symbols -o /tmp/grate/nupkg /p:Version=${{ env.VERSION }} -p:PackageVersion=${{ inputs.version }}
