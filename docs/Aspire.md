@@ -5,7 +5,7 @@ nav_order: 9
 
 # Aspire migrations and deployment init containers
 
-The unpublished Aspire integration targets `net10.0` and Aspire 13.6.5, with
+The unpublished Aspire integration targets `net10.0` and Aspire 17.0.0, with
 `gratedevs/grate:2.3.0` as its default migration image. The
 [runnable examples](https://github.com/grate-devs/grate/blob/main/examples/aspire/README.md)
 cover PostgreSQL, SQL Server, SQLite, Oracle, MySQL and MariaDB. An optional Azure
@@ -24,10 +24,10 @@ Azure App Service can instead gate website provisioning on a Container Apps Job.
 | `grate.aspire.appservice` | Container Apps Job before Azure App Service website provisioning |
 
 The optional database adapters use the same `Grate.Aspire.Hosting` namespace.
-SQLite uses `CommunityToolkit.Aspire.Hosting.Sqlite` 13.6.1; native database and
-Azure hosting packages use 13.6.5. Kubernetes uses its matching preview package,
-specified below. These projects are separate from grate's migration engine
-and its target frameworks. None of the Aspire packages has been published.
+The SQLite toolkit, native database adapters and deployment integrations use
+stable 17.0.0 packages. The C# examples reference `Aspire.Hosting.Dotnet` and
+register application projects by path. The Aspire integration packages are
+separate from grate's migration engine and are unpublished.
 
 ## Use the extension
 
@@ -40,7 +40,7 @@ var migration = database
     .AddGrateMigration()
     .WithScriptsFolder(scripts);
 
-builder.AddProject<Projects.Api>("api")
+builder.AddDotnetProject("api", "../Api/Api.csproj")
     .WithReference(database)
     .WaitForCompletion(migration);
 ```
@@ -184,7 +184,7 @@ var migration = database.AddGrateMigration(
         GrateDatabaseProvider.PostgreSql, waitForDatabase: false)
     .WithScriptsFolder("../db");
 
-builder.AddProject<Projects.Api>("api")
+builder.AddDotnetProject("api", "../Api/Api.csproj")
     .WithReference(database)
     .WithGrateMigrationInitContainer(migration, environment: "PRODUCTION");
 ```
@@ -225,8 +225,7 @@ packaged SQL locally; they do not deploy to Azure or establish live Azure behavi
 ## Kubernetes init containers
 
 Reference `grate.aspire.kubernetes` and select its namespace for a Kubernetes
-AppHost. The integration pins `Aspire.Hosting.Kubernetes`
-`13.6.5-preview.1.26559.7`, matching the Aspire 13.6.5 baseline:
+AppHost. The integration uses the stable `Aspire.Hosting.Kubernetes` 17.0.0 package.
 
 ```csharp
 using Grate.Aspire.Hosting;
@@ -242,7 +241,7 @@ var migration = database.AddGrateMigration(
         GrateDatabaseProvider.PostgreSql, waitForDatabase: false)
     .WithScriptsFolder("../db");
 
-builder.AddProject<Projects.Api>("api")
+builder.AddDotnetProject("api", "../Api/Api.csproj")
     .WithReference(database)
     .WithGrateMigrationInitContainer(migration, environment: "PRODUCTION");
 ```
@@ -310,9 +309,9 @@ annotation into rollout ordering.
 | Kubernetes | Optional per-Pod init-container adapter described above; no separate migration Job lifecycle |
 | Azure App Service | Optional deployment gate described above, using a Container Apps Job |
 
-The Kubernetes observation uses `13.6.5-preview.1.26559.7`. See the pinned
-[Kubernetes](https://github.com/microsoft/aspire/blob/v13.6.5/src/Aspire.Hosting.Kubernetes/KubernetesResource.cs)
-and [App Service](https://github.com/microsoft/aspire/blob/v13.6.5/src/Aspire.Hosting.Azure.AppService/AzureAppServiceEnvironmentResource.cs)
+See the Aspire 17.0.0
+[Kubernetes](https://github.com/microsoft/aspire/blob/v17.0.0/src/Aspire.Hosting.Kubernetes/KubernetesResource.cs)
+and [App Service](https://github.com/microsoft/aspire/blob/v17.0.0/src/Aspire.Hosting.Azure.AppService/AzureAppServiceEnvironmentResource.cs)
 publishers for their underlying resource behavior.
 
 SQLite publishing is explicitly rejected: the local shared-file helper does not
@@ -343,7 +342,7 @@ migration, retained history after a Pod restart, and blocked application startup
 after an SQL failure. It deletes only its own cluster and images.
 It bootstraps the native CLI/bundle before building. The reusable
 [`Install-AspireCli.ps1`](https://github.com/grate-devs/grate/blob/main/scripts/Install-AspireCli.ps1)
-pins 13.6.5 and verifies the release archive's SHA512 checksum. It accepts
+pins 17.0.0 and verifies the release archive's SHA512 checksum. It accepts
 `linux-x64` or `osx-arm64` and a new destination directory, then returns `CliPath`
 and `BundlePath` for the `AspireCliPath`/`AspireCliBundlePath` build settings.
 

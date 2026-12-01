@@ -1,5 +1,6 @@
 ﻿using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
+using Aspire.Hosting.Dotnet;
 using Grate.Aspire.Azure;
 using Grate.Aspire.Hosting;
 
@@ -17,7 +18,7 @@ internal static class AcaExampleModel
         var database = builder.AddConnectionString("appdb");
         var migration = database.AddGrateMigration(GrateDatabaseProvider.PostgreSql, waitForDatabase: false)
             .WithScriptsFolder("../db");
-        var api = builder.AddProject<Projects.Api>("api")
+        var api = builder.AddDotnetProject("api", "../../Api/Api.csproj")
             .WithEnvironment("DatabaseProvider", "postgresql")
             .WithReference(database)
             .WithHttpEndpoint(name: "http")
@@ -29,4 +30,4 @@ internal static class AcaExampleModel
 
 internal sealed record AcaExampleResources(
     IResourceBuilder<GrateMigrationResource> Migration,
-    IResourceBuilder<ProjectResource> Api);
+    IResourceBuilder<DotnetProjectResource> Api);

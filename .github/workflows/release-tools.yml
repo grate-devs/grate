@@ -30,7 +30,7 @@ jobs:
         global-json-file: global.json
         dotnet-version: 10.0.x
     - name: Restore dependencies
-      run: dotnet restore
+      run: dotnet restore grate.slnx
     - name: Build
       shell: pwsh
       run: dotnet pack ./src/grate/grate.csproj -c Release -p:SelfContained=false -p:PackAsTool=true -p:GrateDistribution=${{ matrix.distribution }} -p:ArtifactsPath=/tmp/grate/build -p:PackageOutputPath=/tmp/grate/nupkg -p:Version=${{ inputs.version }} -p:PackageVersion=${{ inputs.version }}

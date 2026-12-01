@@ -92,9 +92,7 @@ public static class GrateMigrationPublishingExtensions
         return image;
     }
 
-    // The pinned Aspire 13.6.5 file-system service owns temporary-context cleanup.
-    // Scope this experimental API dependency to the staging boundary, not project-wide warnings.
-#pragma warning disable ASPIREFILESYSTEM001
+    // The Aspire 17 file-system service owns temporary-context cleanup.
     private static string CreateSqlBuildContext(IResourceBuilder<GrateMigrationResource> migration, string source)
     {
         var context = migration.ApplicationBuilder.FileSystemService.TempDirectory.CreateTempSubdirectory("grate-sql-");
@@ -109,7 +107,6 @@ public static class GrateMigrationPublishingExtensions
             throw;
         }
     }
-#pragma warning restore ASPIREFILESYSTEM001
 
     private static void CopySqlTree(DirectoryInfo source, string destination)
     {

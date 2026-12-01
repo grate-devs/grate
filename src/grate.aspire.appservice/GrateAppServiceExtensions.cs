@@ -1,5 +1,4 @@
 ﻿// The pinned Aspire pipeline API supplies the native App Service provision step.
-#pragma warning disable ASPIREPIPELINES001
 
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
@@ -285,5 +284,3 @@ public static class GrateAppServiceExtensions
 
     private sealed class ConsumerBinding : IResourceAnnotation;
 }
-
-#pragma warning restore ASPIREPIPELINES001

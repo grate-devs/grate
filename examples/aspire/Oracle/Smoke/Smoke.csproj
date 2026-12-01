@@ -1,5 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <Sdk Name="Aspire.AppHost.Sdk" Version="13.6.5" />
   <PropertyGroup>
     <TargetFrameworks>net10.0</TargetFrameworks>
     <OutputType>Exe</OutputType>
@@ -9,9 +8,9 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
     <PackageReference Include="Oracle.ManagedDataAccess.Core" />
-    <ProjectReference Include="../../../../src/grate.aspire.oracle/grate.aspire.oracle.csproj" IsAspireProjectResource="false" />
-    <ProjectReference Include="../Api/Api.csproj" />
+    <ProjectReference Include="../../../../src/grate.aspire.oracle/grate.aspire.oracle.csproj" />
     <None Include="../db/up/001_create_demo.sql" Link="fixtures/001_create_demo.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

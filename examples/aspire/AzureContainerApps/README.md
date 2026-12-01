@@ -1,7 +1,7 @@
 # Azure Container Apps migration init container
 
 This checkout example uses the unpublished `grate.aspire.azure` package with
-Aspire 13.6.5 and .NET 10. The API depends on an existing PostgreSQL database.
+Aspire 17.0.0 and .NET 10. The API depends on an existing PostgreSQL database.
 Locally, the helper waits for a successful grate migration. When publishing to
 Azure Container Apps, the same helper puts grate in the API's init containers
 and packages the SQL in a derived `gratedevs/grate:2.3.0` image.
@@ -25,7 +25,7 @@ var migration = database.AddGrateMigration(
         GrateDatabaseProvider.PostgreSql, waitForDatabase: false)
     .WithScriptsFolder("../db");
 
-builder.AddProject<Projects.Api>("api")
+builder.AddDotnetProject("api", "../../Api/Api.csproj")
     .WithReference(database)
     .WithGrateMigrationInitContainer(migration, environment: "PRODUCTION");
 ```
@@ -51,7 +51,7 @@ does not provide a portable build context for a later independent process.
 ## Run locally or generate publication artifacts
 
 Use the repository's SDK and a .NET 10 runtime, Docker, PowerShell 7 and the
-native Aspire 13.6.5 CLI/bundle. The reusable
+native Aspire 17.0.0 CLI/bundle. The reusable
 [`Install-AspireCli.ps1`](../../../scripts/Install-AspireCli.ps1) installs the
 pinned CLI into a new directory and verifies its archive checksum. Its returned
 `CliPath` and `BundlePath` can be supplied as `AspireCliPath` and

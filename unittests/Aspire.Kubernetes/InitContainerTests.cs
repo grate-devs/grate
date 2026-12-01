@@ -1,5 +1,4 @@
-﻿// These tests exercise the adapter's pinned Aspire 13.6.5 Kubernetes publishing contract.
-#pragma warning disable ASPIREPIPELINES001
+﻿// These tests exercise the adapter's Aspire 17 Kubernetes publishing contract.
 // The pinned native registry APIs are experimental; these tests verify their deployment contract.
 #pragma warning disable ASPIRECOMPUTE003
 
@@ -528,5 +527,4 @@ public sealed class InitContainerTests : IDisposable
     public void Dispose() => Directory.Delete(_directory, recursive: true);
 }
 
-#pragma warning restore ASPIREPIPELINES001
 #pragma warning restore ASPIRECOMPUTE003

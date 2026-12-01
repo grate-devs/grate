@@ -1,14 +1,14 @@
 # grate Aspire hosting
 
 Experimental PostgreSQL, SQL Server and SQLite hosting integration for Aspire
-13.6.5 and .NET 10. SQLite uses CommunityToolkit.Aspire.Hosting.Sqlite 13.6.1.
+17.0.0 and .NET 10. SQLite uses CommunityToolkit.Aspire.Hosting.Sqlite 17.0.0.
 
 ```csharp
 using Grate.Aspire.Hosting;
 
 var database = builder.AddPostgres("postgres").AddDatabase("appdb");
 var migration = database.AddGrateMigration().WithScriptsFolder("db");
-builder.AddProject<Projects.Api>("api")
+builder.AddDotnetProject("api", "../Api/Api.csproj")
     .WithReference(database)
     .WaitForCompletion(migration);
 ```

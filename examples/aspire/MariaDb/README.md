@@ -1,7 +1,7 @@
 # MariaDB Aspire example
 
 This checkout example uses the unpublished `grate.aspire.mysql` adapter with
-Aspire 13.6.5 and .NET 10. MariaDB uses the native MySQL database resource and
+Aspire 17.0.0 and .NET 10. MariaDB uses the native MySQL database resource and
 grate's `mariadb` provider. The official MariaDB image accepts the native
 resource's `MYSQL_ROOT_PASSWORD` variable. Aspire provisions `appdb` after the
 server becomes ready; grate leaves database creation disabled.
@@ -38,4 +38,4 @@ For SDK selection, see the repository's
 The [official image entrypoint](https://github.com/MariaDB/mariadb-docker/blob/master/docker-entrypoint.sh)
 implements the `MYSQL_*` compatibility aliases. Native database provisioning
 and readiness follow the
-[pinned Aspire implementation](https://github.com/dotnet/aspire/blob/v13.6.5/src/Aspire.Hosting.MySql/MySqlBuilderExtensions.cs).
+[pinned Aspire implementation](https://github.com/dotnet/aspire/blob/v17.0.0/src/Aspire.Hosting.MySql/MySqlBuilderExtensions.cs).

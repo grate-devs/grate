@@ -83,7 +83,7 @@ var migration = database
     .AddGrateMigration()
     .WithScriptsFolder(scripts);
 
-builder.AddProject<Projects.Api>("api")
+builder.AddDotnetProject("api", "../Api/Api.csproj")
     .WithReference(database)
     .WaitForCompletion(migration);
 ```
@@ -128,9 +128,8 @@ grate core and database-provider libraries.
 
 ## Equivalent container wiring
 
-This is a partial AppHost illustration, not a copy-and-run sample. `Projects.Api`
-belongs to the consuming application, and `db/up` contains its PostgreSQL scripts.
-This describes the default behavior encapsulated by the package. The prototype's
+This AppHost excerpt assumes the application project is at `../Api/Api.csproj`
+and its PostgreSQL scripts are in `db/up`. It shows the package defaults. The prototype's
 launcher also supports different script targets; the generic example below uses
 the image's ordinary entrypoint and its fixed `/db` convention.
 
@@ -152,7 +151,7 @@ var migration = builder.AddContainer("migrate", "gratedevs/grate", "2.3.0")
     .WithBindMount(scripts, "/db", isReadOnly: true)
     .WaitFor(database);
 
-builder.AddProject<Projects.Api>("api")
+builder.AddDotnetProject("api", "../Api/Api.csproj")
     .WithReference(database)
     .WaitForCompletion(migration);
 
@@ -218,8 +217,10 @@ change the database's lifetime. See Aspire's
 
 ## Compatibility and maintenance scope
 
-Use an Aspire 13.6.x C# AppHost targeting `net10.0`, pinning the
-AppHost SDK and hosting packages to 13.6.5. Aspire's [prerequisites](https://aspire.dev/get-started/prerequisites/)
+Use a C# AppHost targeting `net10.0` with stable Aspire 17.0.0 hosting
+packages and the matching native CLI bundle. The AppHost projects use
+`Microsoft.NET.Sdk` and add application projects by path through
+`Aspire.Hosting.Dotnet`. Aspire's [prerequisites](https://aspire.dev/get-started/prerequisites/)
 require the .NET 10 SDK for C# AppHosts and a container runtime for container
 resources. This baseline is separate from grate's
 [library target frameworks](https://github.com/grate-devs/grate/blob/main/Directory.Build.props) and
@@ -230,8 +231,8 @@ central package settings rather than silently inheriting unsuitable defaults.
 PostgreSQL and SQL Server share deferred connection and database readiness wiring.
 SQLite demonstrates the different shared-file boundary: writable database storage,
 no server wait, container-path remapping and Unix file ownership. It uses toolkit
-13.6.1 alongside Aspire 13.6.5. Optional Oracle and MySQL/MariaDB adapters use
-native Aspire hosting packages at 13.6.5, preserving the same fluent API. MySQL
+17.0.0 alongside Aspire 17.0.0. Optional Oracle and MySQL/MariaDB adapters use
+native Aspire hosting packages at 17.0.0, preserving the same fluent API. MySQL
 uses grate's existing `mariadb` provider; it does not introduce a new engine.
 Oracle's example selects the existing `FREEPDB1` service and documents its SYSTEM
 credentials and image initialization settings.

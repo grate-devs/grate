@@ -1,7 +1,7 @@
 # PostgreSQL migrations in a Kubernetes init container
 
 This source-checkout example uses `grate.aspire.kubernetes` with the native
-Aspire 13.6.5 Kubernetes publisher (`13.6.5-preview.1.26559.7`). It is not a
+Aspire 17.0.0 Kubernetes publisher. It is not a
 published package installation guide. The database already exists; this example
 does not provision PostgreSQL or connect to a cluster during offline checks.
 
@@ -14,7 +14,7 @@ var migration = database.AddGrateMigration(
         GrateDatabaseProvider.PostgreSql, waitForDatabase: false)
     .WithScriptsFolder("../db");
 
-builder.AddProject<Projects.Api>("api")
+builder.AddDotnetProject("api", "../../Api/Api.csproj")
     .WithReference(database)
     .WithGrateMigrationInitContainer(migration, environment: "PRODUCTION");
 ```
@@ -35,7 +35,7 @@ pull secret, or customize the example to use existing names.
 ## Build and verify without a cluster
 
 Use the repository's SDK, a .NET 10 runtime, PowerShell 7, the verified native
-Aspire 13.6.5 CLI/bundle and Helm 4.2 or newer. The versioned
+Aspire 17.0.0 CLI/bundle and Helm 4.2 or newer. The versioned
 [`Install-AspireCli.ps1`](../../../scripts/Install-AspireCli.ps1) bootstrapper
 returns `CliPath` and `BundlePath`; expose them as the `AspireCliPath` and
 `AspireCliBundlePath` build environment variables. The optional

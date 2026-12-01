@@ -1,7 +1,4 @@
-﻿// Inspecting the pinned native deployment graph requires the experimental pipeline API.
-#pragma warning disable ASPIREPIPELINES001
-
-using Aspire.Hosting;
+﻿using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
 using Aspire.Hosting.Azure;
 using Aspire.Hosting.Pipelines;
@@ -186,5 +183,3 @@ public sealed class DeploymentBindingTests : IDisposable
 
     public void Dispose() => Directory.Delete(_directory, recursive: true);
 }
-
-#pragma warning restore ASPIREPIPELINES001

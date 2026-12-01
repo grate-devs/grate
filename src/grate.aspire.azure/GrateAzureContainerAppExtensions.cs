@@ -1,7 +1,4 @@
-﻿// Aspire 13.6.5 exposes deployment image dependencies through this experimental API.
-#pragma warning disable ASPIREPIPELINES001
-
-using Aspire.Hosting;
+﻿using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
 using Aspire.Hosting.Azure;
 using Aspire.Hosting.Azure.AppContainers;
@@ -254,7 +251,7 @@ public static class GrateAzureContainerAppExtensions
 
     private static void EnsureRegistryAccess(AzureResourceInfrastructure infrastructure, ContainerApp app, AzureContainerAppEnvironmentResource environment)
     {
-        // Use the same pinned 13.6.5 environment outputs and parameter names as the
+        // Use the same native environment outputs and parameter names as the
         // native primary-container publisher, so existing native credentials deduplicate.
         var server = new BicepOutputReference("AZURE_CONTAINER_REGISTRY_ENDPOINT", environment).AsProvisioningParameter(infrastructure);
         var identity = new BicepOutputReference("AZURE_CONTAINER_REGISTRY_MANAGED_IDENTITY_ID", environment).AsProvisioningParameter(infrastructure);
@@ -309,5 +306,3 @@ public static class GrateAzureContainerAppExtensions
         internal GrateMigrationResource Migration { get; } = migration;
     }
 }
-
-#pragma warning restore ASPIREPIPELINES001

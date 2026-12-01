@@ -1,7 +1,4 @@
-﻿// Aspire 13.6.5 exposes native deployment image dependencies through this experimental API.
-#pragma warning disable ASPIREPIPELINES001
-
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Text.RegularExpressions;
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
@@ -353,5 +350,3 @@ public static class GrateKubernetesExtensions
         internal string[]? Arguments { get; set; }
     }
 }
-
-#pragma warning restore ASPIREPIPELINES001

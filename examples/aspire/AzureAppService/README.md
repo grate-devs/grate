@@ -1,7 +1,7 @@
 # Run grate before deploying to Azure App Service
 
 This example uses the unpublished `grate.aspire.appservice` adapter with
-Aspire 13.6.5 and .NET 10. A manual Azure Container Apps Job migrates an
+Aspire 17.0.0 and .NET 10. A manual Azure Container Apps Job migrates an
 existing PostgreSQL database before Aspire creates or updates the web app.
 
 ```csharp
@@ -12,7 +12,7 @@ var database = builder.AddConnectionString("appdb");
 var migration = database.AddGrateMigration(GrateDatabaseProvider.PostgreSql, waitForDatabase: false)
     .WithScriptsFolder("../db");
 
-var api = builder.AddProject<Projects.Api>("api")
+var api = builder.AddDotnetProject("api", "../../Api/Api.csproj")
     .WithReference(database)
     .WithHttpEndpoint(name: "http")
     .WithExternalHttpEndpoints();

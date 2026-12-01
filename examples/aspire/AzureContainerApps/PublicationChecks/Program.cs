@@ -1,5 +1,4 @@
-﻿// Inspect the native 13.6.5 pipeline, including the final target preparation pass.
-#pragma warning disable ASPIREPIPELINES001
+﻿// Inspect the native pipeline, including the final target preparation pass.
 using System.Text.Json;
 using Aspire.Hosting;
 using Aspire.Hosting.Pipelines;
@@ -44,4 +43,3 @@ PublicationVerification.Require(pushes[0].DependsOnSteps.Contains(builds[0].Name
     "The migration push must depend on its native image build.");
 PublicationVerification.VerifyArtifacts(output);
 Console.WriteLine("PASS: native ACA publication, secret references and image push/provision dependency verified.");
-#pragma warning restore ASPIREPIPELINES001

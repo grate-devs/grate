@@ -3,7 +3,7 @@
 This checkout-based prototype implements the API proposed in
 [#956](https://github.com/grate-devs/grate/issues/956). The six Aspire packages
 have not been published. The examples run the released `gratedevs/grate:2.3.0`
-image; AppHosts and APIs target .NET 10 with Aspire 13.6.5.
+image; AppHosts and APIs target .NET 10 with Aspire 17.0.0.
 
 | Example | Adapter and database ownership |
 | --- | --- |
@@ -23,7 +23,7 @@ The consumer API is:
 var migration = database.AddGrateMigration()
     .WithScriptsFolder("../db");
 
-builder.AddProject<Projects.Api>("api")
+builder.AddDotnetProject("api", "../Api/Api.csproj")
     .WithReference(database)
     .WaitForCompletion(migration);
 ```
@@ -109,9 +109,10 @@ From any directory:
 pwsh -NoProfile -File /absolute/path/to/examples/aspire/Smoke.ps1 -Provider postgresql
 ```
 
-The script builds the smoke AppHost and API, launches from a temporary working
-directory and prints one `PASS` line per completed scenario. It stores detailed
-diagnostics in a temporary local log. `-NoBuild` reuses a matching Release build;
+The script builds the smoke AppHost, launches from a temporary working directory
+and prints one `PASS` line per completed scenario. Aspire builds the API project
+when it starts. The script stores detailed diagnostics in a temporary local log.
+`-NoBuild` reuses a matching AppHost build;
 `-Scenario success` selects one scenario. Select `sqlite`, `sqlserver`, `oracle`,
 `mysql`, or `mariadb` for another database. Run database suites sequentially on
 a machine with limited Docker memory.
