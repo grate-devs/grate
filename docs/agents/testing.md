@@ -202,6 +202,10 @@ test both All and the matching slim CLI and propagate failures. The grate Docker
 test environment, and wider OS/architecture integration jobs are disabled; commented
 matrix entries and successful artifact publication establish no runtime coverage.
 
+On pull requests, `ci.yml` calls the compatibility workflow after its shared
+preflight. Push and manual integration runs perform their own preflight. The
+compatibility jobs still contribute to the PR's `CI result`.
+
 `ci.yml` additionally requires twelve All/slim CLI lanes, including
 `CommandLine.SqlServerCaseSensitive` for SQL Server's case-sensitive database
 contract. `scripts/ci/Invoke-DistributionTests.ps1` publishes the selected
