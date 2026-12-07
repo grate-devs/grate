@@ -315,3 +315,17 @@ try {
     $env:REQUIRED_RESULTS = $originalResults
 }
 Write-Host 'PASS: release aggregation accepts success and rejects failure, cancellation, skip and empty prerequisites.'
+
+foreach ($file in @('build.yml', 'integration-tests.yml')) {
+    $versionSteps = (Read-Workflow -Name $file -Raw).jobs['set-version-number'].steps
+    $setup = @($versionSteps | Where-Object { $_.uses -clike 'gittools/actions/gitversion/setup@*' })
+    $execute = @($versionSteps | Where-Object { $_.uses -clike 'gittools/actions/gitversion/execute@*' })
+
+    Assert-Policy ($setup.Count -eq 1 -and $execute.Count -eq 1) "$file must have one GitVersion setup and execute step."
+    if ($setup[0].uses -clike '*@v5.*' -or $execute[0].uses -clike '*@v5.*') {
+        Assert-Policy ($setup[0].uses -clike '*@v5.*' -and $execute[0].uses -clike '*@v5.*') "$file must use Actions v5 for both GitVersion steps."
+        Assert-Policy ($setup[0].with.versionSpec -ceq '7.0.x') "$file must install the supported GitVersion 7.0 release line."
+        Assert-Policy ($execute[0].env.GITVERSION_CONFIGURATION_VERSION -ceq 'v6') "$file must read the shared GitVersion.yml as v6 configuration."
+    }
+}
+Write-Host 'PASS: release and integration workflows pair GitVersion Actions v5 with the supported CLI and configuration.'
