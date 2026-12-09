@@ -3,10 +3,9 @@
 This investigation supports [#920](https://github.com/grate-devs/grate/issues/920).
 The deliverables are a [source-package experiment](../../installers/ubuntu-source/README.md)
 and a [dependency inventory workflow](ubuntu-archive-dependencies.md). The
-provider-selection foundation is the still-separate [PR #910](https://github.com/grate-devs/grate/pull/910).
-It must land, or its relevant changes must be carried explicitly, before using
-this recipe from main. The ordinary All releases, including Oracle, retain their existing
-behavior.
+recipe uses the [MariaDB distribution profile](database-specific-distributions.md)
+merged in [PR #910](https://github.com/grate-devs/grate/pull/910).
+The ordinary All releases, including Oracle, retain their existing behavior.
 
 ## Recommendation
 
@@ -43,7 +42,7 @@ lists Feature Freeze/Debian Import Freeze on 25 February 2027 and release on
 
 Use Ubuntu **26.04 LTS (Resolute)** for the initial archive-toolchain experiment
 and separately repeat it in Tenacious before submission. The current source
-pins .NET 11 RC3 in global.json; selecting Ubuntu's supported SDK 10 outside
+pins .NET SDK 11.0.100 in global.json; selecting Ubuntu's supported SDK 10 outside
 that directory with an explicit net10.0 target is an intentional local baseline,
 as described in CONTRIBUTING.md. It does not verify net11.0. Preserve the
 existing self-contained runtime floor in src/grate/grate.csproj.
@@ -55,9 +54,7 @@ packs, runtime, source-built-artifacts and their source-package versions.
 Inspect the artifact tarball contents; its existence is insufficient. The
 [26.04 .NET plan](https://devblogs.microsoft.com/dotnet/whats-new-for-dotnet-in-ubuntu-2604/)
 expects .NET 11 in the **dotnet/backports PPA** at GA; that is not an archive
-publication promise. Repeat the checks after .NET 11 GA, including SDK compatibility
-with the project's updated pin. A prerelease package with the right major
-version does not satisfy an RC3/GA SDK requirement.
+publication promise. Verify SDK compatibility with the project's stable pin.
 
 Repeat the index probe with PowerShell and Docker, saving observations outside
 git. This queries packages without installing them; amd64 execution on an arm64
@@ -97,7 +94,8 @@ Debian main needs its own SDK/bootstrap and dependency investigation.
 
 ## Provider variants and identities
 
-The current profiles are All, MariaDB, SQLite and SQLServer. All includes Oracle.
+The current profiles are All, MariaDB, SQLite, SQLServer, PostgreSQL and Oracle.
+All includes Oracle.
 Do not describe it as a free archive variant. Use the inventory workflow to
 resolve the exact target/RID graph and distinguish restored packages from files
 actually selected for publication.
@@ -107,7 +105,7 @@ actually selected for publication.
 | MariaDB | grate.core + grate.mariadb/MySqlConnector; exclude SQL/Azure, PostgreSQL, Oracle and SQLite references | Existing MariaDB-only help, completion, validation and default; test omitted-provider rejection | `grate-mariadb`; initial experiment |
 | SQLite | grate.core + grate.sqlite and Microsoft.Data.Sqlite/SQLitePCLRaw native closure | Existing SQLite-only behavior | `grate-sqlite`; evaluate system SQLite versus embedded e_sqlite3 and its complete source provenance |
 | SQLServer | grate.core + grate.sqlserver, SqlClient and Azure authentication closure | Existing SQLServer-only behavior | `grate-sqlserver`; hold pending licensing/source assessment of managed and native authentication components, including ARM |
-| PostgreSQL | Add a PostgreSQL profile and conditional project reference; existing POSTGRESQL_ONLY registration branches are not a selectable profile | Add build validation/package readme/identity and verify sole-provider help, completion, rejection and default | `grate-postgresql`; future implementation, inventory is an assessment until that profile exists |
+| PostgreSQL | grate.core + grate.postgresql and Npgsql | Existing PostgreSQL-only behavior | `grate-postgresql`; verify the CLI closure before archive packaging |
 | All except Oracle | Add a separate profile constant; include four references/registrations and SQL/Azure only where required; exclude Oracle project and Pkcs dependency if no remaining caller requires it | Multi-provider help/completion/parser must restrict to the compiled set; preserve SQLServer default; reject Oracle before migration initialization | `grate-free` is a provisional name, not a license claim; blocked by SQLServer's unresolved dependencies |
 | All (including Oracle) | Retain the existing profile, references, package ID and external distribution channels | Preserve existing defaults and behavior | Existing `grate`; outside the proposed Universe experiment |
 
@@ -224,12 +222,12 @@ The next bounded work items are:
 - Package or justify every missing MariaDB build dependency from matching
   sources; prove offline restore, build, publish and binary-package creation
   in a clean distribution environment with declared Build-Depends.
-- Recheck .NET 11 after GA and security floors in Tenacious. Decide with a sponsor
+- Recheck .NET 11 availability and security floors in Tenacious. Decide with a sponsor
   whether net10 or net11 is the maintained archive baseline and whether runtime
   bundling is acceptable; record actual feedback rather than infer approval.
 - Complete notices/copyright from actual publish inputs and inspect the installed
   package; run the installed-artifact/lifecycle gates above on arm64 and amd64.
-- Implement PostgreSQL and a restricted multi-provider profile only after their
+- Package PostgreSQL and a restricted multi-provider profile only after their
   dependency/licensing assessment. Removing Oracle alone is insufficient.
 - Once those blockers are resolved, prepare lintian, reproducible-build and
   autopkgtest results and a source upload for sponsorship/NEW; investigate LTS

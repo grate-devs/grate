@@ -3,7 +3,7 @@ param (
     [Parameter(Mandatory)] [string]$OutputDirectory,
     [Parameter(Mandatory)] [switch]$AllowOnlineRestore,
     [string]$RepositoryRoot = (Join-Path $PSScriptRoot '../..'),
-    [string]$SdkImage = 'mcr.microsoft.com/dotnet/sdk:11.0.100-rc.3',
+    [string]$SdkImage = 'mcr.microsoft.com/dotnet/sdk:11.0.100',
     [string]$LicenseSourceCacheDirectory
 )
 

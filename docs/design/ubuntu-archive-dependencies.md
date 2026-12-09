@@ -39,8 +39,8 @@ unfinished implementation.
 
 The plan restores MariaDB, SQLite, SQLServer and All for `net11.0` on `linux-x64`
 and `linux-arm64`, plus the MariaDB `net10.0` archive baseline on both RIDs. It
-separately restores the PostgreSQL **library**, because a PostgreSQL-only CLI
-profile is not implemented. `All` still includes Oracle. There is no compiled
+separately restores the PostgreSQL **library**. This inventory does not cover
+the PostgreSQL-only CLI. `All` still includes Oracle. There is no compiled
 all-except-Oracle profile: assess its prospective closure as the union of the
 non-Oracle provider closures, then repeat actual CLI restore/publish after
 implementing that profile. A library graph or set subtraction does not establish
@@ -94,7 +94,7 @@ not make a prebuilt NuGet package an acceptable source-build input.
 | Analyzers and ILLink | Exact analyzer/linker source revisions in NuGet metadata | Include build-only inputs; installed SDK tool availability is version-sensitive |
 | Notice-generation tools | Inspect the compliance audit's final publish/pack targets and build-tool requirements | Verify the final implementation against declared archive build inputs; host automation tools and an upstream SDK image do not supply Ubuntu build dependencies |
 | .NET runtime/ref/apphost/SDK packs | [.NET licenses](https://github.com/dotnet/core/blob/main/license-information.md); MIT plus actual pack third-party terms/notices | Identify matching source-built packs and track bundled managed/native components for rebuilds |
-| Npgsql (prospective PostgreSQL CLI) | [npgsql/npgsql](https://github.com/npgsql/npgsql), PostgreSQL license | Retain copyright/permission text; verify its source closure and archive availability independently |
+| Npgsql (PostgreSQL) | [npgsql/npgsql](https://github.com/npgsql/npgsql), PostgreSQL license | Retain copyright/permission text; verify its source closure and archive availability independently |
 | Microsoft.Data.Sqlite and SQLitePCLRaw | [dotnet/efcore](https://github.com/dotnet/efcore) MIT; [SQLitePCLRaw](https://github.com/ericsink/SQLitePCL.raw) Apache-2.0 | Preserve licenses, applicable NOTICE and copyrights; verify every native asset |
 | Native SQLite package | [SQLite copyright](https://sqlite.org/copyright.html); retain the exact package text | Match actual SQLite source/version/build flags, or change and test the provider to use archive `libsqlite3-0`; system-library availability does not supply the existing NuGet native bundle |
 | SQLClient, Azure, MSAL, IdentityModel | Exact source/license per package; many managed parents MIT | Review NativeInterop and SNI separately below; parents' MIT terms do not relicense children |

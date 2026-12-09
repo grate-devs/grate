@@ -14,7 +14,7 @@ Set-Location -LiteralPath /evidence/source
 $expectedSdk = (Get-Content -LiteralPath global.json -Raw | ConvertFrom-Json).sdk.version
 $actualSdk = & dotnet --version
 if ($LASTEXITCODE -ne 0 -or $actualSdk -cne $expectedSdk) {
-    throw "Expected pinned SDK $expectedSdk, found $actualSdk. Recheck archive SDK/runtime packs after GA."
+    throw "Expected pinned SDK $expectedSdk, found $actualSdk. Select an SDK image matching global.json."
 }
 & dotnet --info | Set-Content -LiteralPath /evidence/sdk-info.txt -Encoding utf8NoBOM
 if ($LASTEXITCODE -ne 0) {

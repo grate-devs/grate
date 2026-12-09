@@ -3,7 +3,7 @@
 include /usr/share/dpkg/architecture.mk
 include /usr/share/dpkg/pkg-info.mk
 
-# Work from / so the source tree's SDK 11 RC global.json does not override the
+# Work from / so the source tree's SDK 11 global.json does not override the
 # declared Ubuntu SDK 10 build dependency. This is the SDK 10 procedure documented
 # in CONTRIBUTING.md; target-framework selection remains explicit throughout.
 export DOTNET_CLI_TELEMETRY_OPTOUT := 1

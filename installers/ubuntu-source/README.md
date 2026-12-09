@@ -93,7 +93,7 @@ source-built runtime and host packs carry those identifiers. A portable
 establish compatibility with other Ubuntu or Debian releases.
 
 The SDK runs from `/` with an absolute project path, following the SDK 10
-procedure in [CONTRIBUTING.md](../../CONTRIBUTING.md), avoiding the SDK 11 RC
+procedure in [CONTRIBUTING.md](../../CONTRIBUTING.md), avoiding the SDK 11
 `global.json` without changing it. Restore/publish explicitly select `net10.0`
 and `GrateDistribution=MariaDB`. The embedded-runtime security floor remains.
 Network-based NuGet advisory queries are disabled only inside this isolated
@@ -154,7 +154,7 @@ pwsh -NoProfile -File installers/ubuntu-source/Test-SourceStaging.ps1
 ```
 
 After a binary build succeeds, reuse
-[slim-distribution verification](../../docs/design/slim-distributions-poc/README.md)
+[distribution verification](../../docs/design/database-specific-distributions.md#verification-and-size-comparison)
 and the lifecycle work tracked in [#881](https://github.com/grate-devs/grate/issues/881).
 Adapt its SQLite/all-provider verifier to MariaDB fixtures, names and independent queries
 when that work is available on the chosen source baseline.

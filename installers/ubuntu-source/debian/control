@@ -18,7 +18,7 @@ Depends: ${misc:Depends}, ${shlibs:Depends}, ca-certificates,
  libgssapi-krb5-2, libicu78, liblttng-ust1t64 (>= 2.13.0),
  libssl3t64 (>= 3.4.0), libstdc++6 (>= 13.1),
  zlib1g (>= 1:1.2.3.4)
-Conflicts: grate, grate-sqlite, grate-sqlserver, grate-postgresql, grate-free
+Conflicts: grate, grate-sqlite, grate-sqlserver, grate-postgresql, grate-oracle, grate-free
 Description: SQL script migration runner with the MariaDB provider
  Executes plain SQL migrations and records their history. This experimental
  source-package recipe selects only the MariaDB provider and embeds its .NET
