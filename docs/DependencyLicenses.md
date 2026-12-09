@@ -92,7 +92,8 @@ Identical texts are reproduced once with references from all contributing packag
 
 - Standalone ZIPs contain the notices alongside the executable. Keep both when
   redistributing the archive or its contents.
-- Debian installs the same file in `/usr/share/doc/grate/`.
+- Debian installs the same file in the package's documentation directory,
+  for example `/usr/share/doc/grate/` or `/usr/share/doc/grate-sqlserver/`.
 - MSI installs it beside `grate.exe`.
 - Chocolatey carries it in `tools/` beside the executable and grate's own LICENSE.
 - Docker copies it into `/app/` with the published payload. This concerns bundled
