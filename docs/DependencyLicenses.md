@@ -106,6 +106,18 @@ Installer builders reject a payload missing its companion notice file. The file
 stays outside the single-file bundle so it is accessible without executing grate.
 No dependency is relicensed to MIT and no provider is removed by this mechanism.
 
+## Microsoft.Identity.Client.NativeInterop
+
+The SQL Server provider and the CLI depend on MSAL Broker through SqlClient's
+Azure extension.
+`Directory.Packages.props` pins its transitive NativeInterop dependency to
+[0.20.8](https://www.nuget.org/packages/Microsoft.Identity.Client.NativeInterop/0.20.8/License).
+This version ships Microsoft's MIT text in `LICENSE`. Keep the copyright and
+permission notice in `THIRD-PARTY-NOTICES.txt` with the native binaries.
+Before removing the pin, verify that both projects still resolve a version
+with suitable terms. Broker 4.84.2 otherwise selects 0.20.6, which has
+[different terms](https://www.nuget.org/packages/Microsoft.Identity.Client.NativeInterop/0.20.6/License).
+
 ## Restricted dependencies requiring separate decisions
 
 ### Oracle.ManagedDataAccess.Core
@@ -119,16 +131,6 @@ it differently from modification. Consequently, `PublishTrimmed=true` alone does
 not establish either a breach or compliance: verify what happened to the exact
 Oracle assembly and assess any actual modification against the applicable terms.
 
-### Microsoft.Identity.Client.NativeInterop
-
-The [0.20.6 package license](https://www.nuget.org/packages/Microsoft.Identity.Client.NativeInterop/0.20.6/License)
-contains restrictive Microsoft terms without an obvious redistribution grant.
-The upstream [licensing issue #6118](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/6118)
-tracks this exact problem. A maintainer's belief that redistribution was intended
-does not itself supply corrected terms. Preserve the exact license and determine
-whether a formal applicable grant is available; do not assume the surrounding
-MIT-licensed MSAL/SqlClient package grants rights to this native component.
-
 ### Microsoft.Data.SqlClient.SNI.runtime
 
 The [7.1.0 SNI license](https://www.nuget.org/packages/Microsoft.Data.SqlClient.SNI.runtime/7.1.0/License)
@@ -139,8 +141,7 @@ text alone does not demonstrate that those conditions have been met.
 
 Inspect platform exposure: this SNI package has Windows native payloads. A
 transitive package reference in a Linux assets file is not proof those Windows
-DLLs are in the Linux executable. NativeInterop has its own platform assets and
-must be assessed separately.
+DLLs are in the Linux executable.
 
 ### Test/build tooling
 

@@ -10,6 +10,8 @@
     -->
     <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.0.403" />
     <PackageVersion Include="Microsoft.Data.SqlClient.Extensions.Azure" Version="7.1.1" />
+    <!-- MSAL Broker 4.84.2 otherwise resolves NativeInterop 0.20.6 with restrictive terms. -->
+    <PackageVersion Include="Microsoft.Identity.Client.NativeInterop" Version="0.20.8" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="10.0.14" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
