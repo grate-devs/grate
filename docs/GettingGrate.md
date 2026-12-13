@@ -49,7 +49,7 @@ grate is available as a [dotnet global tool](https://docs.microsoft.com/en-us/do
 The tool and library packages target .NET 8, 9, 10 and 11. Install a matching
 .NET runtime; installing a local or global tool also requires the .NET SDK.
 For .NET 11, install the [stable SDK](https://dotnet.microsoft.com/download/dotnet/11.0)
-(`11.0.100`) or a newer supported .NET 11 release. A machine with only the stable
+(`11.0.101`) or a newer supported .NET 11 release. A machine with only the stable
 .NET 11 runtime can run the tool's `net11.0` assets; no older runtime is needed.
 Use `--version <grate-version>` to select a particular grate release. Only use
 `--prerelease` if the **grate package version** is itself a prerelease.
@@ -69,7 +69,7 @@ to a supported runtime. The current packages retain both targets.
 ## Runtime and platform requirements
 
 Self-contained CLI archives, MSI and Debian packages, Chocolatey packages and
-Docker images built from this checkout bundle stable .NET runtime `11.0.0`,
+Docker images built from this checkout bundle stable .NET runtime `11.0.1`,
 including standalone Linux/musl binaries.
 These distributions need no separately installed .NET runtime; native OS dependencies still apply.
 The Docker images use Alpine 3.24 and include the .NET native dependencies and ICU

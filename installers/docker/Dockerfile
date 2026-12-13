@@ -1,8 +1,8 @@
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0.100-alpine3.24@sha256:52556c0fb9d0f609ae9aeab9efeeba96f4acc2f7038f7696f2235ccbdbb8e290 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0.101-alpine3.24@sha256:92a0af16d2c12d44bcbac29e985153764654e7242a42f3627cb5e03aa0a71a73 AS build
 
 ARG TARGETARCH
 ARG TARGETFRAMEWORK=net11.0
-ARG RUNTIME_VERSION=11.0.0
+ARG RUNTIME_VERSION=11.0.1
 ARG RUNTIME
 ARG VERSION=1.0.0
 ARG GRATE_DISTRIBUTION=All
@@ -24,7 +24,7 @@ RUN if [ -z "$RUNTIME" ]; then \
     /p:Version="$VERSION" /p:RuntimeIdentifiers="" \
     -o /publish
 
-FROM mcr.microsoft.com/dotnet/runtime-deps:11.0.0-alpine3.24@sha256:5597d4a0c9ea3fb84fc210333013d761fc350d5925fc9042f62992675e15b58b AS runtime
+FROM mcr.microsoft.com/dotnet/runtime-deps:11.0.1-alpine3.24@sha256:2e83f615eba9c3f3cdb95d0ea6599ac427589c9cdb1eeb79132954b2dca9a18f AS runtime
 RUN apk add --no-cache icu-libs
 WORKDIR /app
 
