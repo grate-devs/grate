@@ -10,12 +10,13 @@ public class BigQueryExternalDatabaseTests(BigQueryGrateTestContext context)
     {
         // a project the tests use, as a real one would be - here the one the other tests use
         var external = new BigQueryExternalDatabase(new GrateTestConfig { AdminConnectionString = context.AdminConnectionString });
-        var testContext = new BigQueryGrateTestContext(context.Migrator, external);
+        await using var testContext = new BigQueryGrateTestContext(context.Migrator, external);
         var other = TestConfig.RandomDatabase();
         var named = TestConfig.RandomDatabase();
         await BigQueryDatabaseHelpers.CreateBigQueryDatabaseFromConnectionString(context.ConnectionString(other));
         await BigQueryDatabaseHelpers.CreateBigQueryDatabaseFromConnectionString(testContext.ConnectionString(named));
 
+        // dropped here for the assertions - the await using drops them too if the test fails before this
         await testContext.DisposeAsync();
 
         var datasets = (await context.GetBigQueryDatabases()).ToArray();
