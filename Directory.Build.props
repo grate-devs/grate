@@ -31,7 +31,7 @@
   <!-- Keep every net11.0 distribution on the stable .NET 11 runtime, including
        self-contained publishes that restore runtime packs independently of the SDK. -->
   <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
-    <RuntimeFrameworkVersion>11.0.0</RuntimeFrameworkVersion>
+    <RuntimeFrameworkVersion>11.0.1</RuntimeFrameworkVersion>
   </PropertyGroup>
 
   <PropertyGroup>

@@ -63,7 +63,7 @@ function New-Fixture {
             $stepNames += @('Build Debian packages from verified Linux binary', 'Verify Debian installation, package upgrade and purge')
         }
         if ($job.name.StartsWith('Alpine ')) {
-            $stepNames = @('Build native image for verification')
+            $stepNames = @('Build native image for verification', 'Verify bundled runtime')
             if ($job.name -cin @('Alpine amd64', 'Alpine arm64')) {
                 $stepNames += @('Verify Alpine globalization, migration and bundled skill',
                     'Ensure SQLite client for entrypoint verification', 'Verify default image entrypoint')

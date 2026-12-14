@@ -8,7 +8,7 @@ feature set of all supported databases.
 ## Supported runtimes
 
 This tool includes .NET 8, 9, 10 and 11 assets. The .NET 11 build requires stable
-runtime `11.0.0` or a newer .NET 11 patch. Install a matching supported runtime
+runtime `11.0.1` or a newer .NET 11 patch. Install a matching supported runtime
 and use an SDK to install the tool.
 
 ## Minimal example
