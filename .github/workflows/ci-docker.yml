@@ -32,6 +32,23 @@ jobs:
       - uses: actions/checkout@v7
       - name: Build native image for verification
         run: docker build --build-arg VERSION=0.0.1 --build-arg GRATE_DISTRIBUTION=${{ matrix.distribution }} -f installers/docker/Dockerfile -t grate-package-test:local .
+      - name: Verify bundled runtime
+        shell: pwsh
+        env:
+          IMAGE_ARCHITECTURE: ${{ matrix.arch }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $props = [xml](Get-Content -LiteralPath Directory.Build.props -Raw)
+          $expectedVersion = $props.SelectSingleNode('/Project/PropertyGroup/RuntimeFrameworkVersion').InnerText
+          $runtimeIdentifier = if ($env:IMAGE_ARCHITECTURE -eq 'amd64') { 'linux-musl-x64' } else { 'linux-musl-arm64' }
+          $package = "runtimepack.Microsoft.NETCore.App.Runtime.$runtimeIdentifier/$expectedVersion"
+          $trace = docker run --rm --network none --env DOTNET_HOST_TRACE=1 --entrypoint /app/grate grate-package-test:local --help 2>&1
+          $observedPackage = $trace | Select-String -Pattern '^Processing package runtimepack\.Microsoft\.NETCore\.App\.Runtime\.'
+          $observedPackage | ForEach-Object { Write-Host $_.Line }
+          if ($observedPackage.Line -cnotcontains "Processing package $package") {
+            throw "Expected bundled runtime pack $package in the Alpine image."
+          }
       - name: Verify selected profile and bundled skill
         if: matrix.distribution != 'All'
         shell: pwsh

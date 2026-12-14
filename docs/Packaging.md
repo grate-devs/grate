@@ -11,10 +11,10 @@ This page is the reference for SDK/runtime choices, output formats and manual
 package generation. Publication identities are covered in
 [Release configuration](ReleaseConfiguration.md).
 
-The stable SDK is pinned in `global.json` to `11.0.100`. Library and
+The stable SDK is pinned in `global.json` to `11.0.101`. Library and
 .NET tool packages retain `net8.0`, `net9.0` and `net10.0` assets and add `net11.0`.
 Self-contained binaries and Docker images built from this checkout bundle stable
-runtime `11.0.0`, including standalone Linux/musl outputs. Rebuild all
+runtime `11.0.1`, including standalone Linux/musl outputs. Rebuild all
 self-contained distributions when updating the SDK,
 bundled runtime or Docker base images; existing release artifacts retain the
 runtime they were built with.

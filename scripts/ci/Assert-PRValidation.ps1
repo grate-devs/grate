@@ -177,7 +177,7 @@ foreach ($name in $requiredJobs) {
         $stepNames += 'Verify self-contained runtime and execution'
     }
     if ($name.StartsWith('Alpine ', [StringComparison]::Ordinal)) {
-        $stepNames += 'Build native image for verification'
+        $stepNames += @('Build native image for verification', 'Verify bundled runtime')
         if ($name -cin @('Alpine amd64', 'Alpine arm64')) {
             $stepNames += @(
                 'Verify Alpine globalization, migration and bundled skill'

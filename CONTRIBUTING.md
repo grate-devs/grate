@@ -9,7 +9,7 @@ publication, verification, and recovery. The repository's
 
 ## Get .NET 11
 
-Install the stable SDK pinned in `global.json`: .NET `11.0.100`.
+Install the stable SDK pinned in `global.json`: .NET `11.0.101`.
 It is available from the [.NET 11 downloads](https://dotnet.microsoft.com/download/dotnet/11.0).
 Grate targets .NET 8/9/10/11; install the .NET 8, 9 and 10 runtimes as well to
 execute tests for those target frameworks. See
@@ -24,7 +24,7 @@ and the patched native SQLite dependency remain in effect.
 Self-contained .NET 8/9/10 distributions use the selected SDK's latest runtime patch and reject versions below
 8.0.33 / 9.0.22 / 10.0.14. These are security minimums, not exact runtime pins.
 Self-contained .NET 11 distributions use the exact `RuntimeFrameworkVersion` in
-`Directory.Build.props`, currently `11.0.0`; update that pin when servicing the runtime.
+`Directory.Build.props`, currently `11.0.1`; update that pin when servicing the runtime.
 Also update `RUNTIME_VERSION` in `installers/docker/Dockerfile`: Docker passes
 that argument to `dotnet publish`, overriding `RuntimeFrameworkVersion` for the image.
 Pull fresh base images when rebuilding Docker (`docker buildx build --pull ...`), record the resulting
