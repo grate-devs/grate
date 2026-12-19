@@ -194,9 +194,9 @@ allows cancellation through Docker's proxied connections, including the XE 18
 image. Configuration failures fail fixture initialization, and existing file
 symlinks are preserved. Externally configured Oracle servers are not modified.
 
-[integration-tests.yml](../../.github/workflows/integration-tests.yml) actively runs
+[integration-tests.yml](../../.github/workflows/integration-tests.yml) defines
 net11 Linux x64 self-contained CLI tests against SQL Server 2017/2019/2022/2025,
-PostgreSQL 12–18, MariaDB 10.4/10.10/11/12/13 RC, SQLite, and Oracle Free/XE image
+PostgreSQL 12–19, MariaDB 10.4/10.10/11/12/13 RC, SQLite, and Oracle Free/XE image
 variants. Read its exact image tags when selecting compatibility checks. These jobs
 test both All and the matching slim CLI and propagate failures. The grate Docker-distribution step, external/cloud
 test environment, and wider OS/architecture integration jobs are disabled; commented
