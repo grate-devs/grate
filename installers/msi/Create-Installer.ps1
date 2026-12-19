@@ -20,6 +20,10 @@ $Distribution = $identity.Distribution
 if ($upgradeCode -and $upgradeCode -ne $identity.UpgradeCode) { throw 'The MSI UpgradeCode must match the stable architecture family in identity-contract.json.' }
 $upgradeCode = $identity.UpgradeCode
 $grateExe = (Resolve-Path -LiteralPath $grateExe).Path
+$noticeFile = Join-Path (Split-Path -Parent $grateExe) 'THIRD-PARTY-NOTICES.txt'
+if (!(Test-Path -LiteralPath $noticeFile -PathType Leaf)) {
+    throw 'The published payload must include THIRD-PARTY-NOTICES.txt.'
+}
 $payload = [Diagnostics.FileVersionInfo]::GetVersionInfo($grateExe)
 # Informational +commit metadata does not distinguish published releases. Refuse
 # dropping a prerelease suffix merely because Windows Installer needs a number.
@@ -84,6 +88,7 @@ $template.Replace('%%%VERSION%%%', $version).
     Replace('%%%REGISTRYKEY%%%', $identity.RegistryKey).
     Replace('%%%UPGRADECODE%%%', $upgradeCode).
     Replace('%%%UPGRADEACTIONS%%%', [System.Security.SecurityElement]::Escape($upgradeActions)).
+    Replace('%%%THIRDPARTYNOTICES%%%', [System.Security.SecurityElement]::Escape($noticeFile)).
     Replace('%%%GRATEEXE%%%', [System.Security.SecurityElement]::Escape($grateExe)) |
     Set-Content -LiteralPath $wxs
 

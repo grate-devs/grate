@@ -11,6 +11,10 @@ param (
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $grateExe = (Resolve-Path -LiteralPath $grateExe).Path
+$noticeFile = Join-Path (Split-Path -Parent $grateExe) 'THIRD-PARTY-NOTICES.txt'
+if (!(Test-Path -LiteralPath $noticeFile -PathType Leaf)) {
+    throw "The published payload must include THIRD-PARTY-NOTICES.txt: $noticeFile"
+}
 $OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)
 New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
 
@@ -56,6 +60,7 @@ try {
     if ($packageName -ne 'grate') {
         Move-Item -LiteralPath "$docRoot/grate" -Destination "$docRoot/$packageName"
     }
+    Copy-Item -LiteralPath $noticeFile -Destination "$docRoot/$packageName/THIRD-PARTY-NOTICES.txt"
     $manFile = Join-Path $debianDir 'usr/share/man/man1/grate.1'
     $changelog = Join-Path $docRoot "$packageName/changelog"
     & gzip -n --best $manFile

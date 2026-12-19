@@ -109,6 +109,11 @@ function Run-Msi([string[]]$Arguments, [string]$Name) {
 function Check-Installed([string]$Version, [string]$Payload) {
     Assert-MsiRegistration -State (Product-State) -Version (Product-Info 'VersionString') -AssignmentType ([int](Product-Info 'AssignmentType')) -ExpectedVersion $Version
     Assert-MsiPayload -InstalledExecutable $installedExe -ExpectedExecutable $Payload
+    $expectedNotice = Join-Path (Split-Path -Parent $Payload) 'THIRD-PARTY-NOTICES.txt'
+    $installedNotice = Join-Path (Split-Path -Parent $installedExe) 'THIRD-PARTY-NOTICES.txt'
+    if ((Get-FileHash -LiteralPath $expectedNotice).Hash -cne (Get-FileHash -LiteralPath $installedNotice).Hash) {
+        throw 'The installed third-party notices differ from the published payload.'
+    }
     if (!(Marker-Present) -or (Get-ItemPropertyValue -LiteralPath $marker -Name installed) -ne 1) { throw 'The per-user installed registry marker is missing or incorrect.' }
     $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
     if ($installDirectory.TrimEnd('\') -notin @($userPath.Split(';') | ForEach-Object { $_.TrimEnd('\') })) {
@@ -246,6 +251,7 @@ try {
         '--self-contained', 'false', "-p:Version=$($metadata.ProductVersion)", '-o', $probePayload
     )
     Run-Process 'dotnet' $probeArguments 'publish-conflicting-profile'
+    'Disposable MSI conflict probe fixture.' | Set-Content -LiteralPath "$probePayload/THIRD-PARTY-NOTICES.txt"
     & (Join-Path $PSScriptRoot 'Create-Installer.ps1') -grateExe (Join-Path $probePayload 'Probe.exe') -version $metadata.ProductVersion -arch $Architecture -Distribution $conflictingProfile
     Assert-MsiDataPreserved $baselineSource $baselineSourceHash
     $conflictingMsi = Join-Path $PSScriptRoot "tmp/$($conflictingIdentity.PackageId)-$($metadata.ProductVersion).msi"

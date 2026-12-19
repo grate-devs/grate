@@ -21,6 +21,7 @@ function Initialize-PackageFixture {
     New-Item -ItemType Directory -Path "$Directory/payload" -Force | Out-Null
     Copy-Item -LiteralPath "$PSScriptRoot/Create-Package.ps1", "$PSScriptRoot/template" -Destination $Directory -Recurse
     "#!/bin/sh`nexit 0" | Set-Content -LiteralPath "$Directory/payload/grate"
+    'License fixture for package verification.' | Set-Content -LiteralPath "$Directory/payload/THIRD-PARTY-NOTICES.txt"
 }
 
 function New-FixturePackage {
@@ -132,6 +133,10 @@ function Assert-DistributionPayload {
         if (!(Test-Path -LiteralPath "$extracted/$file")) {
             throw "Missing $file in $PackageId."
         }
+    }
+    $installedNotice = Join-Path $extracted "usr/share/doc/$PackageId/THIRD-PARTY-NOTICES.txt"
+    if ((Get-FileHash -LiteralPath $installedNotice).Hash -cne (Get-FileHash -LiteralPath "$Directory/payload/THIRD-PARTY-NOTICES.txt").Hash) {
+        throw "$PackageId must retain the published third-party notices."
     }
     foreach ($script in @('postinst', 'prerm')) {
         $scriptPath = "$extracted/DEBIAN/$script"

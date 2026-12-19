@@ -90,6 +90,8 @@ try {
         $payload=Join-Path $OutputDirectory "payload-$release"
         $exit=Run 'dotnet' @('publish',"$probe/Probe.csproj",'-c','Release','-r',"win-$Architecture",'--self-contained','false',"-p:Version=$release",'-o',$payload) "publish-$release"
         if ($exit -ne 0) { throw 'Probe apphost build failed.' }
+        "Disposable MSI prerelease policy probe fixture for $release." |
+            Set-Content -LiteralPath "$payload/THIRD-PARTY-NOTICES.txt"
         $exe=Join-Path $payload 'grate-policy-probe.exe'
         $identity=& "$authoring/helpers/Get-InstallerIdentity.ps1" -Version $core -ReleaseVersion $release -Architecture $Architecture
         $fixtures[$release]=@{Core=$core; Identity=$identity; PayloadHash=(Get-FileHash $exe).Hash; Msi="$OutputDirectory/grate-$release.msi"}
