@@ -152,6 +152,32 @@ When automatic image building is disabled, prepare it explicitly:
 docker build -f installers/docker/Dockerfile -t grate-local:tests .
 ```
 
+### Azure SQL Database preview on Apple Silicon
+
+From the repository root, use Docker Desktop with Linux containers on an Apple
+Silicon Mac running macOS 14 or later. Microsoft specifies at least 2 CPU cores,
+4 GB of memory for the runtime VM and 10 GB of free disk space.
+[Microsoft's container prerequisites](https://microsoft.github.io/azure-sql-dev-hub/container/get-started.html#prerequisites)
+
+Run this single provider test with the ARM64 manifest pinned by digest. The shell
+variables apply only to this command. Leave `GrateTestConfig__AdminConnectionString`
+unset so the fixture creates a disposable container.
+
+```sh
+DOCKER_HOST="$(docker context inspect desktop-linux --format '{{.Endpoints.docker.Host}}')" \
+GrateTestConfig__DockerImage=mcr.microsoft.com/mssql/azure-sql-db-server@sha256:d4796c7740b15d39426c792d746b276d987faeb35b344365acadc2bb077cd9da \
+dotnet test --project unittests/SqlServer --framework net11.0 \
+  --filter-class SqlServer.Fixture.AzureSqlDatabase --explicit only --minimum-expected-tests 1
+```
+
+The fixture waits for a SQL query against `master`. The test checks the host
+and container architectures, creates a fresh database through grate and verifies
+Azure SQL Database engine edition 5. It checks the migrated table, row and script
+history after each of two runs. The normal SQL Server suite keeps its SQL Server
+2022 image and server collation tests. Azure SQL Database requires a separate
+connection to change databases, and this preview omits backup and restore.
+[Microsoft's preview FAQ](https://microsoft.github.io/azure-sql-dev-hub/container/faq.html)
+
 ## CI scheduling
 
 PR CI first runs `Build`, `PR validation policy` and the Linux/Windows
