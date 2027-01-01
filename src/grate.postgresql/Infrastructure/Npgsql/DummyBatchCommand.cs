@@ -11,6 +11,13 @@ public class DummyBatchCommand
     public DummyNpgsqlParameterCollection Parameters { get; set; } = null!;
     public DummyNpgsqlParameterCollection PositionalParameters { get; set; } = null!;
 
+    // Match the internal member used by the upstream parser.
+    internal DummyNpgsqlParameterCollection _parameters
+    {
+        get => Parameters;
+        set => Parameters = value;
+    }
+
     public void Reset()
     {
         throw new System.NotImplementedException();

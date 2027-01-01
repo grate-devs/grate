@@ -10,4 +10,7 @@ public class DummyNpgsqlCommand
     public string CommandText { get; set; }
     public DummyNpgsqlParameterCollection Parameters { get; } = new();
     public List<DummyBatchCommand> InternalBatchCommands { get; } = new();
+
+    // Match the internal member used by the upstream parser.
+    internal DummyNpgsqlParameterCollection _parameters => Parameters;
 }

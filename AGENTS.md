@@ -80,6 +80,9 @@ unavailable or prohibited, report that limitation and perform the review yoursel
   file-scoped namespaces, records/classes, naming, and async conventions; public
   methods here often have no `Async` suffix. Avoid style-only API changes.
 - Use braces for C# `if` and `else` bodies, including single statements.
+  In `src/grate.postgresql/Infrastructure/Npgsql/SqlQueryParser.cs` only,
+  preserve upstream Npgsql formatting and braces to keep the copy easy to diff.
+  Skip style-only review comments there. Review behavior and local changes as usual.
 - When SQL grammar requires an interpolated identifier or literal, quote it
   using the provider's rules and explain why a parameter cannot be used.
 - Keep failure and absence distinct. Do not mask errors with empty results,
