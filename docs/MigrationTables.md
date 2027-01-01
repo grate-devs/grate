@@ -42,6 +42,11 @@ The history tables also have a few details worth knowing when inspecting a run:
 - A successful run that applies no scripts removes its new version row, except
   in baseline mode. In particular, `GrateVersion` is internal migration history,
   not an inventory of every grate executable version ever run against the database.
+- On SQL Server, deleting a temporary version row can leave a gap in the identity
+  values of `Version` or `GrateVersion`. If SQL Server denies `DBCC CHECKIDENT`
+  (error 2557), grate keeps the gap and continues. Errors writing, updating or
+  deleting migration history still fail the migration. This change is unreleased.
+  Versions 2.2.0 and 2.3.0 stop on error 2557.
 
 See [Script types](ScriptTypes/index.md) for how script history affects subsequent
 runs, and [Configuration options](ConfigurationOptions/index.md) for the flags above.
