@@ -1,4 +1,6 @@
 ﻿using grate.Infrastructure;
+using Microsoft.Data.SqlClient;
+
 namespace grate.SqlServer.Infrastructure;
 
 public readonly struct SqlServerSyntax : ISyntax
@@ -18,5 +20,25 @@ public readonly struct SqlServerSyntax : ISyntax
     public string TableWithSchema(string schemaName, string tableName) => $"{schemaName}.[{tableName}]";
     public string ReturnId => ";SELECT @@IDENTITY";
     public string LimitN(string sql, int n) => $"TOP {n}\n" + sql;
-    public string ResetIdentity(string schemaName, string tableName, long _) => @$"DECLARE @max INT SELECT @max=ISNULL(max([id]),0) from [{schemaName}].[{tableName}]; DBCC CHECKIDENT ('[{schemaName}].[{tableName}]', RESEED, @max );";
+
+    public string ResetIdentity(string schemaName, string tableName, long _)
+    {
+        // FROM needs an identifier, while DBCC CHECKIDENT takes the qualified name as a literal.
+        using var builder = new SqlCommandBuilder();
+        var table = $"{builder.QuoteIdentifier(schemaName)}.{builder.QuoteIdentifier(tableName)}";
+        var literal = table.Replace("'", "''", StringComparison.Ordinal);
+
+        return $"""
+            DECLARE @max bigint = (SELECT ISNULL(MAX([id]), 0) FROM {table});
+            BEGIN TRY
+                DBCC CHECKIDENT (N'{literal}', RESEED, @max);
+            END TRY
+            BEGIN CATCH
+                -- A login allowed to delete the temporary version may lack DBCC permission.
+                -- An identity gap is harmless. Propagate every other error.
+                IF ERROR_NUMBER() <> 2557
+                    THROW;
+            END CATCH;
+            """;
+    }
 }
