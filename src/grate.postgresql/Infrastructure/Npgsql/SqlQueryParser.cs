@@ -1,37 +1,35 @@
-﻿
-namespace grate.Infrastructure.Npgsql;
-
+﻿// Npgsql PR #6779, pinned for comparison and future updates.
+// https://github.com/npgsql/npgsql/blob/2516408cb74296a8e090c96e18f6dfaa974d4719/src/Npgsql/SqlQueryParser.cs
+// Local changes: license, namespace and aliases for grate command types. The partial
+// class uses SqlQueryParser.Grate.cs to skip comments and check the routine header.
+// Only END at a statement boundary closes a body, so CASE and aliases need no counter.
 /*
- * Adapted from Npgsql to run without a connection and recognize BEGIN ATOMIC routine bodies.
- *
- * Original source is found here: https://github.com/npgsql/npgsql/blob/main/src/Npgsql/SqlQueryParser.cs
- *
- * The Npgsql license is:
- *
-   Copyright (c) 2002-2023, Npgsql
-   
-   Permission to use, copy, modify, and distribute this software and its
-   documentation for any purpose, without fee, and without a written agreement
-   is hereby granted, provided that the above copyright notice and this
-   paragraph and the following two paragraphs appear in all copies.
-   
-   IN NO EVENT SHALL NPGSQL BE LIABLE TO ANY PARTY FOR DIRECT, INDIRECT,
-   SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING LOST PROFITS,
-   ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION, EVEN IF
-   Npgsql HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-   
-   NPGSQL SPECIFICALLY DISCLAIMS ANY WARRANTIES, INCLUDING, BUT NOT LIMITED
-   TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
-   PURPOSE. THE SOFTWARE PROVIDED HEREUNDER IS ON AN "AS IS" BASIS, AND Npgsql
-   HAS NO OBLIGATIONS TO PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS,
-   OR MODIFICATIONS.
- */
+Copyright (c) 2002-2026, Npgsql
+
+Permission to use, copy, modify, and distribute this software and its
+documentation for any purpose, without fee, and without a written agreement
+is hereby granted, provided that the above copyright notice and this
+paragraph and the following two paragraphs appear in all copies.
+
+IN NO EVENT SHALL NPGSQL BE LIABLE TO ANY PARTY FOR DIRECT, INDIRECT,
+SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING LOST PROFITS,
+ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION, EVEN IF
+Npgsql HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+NPGSQL SPECIFICALLY DISCLAIMS ANY WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE. THE SOFTWARE PROVIDED HEREUNDER IS ON AN "AS IS" BASIS, AND Npgsql
+HAS NO OBLIGATIONS TO PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS,
+OR MODIFICATIONS.
+*/
 
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
-// Stand-ins for the Npgsql types used by the local parser.
+
+namespace grate.Infrastructure.Npgsql;
+
 using NpgsqlBatchCommand = DummyBatchCommand;
 using NpgsqlCommand = DummyNpgsqlCommand;
 using NpgsqlParameter = DummyNpgsqlParameter;
@@ -39,30 +37,12 @@ using NpgsqlParameterCollection = DummyNpgsqlParameterCollection;
 using PlaceholderType = DummyPlaceholderType;
 using ThrowHelper = DummyThrowHelper;
 
-sealed class SqlQueryParser
+sealed partial class SqlQueryParser
 {
-    readonly Dictionary<string, int> _paramIndexMap = new();
+    static NpgsqlParameterCollection EmptyParameters { get; } = [];
+
+    readonly Dictionary<string, int> _paramIndexMap = new(StringComparer.OrdinalIgnoreCase);
     readonly StringBuilder _rewrittenSql = new();
-
-    private enum RoutineState { Start, Create, Or, Replace, Header, Begin, BodyStart, BodyStatement, Other }
-
-    // Only an END at the start of a body statement closes the routine. In particular,
-    // the END of a SELECT CASE expression still needs its following semicolon.
-    private static RoutineState ReadWord(RoutineState state, ReadOnlySpan<char> word) => state switch
-    {
-        RoutineState.Start when word.Equals("CREATE", StringComparison.OrdinalIgnoreCase) => RoutineState.Create,
-        RoutineState.Create when word.Equals("OR", StringComparison.OrdinalIgnoreCase) => RoutineState.Or,
-        RoutineState.Or when word.Equals("REPLACE", StringComparison.OrdinalIgnoreCase) => RoutineState.Replace,
-        RoutineState.Create or RoutineState.Replace when
-            word.Equals("FUNCTION", StringComparison.OrdinalIgnoreCase) ||
-            word.Equals("PROCEDURE", StringComparison.OrdinalIgnoreCase) => RoutineState.Header,
-        RoutineState.Begin when word.Equals("ATOMIC", StringComparison.OrdinalIgnoreCase) => RoutineState.BodyStart,
-        RoutineState.Header or RoutineState.Begin =>
-            word.Equals("BEGIN", StringComparison.OrdinalIgnoreCase) ? RoutineState.Begin : RoutineState.Header,
-        RoutineState.BodyStart =>
-            word.Equals("END", StringComparison.OrdinalIgnoreCase) ? RoutineState.Other : RoutineState.BodyStatement,
-        _ => RoutineState.Other
-    };
 
     /// <summary>
     /// <p>
@@ -124,7 +104,7 @@ sealed class SqlQueryParser
             // Batching mode. We're processing only one batch - if we encounter a semicolon (legacy batching), that's an error.
             Debug.Assert(batchCommand is not null);
             sql = batchCommand.CommandText;
-            parameters = batchCommand.Parameters;
+            parameters = batchCommand._parameters ?? EmptyParameters;
             batchCommands = null;
         }
         else
@@ -132,7 +112,7 @@ sealed class SqlQueryParser
             // Command mode. Semicolons (legacy batching) may occur.
             Debug.Assert(batchCommand is null);
             sql = command.CommandText;
-            parameters = command.Parameters;
+            parameters = command._parameters ?? EmptyParameters;
             batchCommands = command.InternalBatchCommands;
             MoveToNextBatchCommand();
         }
@@ -153,83 +133,75 @@ sealed class SqlQueryParser
         var currTokenBeg = 0;
         var blockCommentLevel = 0;
         var parenthesisLevel = 0;
-        var routine = RoutineState.Start;
+        // Nesting of BEGIN ATOMIC ... END (the body of a SQL-standard function or procedure)
+        var beginLevel = 0;
+        var statementStart = 0;
 
-None:
+        None:
         if (currCharOfs >= end)
             goto Finish;
         var lastChar = ch;
         ch = sql[currCharOfs++];
-NoneContinue:
+        NoneContinue:
         while (true)
         {
-            // Observe top-level words here so the existing lexer skips comments and quoted text.
-            var start = currCharOfs - 1;
-            if (parenthesisLevel == 0 && routine is not (RoutineState.Other or RoutineState.BodyStatement) &&
-                IsIdentifierStart(ch) && (start == 0 || !IsIdentifier(sql[start - 1])))
-            {
-                var next = currCharOfs;
-                while (next < end && IsIdentifier(sql[next]))
-                {
-                    next++;
-                }
-                routine = ReadWord(routine, sql.AsSpan(start, next - start));
-            }
-            else if (routine == RoutineState.Begin && !IsIdentifier(ch) && !char.IsWhiteSpace(ch) &&
-                     !(ch == '/' && currCharOfs < end && sql[currCharOfs] == '*') &&
-                     !(ch == '-' && currCharOfs < end && sql[currCharOfs] == '-'))
-            {
-                // Punctuation separates identifiers such as the qualified name begin.atomic.
-                routine = RoutineState.Header;
-            }
-
             switch (ch)
             {
-                case '/':
-                    goto BlockCommentBegin;
-                case '-':
-                    goto LineCommentBegin;
-                case '\'':
-                    if (standardConformingStrings)
-                        goto Quoted;
-                    goto Escaped;
-                case '$':
-                    if (!IsIdentifier(lastChar))
-                        goto DollarQuotedStart;
-                    break;
-                case '"':
+            case '/':
+                goto BlockCommentBegin;
+            case '-':
+                goto LineCommentBegin;
+            case '\'':
+                if (standardConformingStrings)
                     goto Quoted;
-                case ':':
-                    if (lastChar != ':')
-                        goto NamedParamStart;
-                    break;
-                case '@':
-                    if (lastChar != '@')
-                        goto NamedParamStart;
-                    break;
-                case ';':
-                    if (parenthesisLevel == 0)
-                    {
-                        if (routine is RoutineState.BodyStart or RoutineState.BodyStatement)
-                        {
-                            routine = RoutineState.BodyStart;
-                            break;
-                        }
-                        routine = RoutineState.Start;
-                        goto SemiColon;
-                    }
-                    break;
-                case '(':
-                    parenthesisLevel++;
-                    break;
-                case ')':
-                    parenthesisLevel--;
-                    break;
-                case 'e':
-                case 'E':
-                    if (!IsLetter(lastChar))
-                        goto EscapedStart;
-                    break;
+                goto Escaped;
+            case '$':
+                if (!IsIdentifier(lastChar))
+                    goto DollarQuotedStart;
+                break;
+            case '"':
+                goto Quoted;
+            case ':':
+                if (lastChar != ':')
+                    goto NamedParamStart;
+                break;
+            case '@':
+                if (lastChar != '@')
+                    goto NamedParamStart;
+                break;
+            case ';':
+                if (parenthesisLevel == 0)
+                {
+                    statementStart = currCharOfs;
+                }
+                if (parenthesisLevel == 0 && beginLevel == 0)
+                    goto SemiColon;
+                break;
+            case '(':
+                parenthesisLevel++;
+                break;
+            case ')':
+                parenthesisLevel--;
+                break;
+            case 'b':
+            case 'B':
+                if (parenthesisLevel == 0 && !IsIdentifier(lastChar) && IsBeginAtomic(sql, currCharOfs - 1, out var bodyStart) &&
+                    IsRoutineDefinition(sql, statementStart))
+                {
+                    beginLevel++;
+                    statementStart = bodyStart;
+                }
+                break;
+            case 'e':
+            case 'E':
+                if (beginLevel > 0 && parenthesisLevel == 0 && !IsIdentifier(lastChar) && IsKeyword(sql, currCharOfs - 1, "end") &&
+                    currCharOfs - 1 == SkipTrivia(sql, statementStart))
+                {
+                    beginLevel--;
+                }
+                if (!IsLetter(lastChar))
+                    goto EscapedStart;
+                break;
             }
 
             if (currCharOfs >= end)
@@ -239,7 +211,7 @@ NoneContinue:
             ch = sql[currCharOfs++];
         }
 
-NamedParamStart:
+        NamedParamStart:
         if (currCharOfs < end)
         {
             lastChar = ch;
@@ -256,8 +228,8 @@ NamedParamStart:
         }
         goto Finish;
 
-NamedParam:
-// We have already at least one character of the param name
+        NamedParam:
+        // We have already at least one character of the param name
         while (true)
         {
             lastChar = ch;
@@ -309,7 +281,7 @@ NamedParam:
             currCharOfs++;
         }
 
-Quoted:
+        Quoted:
         Debug.Assert(ch == '\'' || ch == '"');
         while (currCharOfs < end && sql[currCharOfs] != ch)
         {
@@ -323,7 +295,7 @@ Quoted:
         }
         goto Finish;
 
-EscapedStart:
+        EscapedStart:
         if (currCharOfs < end)
         {
             lastChar = ch;
@@ -334,77 +306,77 @@ EscapedStart:
         }
         goto Finish;
 
-Escaped:
+        Escaped:
         while (currCharOfs < end)
         {
             ch = sql[currCharOfs++];
             switch (ch)
             {
-                case '\'':
-                    goto MaybeConcatenatedEscaped;
-                case '\\':
-                    {
-                        if (currCharOfs >= end)
-                            goto Finish;
-                        currCharOfs++;
-                        break;
-                    }
+            case '\'':
+                goto MaybeConcatenatedEscaped;
+            case '\\':
+            {
+                if (currCharOfs >= end)
+                    goto Finish;
+                currCharOfs++;
+                break;
+            }
             }
         }
         goto Finish;
 
-MaybeConcatenatedEscaped:
+        MaybeConcatenatedEscaped:
         while (currCharOfs < end)
         {
             ch = sql[currCharOfs++];
             switch (ch)
             {
-                case '\r':
-                case '\n':
-                    goto MaybeConcatenatedEscaped2;
-                case ' ':
-                case '\t':
-                case '\f':
-                    continue;
-                default:
-                    lastChar = '\0';
-                    goto NoneContinue;
+            case '\r':
+            case '\n':
+                goto MaybeConcatenatedEscaped2;
+            case ' ':
+            case '\t':
+            case '\f':
+                continue;
+            default:
+                lastChar = '\0';
+                goto NoneContinue;
             }
         }
         goto Finish;
 
-MaybeConcatenatedEscaped2:
+        MaybeConcatenatedEscaped2:
         while (currCharOfs < end)
         {
             ch = sql[currCharOfs++];
             switch (ch)
             {
-                case '\'':
-                    goto Escaped;
-                case '-':
-                    {
-                        if (currCharOfs >= end)
-                            goto Finish;
-                        ch = sql[currCharOfs++];
-                        if (ch == '-')
-                            goto MaybeConcatenatedEscapeAfterComment;
-                        lastChar = '\0';
-                        goto NoneContinue;
-                    }
-                case ' ':
-                case '\t':
-                case '\n':
-                case '\r':
-                case '\f':
-                    continue;
-                default:
-                    lastChar = '\0';
-                    goto NoneContinue;
+            case '\'':
+                goto Escaped;
+            case '-':
+            {
+                if (currCharOfs >= end)
+                    goto Finish;
+                ch = sql[currCharOfs++];
+                if (ch == '-')
+                    goto MaybeConcatenatedEscapeAfterComment;
+                lastChar = '\0';
+                goto NoneContinue;
+            }
+            case ' ':
+            case '\t':
+            case '\n':
+            case '\r':
+            case '\f':
+                continue;
+            default:
+                lastChar = '\0';
+                goto NoneContinue;
             }
         }
         goto Finish;
 
-MaybeConcatenatedEscapeAfterComment:
+        MaybeConcatenatedEscapeAfterComment:
         while (currCharOfs < end)
         {
             ch = sql[currCharOfs++];
@@ -413,7 +385,7 @@ MaybeConcatenatedEscapeAfterComment:
         }
         goto Finish;
 
-DollarQuotedStart:
+        DollarQuotedStart:
         if (currCharOfs < end)
         {
             ch = sql[currCharOfs];
@@ -436,7 +408,7 @@ DollarQuotedStart:
         }
         goto Finish;
 
-DollarQuotedInFirstDelim:
+        DollarQuotedInFirstDelim:
         while (currCharOfs < end)
         {
             lastChar = ch;
@@ -451,7 +423,7 @@ DollarQuotedInFirstDelim:
         }
         goto Finish;
 
-DollarQuoted:
+        DollarQuoted:
         var tag = sql.AsSpan(dollarTagStart - 1, dollarTagEnd - dollarTagStart + 2);
         var pos = sql.AsSpan(dollarTagEnd + 1).IndexOf(tag);
         if (pos == -1)
@@ -464,7 +436,7 @@ DollarQuoted:
         ch = '\0';
         goto None;
 
-LineCommentBegin:
+        LineCommentBegin:
         if (currCharOfs < end)
         {
             ch = sql[currCharOfs++];
@@ -475,7 +447,7 @@ LineCommentBegin:
         }
         goto Finish;
 
-LineComment:
+        LineComment:
         while (currCharOfs < end)
         {
             ch = sql[currCharOfs++];
@@ -484,7 +456,7 @@ LineComment:
         }
         goto Finish;
 
-BlockCommentBegin:
+        BlockCommentBegin:
         while (currCharOfs < end)
         {
             ch = sql[currCharOfs++];
@@ -503,21 +475,21 @@ BlockCommentBegin:
         }
         goto Finish;
 
-BlockComment:
+        BlockComment:
         while (currCharOfs < end)
         {
             ch = sql[currCharOfs++];
             switch (ch)
             {
-                case '*':
-                    goto BlockCommentEnd;
-                case '/':
-                    goto BlockCommentBegin;
+            case '*':
+                goto BlockCommentEnd;
+            case '/':
+                goto BlockCommentBegin;
             }
         }
         goto Finish;
 
-BlockCommentEnd:
+        BlockCommentEnd:
         while (currCharOfs < end)
         {
             ch = sql[currCharOfs++];
@@ -532,7 +504,7 @@ BlockCommentEnd:
         }
         goto Finish;
 
-SemiColon:
+        SemiColon:
         _rewrittenSql.Append(sql, currTokenBeg, currCharOfs - currTokenBeg - 1);
         batchCommand.FinalCommandText = _rewrittenSql.ToString();
         while (currCharOfs < end)
@@ -565,9 +537,13 @@ SemiColon:
             batchCommands.RemoveRange(statementIndex + 1, batchCommands.Count - (statementIndex + 1));
         return;
 
-Finish:
+        Finish:
         _rewrittenSql.Append(sql, currTokenBeg, end - currTokenBeg);
-        batchCommand.FinalCommandText = _rewrittenSql.ToString();
+        if (statementIndex is 0 && _paramIndexMap.Count is 0)
+            // Single statement, no parameters, no rewriting necessary
+            batchCommand.FinalCommandText = sql;
+        else
+            batchCommand.FinalCommandText = _rewrittenSql.ToString();
         if (batchCommands is not null && batchCommands.Count > statementIndex + 1)
             batchCommands.RemoveRange(statementIndex + 1, batchCommands.Count - (statementIndex + 1));
 
@@ -578,10 +554,12 @@ Finish:
             {
                 batchCommand = batchCommands[statementIndex];
                 batchCommand.Reset();
+                batchCommand._parameters = parameters;
             }
             else
             {
-                batchCommand = new NpgsqlBatchCommand();
+                batchCommand = new NpgsqlBatchCommand { _parameters = parameters };
+                batchCommand.CommandText = sql;
                 batchCommands.Add(batchCommand);
             }
         }
@@ -607,4 +585,20 @@ Finish:
 
     static bool IsParamNameChar(char ch)
         => char.IsLetterOrDigit(ch) || ch == '_' || ch == '.';  // why dot??
+
+    static bool IsBeginAtomic(string sql, int pos, out int bodyStart)
+    {
+        bodyStart = 0;
+        if (!IsKeyword(sql, pos, "begin"))
+            return false;
+
+        pos = SkipTrivia(sql, pos + "begin".Length);
+        bodyStart = pos + "atomic".Length;
+        return IsKeyword(sql, pos, "atomic");
+    }
+
+    // Matches the keyword case-insensitively at the given position, unless it's only the start of a longer identifier
+    static bool IsKeyword(string sql, int pos, string keyword)
+        => sql.AsSpan(pos).StartsWith(keyword, StringComparison.OrdinalIgnoreCase)
+           && (pos + keyword.Length == sql.Length || !IsIdentifier(sql[pos + keyword.Length]));
 }

@@ -22,10 +22,12 @@ public sealed class Atomic_sql_functions(PostgreSqlGrateTestContext context) : I
         END;
         """;
 
-    [Fact]
-    public async Task Migration_creates_the_function_and_runs_the_following_statement()
+    [Theory]
+    [InlineData("BEGIN ATOMIC")]
+    [InlineData("BEGIN /* outer /* nested */ comment */ -- line comment\nATOMIC")]
+    public async Task Migration_creates_the_function_and_runs_the_following_statement(string beginAtomic)
     {
-        const string sql = Function + "\nCREATE TABLE result AS SELECT add_one(1) AS value;";
+        var sql = Function.Replace("BEGIN ATOMIC", beginAtomic) + "\nCREATE TABLE result AS SELECT add_one(1) AS value;";
         await using var migrator = await CreateMigrator(sql, transaction: true);
         await migrator.Migrate();
 
@@ -35,6 +37,27 @@ public sealed class Atomic_sql_functions(PostgreSqlGrateTestContext context) : I
         Assert.Equal(sql, await connection.QuerySingleAsync<string>("""
             SELECT text_of_script FROM grate."ScriptsRun" WHERE script_name = '001.sql'
             """));
+    }
+
+    [Fact]
+    public async Task Routine_keywords_can_also_be_column_names_and_aliases()
+    {
+        const string sql = """
+            SELECT begin atomic FROM (VALUES (1)) AS t("begin");
+            CREATE OR REPLACE FUNCTION get_value() RETURNS int LANGUAGE sql
+            BEGIN ATOMIC
+              SELECT begin atomic FROM (VALUES (1)) AS t("begin");
+              SELECT t.end FROM (VALUES (1)) AS t("end");
+              SELECT 2 AS case;
+              SELECT 42 end;
+            END;
+            CREATE TABLE result AS SELECT get_value() AS value;
+            """;
+        await using var migrator = await CreateMigrator(sql, transaction: true);
+        await migrator.Migrate();
+
+        using var connection = context.External.CreateDbConnection(_database);
+        Assert.Equal(42, await connection.QuerySingleAsync<int>("SELECT value FROM result"));
     }
 
     [Theory]

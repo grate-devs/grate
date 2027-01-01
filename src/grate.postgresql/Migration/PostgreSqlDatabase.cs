@@ -31,13 +31,17 @@ public record PostgreSqlDatabase : AnsiSqlDatabase
     }
 
     public override IEnumerable<string> GetStatements(string sql)
-        => ReflectionNpgsqlQueryParser.Split(sql);
+        => NativeSqlQueryParser.Split(sql);
+
+    private static bool MayContainAtomicBody(string sql) =>
+        sql.Contains("ATOMIC", StringComparison.OrdinalIgnoreCase) &&
+        sql.Contains("BEGIN", StringComparison.OrdinalIgnoreCase);
 
     protected override async Task ExecuteScriptBatch(DbConnection connection, string sql, int? timeout, string? scriptName)
     {
         // DbMigrator has already split the script. A parameterless batch command sends
         // one statement verbatim, so Npgsql won't split BEGIN ATOMIC again at its inner semicolons.
-        if (scriptName is null || !ReflectionNpgsqlQueryParser.MayContainAtomicBody(sql))
+        if (scriptName is null || !MayContainAtomicBody(sql))
         {
             await base.ExecuteScriptBatch(connection, sql, timeout, scriptName);
             return;
