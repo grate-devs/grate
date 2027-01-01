@@ -2,8 +2,7 @@
 namespace grate.Infrastructure.Npgsql;
 
 /*
- * This class is adopted without modification from the Npgsql codebase, and adjusted a bit, to make it more
- * self-contained, and not dependent on actual connections to a PostgreSQL database.
+ * Adapted from Npgsql to run without a connection and recognize BEGIN ATOMIC routine bodies.
  *
  * Original source is found here: https://github.com/npgsql/npgsql/blob/main/src/Npgsql/SqlQueryParser.cs
  *
@@ -32,8 +31,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
-// These are just dummies, to be able to use the SqlQueryParser 100% as-is, without rewrites.
-// This makes updating the class easier if it should change in the future.
+// Stand-ins for the Npgsql types used by the local parser.
 using NpgsqlBatchCommand = DummyBatchCommand;
 using NpgsqlCommand = DummyNpgsqlCommand;
 using NpgsqlParameter = DummyNpgsqlParameter;
@@ -45,6 +43,26 @@ sealed class SqlQueryParser
 {
     readonly Dictionary<string, int> _paramIndexMap = new();
     readonly StringBuilder _rewrittenSql = new();
+
+    private enum RoutineState { Start, Create, Or, Replace, Header, Begin, BodyStart, BodyStatement, Other }
+
+    // Only an END at the start of a body statement closes the routine. In particular,
+    // the END of a SELECT CASE expression still needs its following semicolon.
+    private static RoutineState ReadWord(RoutineState state, ReadOnlySpan<char> word) => state switch
+    {
+        RoutineState.Start when word.Equals("CREATE", StringComparison.OrdinalIgnoreCase) => RoutineState.Create,
+        RoutineState.Create when word.Equals("OR", StringComparison.OrdinalIgnoreCase) => RoutineState.Or,
+        RoutineState.Or when word.Equals("REPLACE", StringComparison.OrdinalIgnoreCase) => RoutineState.Replace,
+        RoutineState.Create or RoutineState.Replace when
+            word.Equals("FUNCTION", StringComparison.OrdinalIgnoreCase) ||
+            word.Equals("PROCEDURE", StringComparison.OrdinalIgnoreCase) => RoutineState.Header,
+        RoutineState.Begin when word.Equals("ATOMIC", StringComparison.OrdinalIgnoreCase) => RoutineState.BodyStart,
+        RoutineState.Header or RoutineState.Begin =>
+            word.Equals("BEGIN", StringComparison.OrdinalIgnoreCase) ? RoutineState.Begin : RoutineState.Header,
+        RoutineState.BodyStart =>
+            word.Equals("END", StringComparison.OrdinalIgnoreCase) ? RoutineState.Other : RoutineState.BodyStatement,
+        _ => RoutineState.Other
+    };
 
     /// <summary>
     /// <p>
@@ -135,6 +153,7 @@ sealed class SqlQueryParser
         var currTokenBeg = 0;
         var blockCommentLevel = 0;
         var parenthesisLevel = 0;
+        var routine = RoutineState.Start;
 
 None:
         if (currCharOfs >= end)
@@ -144,6 +163,26 @@ None:
 NoneContinue:
         while (true)
         {
+            // Observe top-level words here so the existing lexer skips comments and quoted text.
+            var start = currCharOfs - 1;
+            if (parenthesisLevel == 0 && routine is not (RoutineState.Other or RoutineState.BodyStatement) &&
+                IsIdentifierStart(ch) && (start == 0 || !IsIdentifier(sql[start - 1])))
+            {
+                var next = currCharOfs;
+                while (next < end && IsIdentifier(sql[next]))
+                {
+                    next++;
+                }
+                routine = ReadWord(routine, sql.AsSpan(start, next - start));
+            }
+            else if (routine == RoutineState.Begin && !IsIdentifier(ch) && !char.IsWhiteSpace(ch) &&
+                     !(ch == '/' && currCharOfs < end && sql[currCharOfs] == '*') &&
+                     !(ch == '-' && currCharOfs < end && sql[currCharOfs] == '-'))
+            {
+                // Punctuation separates identifiers such as the qualified name begin.atomic.
+                routine = RoutineState.Header;
+            }
+
             switch (ch)
             {
                 case '/':
@@ -170,7 +209,15 @@ NoneContinue:
                     break;
                 case ';':
                     if (parenthesisLevel == 0)
+                    {
+                        if (routine is RoutineState.BodyStart or RoutineState.BodyStatement)
+                        {
+                            routine = RoutineState.BodyStart;
+                            break;
+                        }
+                        routine = RoutineState.Start;
                         goto SemiColon;
+                    }
                     break;
                 case '(':
                     parenthesisLevel++;

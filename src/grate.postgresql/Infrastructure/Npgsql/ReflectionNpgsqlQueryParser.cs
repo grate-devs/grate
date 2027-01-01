@@ -37,8 +37,19 @@ public static class ReflectionNpgsqlQueryParser
         FinalCommandText = npgsqlBatchCommand.GetProperty("FinalCommandText", BindingFlags.Instance | BindingFlags.NonPublic)!;
     }
 #pragma warning restore CA1810
+
+    internal static bool MayContainAtomicBody(string sql) =>
+        sql.Contains("ATOMIC", StringComparison.OrdinalIgnoreCase) &&
+        sql.Contains("BEGIN", StringComparison.OrdinalIgnoreCase);
+
     public static IEnumerable<string> Split(string sql)
     {
+        // Npgsql's legacy batch parser splits on semicolons inside SQL-standard routine bodies.
+        if (MayContainAtomicBody(sql))
+        {
+            return NativeSqlQueryParser.Split(sql);
+        }
+
         var cmd = new NpgsqlCommand(sql);
         State.SetMethod!.Invoke(cmd, new object[] { 0 });
         IsCached.SetMethod!.Invoke(cmd, new object[] { false });

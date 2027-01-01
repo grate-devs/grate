@@ -1,7 +1,6 @@
 ﻿namespace grate.Infrastructure.Npgsql;
 
-// These are just dummies, to be able to use the SqlQueryParser 100% as-is, without rewrites.
-// This makes updating the class easier if it should change in the future.
+// Stand-ins for the Npgsql types used by the local parser.
 using NpgsqlBatchCommand = DummyBatchCommand;
 using NpgsqlCommand = DummyNpgsqlCommand;
 using NpgsqlParameter = DummyNpgsqlParameter;
